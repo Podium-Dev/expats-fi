@@ -1,0 +1,78 @@
+.joulu-page { background: #f9f7f2; color: #172f32; }
+.joulu-page a { text-underline-offset: 4px; }
+.joulu-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: stretch; padding-block: 36px 24px; }
+.joulu-hero__copy { display: flex; flex-direction: column; justify-content: center; padding: 28px 0; }
+.joulu-page .eyebrow { color: #8d403a; font-size: .79rem; letter-spacing: .12em; font-weight: 750; text-transform: uppercase; }
+.joulu-hero h1 { font-size: clamp(4rem, 11vw, 8rem); margin: 0 0 22px; line-height: .96; letter-spacing: -.075em; color: #193b38; }
+.joulu-hero h1 span { display: block; font-size: clamp(1.9rem, 4vw, 3.2rem); margin-top: .25em; line-height: 1.05; letter-spacing: -.045em; }
+.joulu-hero__copy > p:not(.eyebrow) { font-size: 1.12rem; line-height: 1.7; max-width: 560px; }
+.joulu-button { align-self: flex-start; display: inline-flex; gap: 20px; align-items: center; background: #193b38; color: #fff; padding: 15px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; margin-top: 16px; }
+.joulu-button:hover { background: #27524d; color: #fff; }
+.joulu-hero__image { min-height: 420px; position: relative; overflow: hidden; border-radius: 24px; background: #e9ded0; }
+.joulu-hero__image img { object-fit: cover; }
+.joulu-hero__image > span { position: absolute; bottom: 20px; right: 20px; background: #f9f7f2; color: #172f32; border-radius: 100px; padding: 10px 20px; font-weight: 700; }
+.joulu-jump { display: flex; flex-wrap: wrap; gap: 9px; padding-block: 12px 26px; border-bottom: 1px solid #ded9ce; }
+.joulu-jump a { border: 1px solid #d6d1c5; border-radius: 50px; padding: 9px 16px; text-decoration: none; color: #193b38; font-weight: 650; }
+.joulu-jump a:hover { background: #e8e4d8; }
+.joulu-section { padding-block: 50px; scroll-margin-top: 24px; }
+.joulu-heading { max-width: 780px; margin-bottom: 25px; }
+.joulu-heading h2, .joulu-practical h2 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; letter-spacing: -.05em; margin: 8px 0 12px; }
+.joulu-heading p, .joulu-practical p { line-height: 1.65; }
+.joulu-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.joulu-dates article { display: grid; grid-template-columns: 104px 1fr; align-items: start; gap: 16px; padding: 20px; border: 1px solid #ded9ce; background: #fff; border-radius: 15px; }
+.joulu-date { background: #eaf0e8; color: #193b38; border-radius: 10px; text-align: center; padding: 15px 6px; font-size: 1.15rem; font-weight: 800; }
+.joulu-dates h3, .joulu-event h3, .joulu-guide h3 { margin: 0 0 6px; font-size: 1.3rem; line-height: 1.2; }
+.joulu-dates article span { display: block; color: #596961; font-size: .9rem; font-weight: 650; margin-bottom: 8px; }
+.joulu-dates article p, .joulu-event p { margin: 0; line-height: 1.6; }
+.joulu-events-wrap { background: #e9eee7; }
+.joulu-events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.joulu-event { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 15px; background: #fff; border: 1px solid #d7dfd6; }
+.joulu-event__top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.joulu-event__top span { color: #8d403a; font-weight: 850; }
+.joulu-event__top small { background: #eef1ed; border-radius: 20px; padding: 4px 9px; color: #193b38; font-size: .78rem; }
+.joulu-event h3 { margin: 0; }
+.joulu-event .joulu-place { color: #52635b; font-size: .9rem; font-weight: 650; }
+.joulu-event .joulu-note { font-size: .88rem; color: #4c6057; }
+.joulu-event a { color: #0067a8; font-weight: 700; margin-top: auto; }
+.joulu-callout { background: #fff6ed; border: 1px solid #ead3be; border-radius: 15px; margin-top: 18px; padding: 18px 22px; }
+.joulu-callout p { margin-block: 6px 0; }
+.joulu-guides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.joulu-guide { display: flex; flex-direction: column; position: relative; border-radius: 20px; overflow: hidden; min-height: 185px; color: #fff; background: #193b38; text-decoration: none; }
+.joulu-guide__image { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.joulu-guide__image img { object-fit: cover; }
+.joulu-guide__copy { display: flex; flex-direction: column; padding: 24px; gap: 12px; }
+.joulu-guide--1 { background: #8d403a; }.joulu-guide--2 { background: #1c4263; }
+.joulu-guide:hover { color: #fff; filter: brightness(1.08); }
+.joulu-guide__copy > span { font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+.joulu-guide h3 { font-size: 1.65rem; margin: 0; }
+.joulu-guide p { line-height: 1.6; margin: 0 0 18px; }
+.joulu-guide__arrow { position: absolute; bottom: 18px; right: 20px; font-size: 1.2rem !important; }
+.joulu-practical { border-top: 1px solid #ded9ce; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.joulu-practical__links { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.joulu-practical__links a { padding: 10px 0; font-weight: 700; border-bottom: 1px solid #ded9ce; color: #0067a8; }
+.joulu-checked { border-top: 1px solid #ded9ce; padding-block: 18px 34px; font-size: .85rem; color: #52635b; }
+.joulu-article { padding-block: 35px 65px; }
+.joulu-back { display: inline-block; font-weight: 700; margin-bottom: 22px; }
+.joulu-article > header { max-width: 850px; margin-inline: auto; padding: 25px 0; }
+.joulu-article h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.06; letter-spacing: -.05em; margin-block: 14px; }
+.joulu-article header > p:not(.eyebrow) { font-size: 1.24rem; line-height: 1.6; }
+.joulu-article__body { background: #fff; border: 1px solid #ded9ce; padding: clamp(22px, 5vw, 52px); max-width: 850px; margin-inline: auto; border-radius: 20px; }
+.joulu-article__image { position: relative; max-width: 850px; aspect-ratio: 16/8.5; border-radius: 20px; overflow: hidden; margin: 0 auto 24px; }
+.joulu-article__image img { object-fit: cover; }
+.joulu-article__body section + section { margin-top: 30px; }
+.joulu-article__body h2 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 12px; }
+.joulu-article__body p, .joulu-article__body li { line-height: 1.75; }
+.joulu-article__sources { border-top: 1px solid #ded9ce; padding-top: 24px; }
+.joulu-related { max-width: 850px; margin: 40px auto 0; }
+.joulu-related .joulu-guides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 680px) { .joulu-related .joulu-guides { grid-template-columns: 1fr; } }
+.joulu-promo { padding-block: 18px; }
+.joulu-promo > a { display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 15px; background: #193b38; color: #fff; text-decoration: none; }
+.joulu-promo > a:hover { background: #27524d; color: #fff; }
+.joulu-promo__tag { font-size: .79rem; letter-spacing: .08em; text-transform: uppercase; color: #e6e9d8; font-weight: 700; }
+.joulu-promo strong { font-size: 1.65rem; line-height: 1.2; }
+.joulu-promo p { margin: 3px 0 0; line-height: 1.5; }
+.joulu-promo__action { margin-left: auto; font-weight: 750; white-space: nowrap; }
+@media (max-width: 680px) { .joulu-promo > a { flex-wrap: wrap; gap: 10px; padding: 16px; } .joulu-promo__tag { width: 100%; } .joulu-promo__action { margin-left: 0; } }
+@media (max-width: 900px) { .joulu-events { grid-template-columns: repeat(2, minmax(0, 1fr)); } .joulu-hero { gap: 22px; } .joulu-guides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .joulu-hero, .joulu-practical, .joulu-dates, .joulu-events, .joulu-guides { grid-template-columns: 1fr; } .joulu-hero { gap: 10px; padding-block: 18px; } .joulu-hero__copy { padding-block: 15px; } .joulu-hero__image { min-height: 260px; } .joulu-section { padding-block: 34px; } .joulu-dates article { grid-template-columns: 82px 1fr; padding: 16px; gap: 12px; } }

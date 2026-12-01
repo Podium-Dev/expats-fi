@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 import { ContinueExploring } from '@/components/ContinueExploring'
 import { HubStructuredData } from '@/components/HubStructuredData'
+import { JouluCallout } from '@/components/JouluCallout'
 import { RelatedBusinesses } from '@/components/RelatedBusinesses'
 import { SectionHero } from '@/components/SectionHero'
 import { familyGuides, familySystems } from '@/data/family'
@@ -45,6 +46,7 @@ export default function FamilyPage() {
         image={{ src: '/images/heroes/family-parents-and-children.webp', position: 'center 48%' }}
       />
 
+      <JouluCallout />
       <section className="family-urgent" aria-label="Urgent family help">
         <div className="shell family-urgent__inner">
           <div><span>Need help now?</span><strong>112 for immediate danger · 116 117 for urgent medical advice · 116 016 for domestic violence support</strong></div>

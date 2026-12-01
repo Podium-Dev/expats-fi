@@ -9,6 +9,7 @@ import { housingGuides } from '@/data/housing'
 import { settlingGuides } from '@/data/settling'
 import { sportsListings } from '@/data/sports'
 import { studyGuides } from '@/data/study'
+import { jouluGuides, jouluReviewed } from '@/data/joulu'
 import { getArticles, getBusinesses, getEmbassies, getEvents, getNewsStories } from '@/lib/content'
 
 export const dynamic = 'force-dynamic'
@@ -64,6 +65,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://expats.fi/explore/day-trips/', lastModified: updated24September, priority: .85 },
     { url: 'https://expats.fi/explore/walks-and-hikes/', lastModified: new Date('2026-10-04T00:00:00.000Z'), priority: .9 },
     { url: 'https://expats.fi/events/', lastModified: latestEvent, priority: .9 },
+    { url: 'https://expats.fi/joulu/', lastModified: checkedDate(jouluReviewed), priority: .9 },
+    ...jouluGuides.map((guide) => ({ url: `https://expats.fi/joulu/${guide.slug}/`, lastModified: checkedDate(jouluReviewed), priority: .8 })),
     { url: 'https://expats.fi/sports/', lastModified: latestSportsListing, priority: .9 },
     { url: 'https://expats.fi/businesses/', lastModified: latestBusiness, priority: .9 },
     { url: 'https://expats.fi/embassies/', lastModified: latestEmbassy, priority: .9 },

@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 
 import { businessImage } from '@/components/BusinessCard'
 import { HelsinkiNow } from '@/components/HelsinkiNow'
+import { JouluCallout } from '@/components/JouluCallout'
 import { JsonLd } from '@/components/JsonLd'
 import { eventDateParts } from '@/data/events'
 import { articleSeoTitle } from '@/lib/article-journeys'
@@ -131,6 +132,7 @@ export default async function HomePage() {
         </ul>
       </section>
 
+      <JouluCallout />
       <section className="home-band home-needs" aria-labelledby="pathways-heading">
         <div className="shell section">
           <div className="section-heading">

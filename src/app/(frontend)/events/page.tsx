@@ -5,6 +5,7 @@ import { EventCard } from '@/components/EventCard'
 import { EventsMap } from '@/components/EventsMap'
 import { HeroBackdrop } from '@/components/HeroBackdrop'
 import { HubStructuredData } from '@/components/HubStructuredData'
+import { JouluCallout } from '@/components/JouluCallout'
 import { eventCategories } from '@/data/events'
 import { getEvents } from '@/lib/content'
 import { socialMetadata } from '@/lib/seo'
@@ -71,6 +72,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
         </div>
       </header>
 
+      <JouluCallout />
       <section className="shell event-branches" aria-labelledby="browse-events-heading">
         <div className="section-heading"><div><p className="eyebrow">Choose your mood</p><h2 id="browse-events-heading">What sounds good?</h2></div></div>
         <div className="event-branch-grid">

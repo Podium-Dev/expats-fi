@@ -6,6 +6,7 @@ import { areaGuides } from '@/data/areas'
 import { eatSpots } from '@/data/eats'
 import { exploreListings } from '@/data/explore'
 import { finlandFoodGuides } from '@/data/finland-food-guides'
+import { jouluGuides } from '@/data/joulu'
 import { sportsListings } from '@/data/sports'
 import { getCommunityPosts } from '@/lib/community'
 import { articleSeoDescription, articleSeoTitle } from '@/lib/article-journeys'
@@ -46,6 +47,7 @@ const hubs = [
   { title: 'When things go wrong', description: 'Urgent health, housing trouble, scams, work problems and the right place to ask.', href: '/help/', keywords: 'emergency crisis police scam problem help 112' },
   { title: 'Community', description: 'Meet people, find groups, ask questions and support expat-owned businesses.', href: '/community/', keywords: 'friends groups meetup people social board' },
   { title: 'Events', description: 'Fresh Helsinki festivals, gatherings, markets and memorable nights.', href: '/events/', keywords: 'happening concert festival market free weekend' },
+  { title: 'Joulu: December in Finland', description: 'Christmas markets, festive food, traditions, Independence Day, Lucia and holiday planning.', href: '/joulu/', keywords: 'christmas jouluaatto joulupukki december festive christmas market new year lux helsinki itsenäisyyspäivä' },
   { title: 'Food and drink', description: 'Finnish dishes, recipes, cafés and neighbourhood places worth knowing.', href: '/eats/', keywords: 'restaurant cafe coffee food recipe eat dinner lunch' },
   { title: 'Neighbourhood guides', description: 'Local walks, honest area notes and good places around Helsinki.', href: '/areas/', keywords: 'area live neighbourhood district kallio toolo helsinki' },
   { title: 'Things to do', description: 'Museums, islands, saunas, libraries, beaches and family days out.', href: '/explore/', keywords: 'attraction museum sauna beach island free family' },
@@ -129,7 +131,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   ])
 
   const hubResults: SearchResult[] = hubs.filter((hub) => matches(query, hub.title, hub.description, hub.keywords)).map((hub) => ({ href: hub.href, label: 'Section', title: hub.title, description: hub.description }))
-  const guideResults: SearchResult[] = articles.filter((article) => matches(query, articleSeoTitle(article.slug, article.title), articleSeoDescription(article.slug, article.description), article.category)).slice(0, 12).map((article) => ({ href: `/resources/${article.slug}/`, label: article.category, title: articleSeoTitle(article.slug, article.title), description: articleSeoDescription(article.slug, article.description), meta: `${article.readingMinutes} min read` }))
+  const guideResults: SearchResult[] = [...jouluGuides.filter((guide) => matches(query, guide.title, guide.summary, ...guide.sections.map((section) => `${section.title} ${section.body}`))).map((guide) => ({ href: `/joulu/${guide.slug}/`, label: 'Joulu', title: guide.title, description: guide.summary })), ...articles.filter((article) => matches(query, articleSeoTitle(article.slug, article.title), articleSeoDescription(article.slug, article.description), article.category)).slice(0, 12).map((article) => ({ href: `/resources/${article.slug}/`, label: article.category, title: articleSeoTitle(article.slug, article.title), description: articleSeoDescription(article.slug, article.description), meta: `${article.readingMinutes} min read` }))]
   const newsResults: SearchResult[] = newsStories.filter((story) => matches(query, story.title, story.standfirst, story.practicalSummary, story.category)).slice(0, 10).map((story) => ({ href: `/news/${story.slug}/`, label: 'News', title: story.title, description: story.standfirst, meta: story.category }))
   const eventResults: SearchResult[] = events.filter((event) => matches(query, event.title, event.blurb, event.location, event.district, event.category)).slice(0, 12).map((event) => ({ href: `/events/${event.slug}/`, label: 'Event', title: event.title, description: event.blurb, meta: `${event.dateLabel} · ${event.location}` }))
   const businessResults: SearchResult[] = businesses.filter((business) => matches(query, business.name, business.summary, ...labels(business.categories), ...labels(business.locations))).slice(0, 12).map((business) => ({ href: `/businesses/${business.slug}/`, label: 'Expat-owned business', title: business.name, description: business.summary, meta: [...labels(business.categories), ...labels(business.locations)].slice(0, 3).join(' · ') }))

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { EatsCard } from '@/components/EatsCard'
 import { EatsMap } from '@/components/EatsMap'
 import { HubStructuredData } from '@/components/HubStructuredData'
+import { JouluCallout } from '@/components/JouluCallout'
 import { RelatedBusinesses } from '@/components/RelatedBusinesses'
 import { SectionHero } from '@/components/SectionHero'
 import { eatAreas, eatKinds, eatMoods, eatSpots } from '@/data/eats'
@@ -72,6 +73,7 @@ export default async function EatsPage({ searchParams }: { searchParams: Promise
         image={{ src: '/images/heroes/food-main-herring.webp', position: 'center 50%' }}
       />
 
+      <JouluCallout />
       <section className="shell eats-starts" aria-labelledby="eats-starts-heading">
         <div className="section-heading"><div><p className="eyebrow">Start with the mood</p><h2 id="eats-starts-heading">What sounds good <em>right now?</em></h2></div><Link className="text-link" href="/areas/">Browse by neighbourhood <span aria-hidden="true">→</span></Link></div>
         <div className="eats-start-grid">{starts.map((item, index) => <Link href={item.href} key={item.label} aria-current={item.active ? 'page' : undefined}><span>0{index + 1}</span><strong>{item.label}</strong><small>{item.note}</small></Link>)}</div>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { RelatedBusinesses } from '@/components/RelatedBusinesses'
 import { HubStructuredData } from '@/components/HubStructuredData'
+import { JouluCallout } from '@/components/JouluCallout'
 import { SectionHero } from '@/components/SectionHero'
 import { cultureGuides } from '@/data/culture'
 import { socialMetadata } from '@/lib/seo'
@@ -38,6 +39,7 @@ export default function CulturePage() {
         image={{ src: '/images/heroes/culture-coffee-conversation.webp', position: 'center 44%' }}
       />
 
+      <JouluCallout />
       <section className="shell family-stages" id="everyday-culture" aria-labelledby="culture-start-heading">
         <div className="section-heading"><div><p className="eyebrow">Start with the situation</p><h2 id="culture-start-heading">Start with the bit that <em>feels unfamiliar.</em></h2></div><p>These are common patterns, not a rulebook for every Finn. Use them as helpful context, then pay attention to the person in front of you.</p></div>
         <div className="family-stage-grid">{everydayCultureGuides.map((guide) => <Link href={`/culture/${guide.slug}/`} key={guide.slug}><span>{guide.number}</span><strong>{guide.label}</strong><small>{guide.title}</small><i aria-hidden="true">→</i></Link>)}</div>

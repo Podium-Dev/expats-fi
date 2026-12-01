@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { JouluCallout } from '@/components/JouluCallout'
 
 import { EventCard } from '@/components/EventCard'
 import { JsonLd } from '@/components/JsonLd'
@@ -171,6 +172,7 @@ export default async function ThingsToDoWithKidsPage() {
         </div>
       </nav>
 
+      <JouluCallout />
       <section className="kids-playground-shortcut" aria-label="Helsinki playground map">
         <div className="shell">
           <div><span>Interactive playground map</span><strong>Find all 62 staffed playgrounds across Helsinki.</strong></div>

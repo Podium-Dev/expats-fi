@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ExploreCard } from '@/components/ExploreCard'
 import { HeroBackdrop } from '@/components/HeroBackdrop'
 import { HubStructuredData } from '@/components/HubStructuredData'
+import { JouluCallout } from '@/components/JouluCallout'
 import { exploreCategories, exploreFreeDates, exploreListings, exploreMemberships } from '@/data/explore'
 import { socialMetadata } from '@/lib/seo'
 
@@ -89,6 +90,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         </div>
       </header>
 
+      <JouluCallout />
       <nav className="explore-jump" aria-label="Explore page sections">
         <div className="shell"><strong>Jump to</strong><a href="#outdoors">Outdoors</a><a href="#browse">Browse places</a><a href="#free-days">Free days</a><a href="#join">Cards & joining</a></div>
       </nav>
