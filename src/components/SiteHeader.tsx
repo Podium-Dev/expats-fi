@@ -16,10 +16,10 @@ export function Logo() {
 export function SiteHeader() {
   return (
     <>
-      <Link className="site-announcement" href="/news/hsl-contactless-fare-cap-november-2026/">
-        <span className="site-announcement__label">New</span>
-        <span>HSL now caps contactless fares over 24 hours</span>
-        <span className="site-announcement__action">See how it works <i aria-hidden="true">→</i></span>
+      <Link className="site-announcement" href="/joulu/">
+        <span className="site-announcement__label">Joulu</span>
+        <span>Christmas in Finland: markets, traditions &amp; festive food</span>
+        <span className="site-announcement__action">Explore December <i aria-hidden="true">→</i></span>
       </Link>
       <header className="site-header">
         <div className="shell site-header__inner">
