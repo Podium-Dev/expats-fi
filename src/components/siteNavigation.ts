@@ -1,5 +1,3 @@
-import { celebrationHref, finnishYearCards } from '../data/finnish-year'
-
 const resourceCategory = (category: string) => `/resources/?category=${encodeURIComponent(category)}#resource-library`
 const resourceSearch = (query: string) => `/resources/?q=${encodeURIComponent(query)}#resource-library`
 
@@ -94,18 +92,13 @@ export const primaryNavigation: readonly NavigationItem[] = [
         href: '/culture/',
         children: [
           { label: 'Everyday customs', href: '/culture/#everyday-culture' },
-          { label: 'The Finnish Year', href: '/finnish-year/' },
           { label: 'Finland, Explained', href: '/culture/#finland-explained' },
           { label: 'Finland in twelve turning points', href: '/culture/finland-in-twelve-turning-points/' },
           { label: 'Finnish names worth knowing', href: '/culture/finnish-names-worth-knowing/' },
           { label: 'Historic Finland to visit', href: '/culture/historic-finland-you-can-visit/' },
         ],
       },
-      {
-        label: 'The Finnish Year',
-        href: '/finnish-year/',
-        children: finnishYearCards.map((card) => ({ label: `${card.name}: ${card.english}`, href: celebrationHref(card.slug) })),
-      },
+      { label: 'The Finnish Year', href: '/finnish-year/' },
       {
         label: 'Learn Finnish',
         href: '/learn-finnish/',
@@ -163,7 +156,6 @@ export const primaryNavigation: readonly NavigationItem[] = [
         label: 'Events',
         href: '/events/',
         children: [
-          { label: 'The Finnish Year: seasonal celebrations', href: '/finnish-year/' },
           { label: 'Christmas markets & December events', href: '/joulu/#events' },
           { label: 'Music & nightlife', href: '/events/?category=Music%20%26%20nightlife#events-listing' },
           { label: 'Arts & culture', href: '/events/?category=Arts%20%26%20culture#events-listing' },
@@ -173,16 +165,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
           { label: 'Family-friendly', href: '/events/?cost=family#events-listing' },
         ],
       },
-      {
-        label: 'The Finnish Year',
-        href: '/finnish-year/',
-        children: [
-          { label: 'Joulu: Christmas in Finland', href: '/joulu/' },
-          { label: 'Vappu: May Day', href: '/finnish-year/vappu/' },
-          { label: 'Juhannus: Midsummer', href: '/finnish-year/juhannus/' },
-          { label: 'Pääsiäinen: Easter', href: '/finnish-year/paasiainen/' },
-        ],
-      },
+      { label: 'The Finnish Year', href: '/finnish-year/' },
       {
         label: 'Sports & activities',
         href: '/sports/',
