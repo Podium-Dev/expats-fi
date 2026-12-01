@@ -75,6 +75,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
         href: '/family/',
         children: [
           { label: 'Things to do with kids', href: '/family/things-to-do-with-kids/' },
+          { label: 'Joulu with the family', href: '/joulu/#events' },
           { label: 'Helsinki playground map', href: '/explore/helsinki-playground-network/' },
           { label: 'Healthcare & Maisa', href: '/family/healthcare-and-maisa/' },
           { label: 'Babies & neuvola', href: '/family/babies-and-neuvola/' },
@@ -91,6 +92,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
         href: '/culture/',
         children: [
           { label: 'Everyday customs', href: '/culture/#everyday-culture' },
+          { label: 'Joulu: Christmas in Finland', href: '/joulu/' },
           { label: 'Finland, Explained', href: '/culture/#finland-explained' },
           { label: 'Finland in twelve turning points', href: '/culture/finland-in-twelve-turning-points/' },
           { label: 'Finnish names worth knowing', href: '/culture/finnish-names-worth-knowing/' },
@@ -128,6 +130,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
         href: '/eats/',
         children: [
           { label: 'Finland on a Plate', href: '/eats/finland-on-a-plate/' },
+          { label: 'Finnish Christmas food', href: '/joulu/finnish-christmas-food/' },
           { label: 'Places to eat in Helsinki', href: '/eats/#helsinki-food' },
           { label: 'Food by neighbourhood', href: '/areas/' },
         ],
@@ -153,12 +156,23 @@ export const primaryNavigation: readonly NavigationItem[] = [
         label: 'Events',
         href: '/events/',
         children: [
+          { label: 'Christmas markets & December events', href: '/joulu/#events' },
           { label: 'Music & nightlife', href: '/events/?category=Music%20%26%20nightlife#events-listing' },
           { label: 'Arts & culture', href: '/events/?category=Arts%20%26%20culture#events-listing' },
           { label: 'Food & markets', href: '/events/?category=Food%20%26%20markets#events-listing' },
           { label: 'Community & free', href: '/events/?category=Community%20%26%20free#events-listing' },
           { label: 'Sports & outdoors', href: '/events/?category=Sports%20%26%20outdoors#events-listing' },
           { label: 'Family-friendly', href: '/events/?cost=family#events-listing' },
+        ],
+      },
+      {
+        label: 'Joulu: Christmas in Finland',
+        href: '/joulu/',
+        children: [
+          { label: 'December dates & celebrations', href: '/joulu/#calendar' },
+          { label: 'Finnish Christmas traditions', href: '/joulu/finnish-christmas-traditions/' },
+          { label: 'A little taste of Joulu', href: '/joulu/finnish-christmas-food/' },
+          { label: 'Christmas holiday planning', href: '/joulu/christmas-holiday-planning/' },
         ],
       },
       {
