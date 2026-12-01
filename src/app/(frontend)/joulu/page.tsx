@@ -16,6 +16,7 @@ export default function JouluPage() {
       <HubStructuredData name="Joulu: December in Finland" description="A guide to Finnish Christmas, December events, traditions, food and holiday planning." path="/joulu/" items={jouluGuides.map((guide) => ({ name: guide.title, path: `/joulu/${guide.slug}/` }))} />
       <header className="shell joulu-hero">
         <div className="joulu-hero__copy">
+          <Link className="joulu-back" href="/finnish-year/">← The Finnish Year</Link>
           <p className="eyebrow">A little Finnish festive season · {jouluYear}</p>
           <h1>Joulu<span>December in Finland.</span></h1>
           <p>Whether it is your first Finnish Christmas or your tenth, here is a little help finding the festive things that feel right for you. From Independence Day and Lucia to Christmas markets, good food and quiet moments.</p>

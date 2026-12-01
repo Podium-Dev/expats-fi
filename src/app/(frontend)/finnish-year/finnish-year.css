@@ -1,0 +1,65 @@
+.finnish-year-page { background: var(--paper); color: var(--ink); }
+.fy-hero { display: grid; grid-template-columns: 1fr 1.15fr; align-items: stretch; gap: clamp(24px, 4vw, 56px); padding-block: 36px 28px; }
+.fy-hero__copy { display: flex; flex-direction: column; justify-content: center; padding-block: 25px; }
+.fy-hero h1 { font-size: clamp(3.3rem, 6vw, 6rem); line-height: .96; margin: 15px 0 16px; }
+.fy-hero h1 em { font-family: var(--font-serif); color: var(--blue); font-weight: 400; }
+.fy-subtitle { font-size: 1.35rem; font-weight: 700; line-height: 1.4; margin: 0 0 14px; }
+.fy-hero__copy > p:not(.eyebrow, .fy-subtitle) { margin-top: 0; max-width: 520px; }
+.fy-button { align-self: flex-start; background: var(--blue); color: white; text-decoration: none; font-weight: 700; border-radius: 100px; padding: 14px 22px; display: inline-flex; gap: 18px; margin-top: 12px; }
+.fy-button:hover { background: var(--blue-dark); color: white; }
+.fy-hero__image { position: relative; min-height: 380px; border-radius: var(--radius-lg); overflow: hidden; }
+.fy-hero__image img, .fy-card__image img, .fy-feature__image img, .fy-article__image img { object-fit: cover; }
+.fy-feature { padding-block: 12px 22px; }
+.fy-feature__link { display: grid; grid-template-columns: minmax(160px, 260px) 1fr auto; align-items: center; gap: 24px; padding: 16px; background: var(--blue-soft); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; }
+.fy-feature__image { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: var(--radius-sm); }
+.fy-feature__link h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-block: 7px; }
+.fy-feature__link p { margin: 0; }
+.fy-feature__action { color: var(--blue); font-weight: 750; padding-inline: 8px; }
+.fy-feature__link:hover .fy-feature__action, .fy-card:hover .fy-card__action { text-decoration: underline; }
+.fy-section { padding-block: 40px; scroll-margin-top: 30px; }
+.fy-heading { max-width: 760px; margin-bottom: 24px; }
+.fy-heading h2, .fy-practical h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-block: 10px; }
+.fy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.fy-card { overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--snow); border-radius: var(--radius); text-decoration: none; transition: box-shadow var(--motion-fast), transform var(--motion-fast); }
+.fy-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.fy-card__image { aspect-ratio: 16/9; position: relative; overflow: hidden; }
+.fy-card__copy { display: flex; align-items: flex-start; flex-direction: column; flex: 1; padding: 22px; }
+.fy-date { display: inline-block; background: var(--blue-soft); color: var(--blue); padding: 5px 11px; border-radius: 100px; font-size: .82rem; font-weight: 750; margin-bottom: 14px; }
+.fy-card h3 { font-size: clamp(1.5rem, 2.7vw, 2rem); line-height: 1.13; overflow-wrap: anywhere; }
+.fy-english { font-weight: 650; color: var(--muted); margin-block: 4px; }
+.fy-card p { margin-block: 12px 16px; }
+.fy-card small { color: var(--muted); margin-top: auto; margin-bottom: 14px; font-size: .83rem; }
+.fy-card__action { font-weight: 750; color: var(--blue); }
+.fy-practical { border-top: 1px solid var(--line); padding-block: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.fy-links { display: flex; flex-direction: column; gap: 10px; }
+.fy-links a { color: var(--blue); padding: 9px 0; border-bottom: 1px solid var(--line); font-weight: 650; text-underline-offset: 4px; }
+.fy-note { border-top: 1px solid var(--line); padding-block: 16px 36px; color: var(--muted); font-size: .85rem; }
+.fy-article { max-width: 900px; padding-block: 36px 60px; }
+.fy-back { color: var(--blue); font-weight: 650; text-underline-offset: 4px; }
+.fy-article header { padding-block: 25px 20px; }
+.fy-article h1 { margin-block: 12px 18px; overflow-wrap: anywhere; font-size: clamp(2.5rem, 7vw, 5rem); }
+.fy-article h1 span { display: block; font-size: .51em; margin-top: .5em; letter-spacing: -.025em; color: var(--blue); }
+.fy-article__intro { font-size: 1.2rem; }
+.fy-status { display: inline-block; background: var(--blue-soft); color: var(--blue); border-radius: 100px; padding: 7px 14px; font-weight: 650; margin: 0; }
+.fy-article__image { position: relative; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; margin-bottom: 22px; }
+.fy-article__body { background: var(--snow); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 5vw, 48px); }
+.fy-article__body section + section { margin-top: 28px; }
+.fy-article__body h2 { font-size: 1.6rem; line-height: 1.2; }
+.fy-article__body p { line-height: 1.75; }
+.fy-sources { border-top: 1px solid var(--line); padding-top: 22px; }
+.fy-sources a { color: var(--blue); }
+.fy-sources > p { font-size: .85rem; color: var(--muted); }
+.fy-related { margin-top: 32px; }
+.fy-related > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
+.fy-related a { background: var(--blue-soft); padding: 16px; border-radius: var(--radius-sm); text-decoration: none; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.fy-related a:hover { text-decoration: underline; }
+.fy-related span { color: var(--muted); }
+.fy-promo { padding-block: 14px; }
+.fy-promo a { background: var(--blue-soft); border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 18px; padding: 15px 20px; text-decoration: none; }
+.fy-promo strong { color: var(--blue); font-size: 1.25rem; }
+.fy-promo span { flex: 1; }
+.fy-promo i { font-style: normal; color: var(--blue); font-weight: 750; }
+.fy-promo a:hover strong { text-decoration: underline; }
+@media (max-width: 1000px) { .fy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fy-feature__link { grid-template-columns: 180px 1fr; } .fy-feature__action { grid-column: 2; padding: 0; } }
+@media (max-width: 760px) { .fy-hero, .fy-practical { grid-template-columns: 1fr; gap: 18px; } .fy-hero__copy { padding-block: 10px; } .fy-hero__image { min-height: 0; aspect-ratio: 16/10; } }
+@media (max-width: 680px) { .fy-grid, .fy-feature__link { grid-template-columns: 1fr; } .fy-feature__action { grid-column: 1; } .fy-section { padding-block: 25px; } .fy-promo a { flex-wrap: wrap; gap: 5px 12px; } .fy-promo span { flex-basis: 100%; } .fy-related > div { grid-template-columns: 1fr; } }

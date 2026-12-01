@@ -10,6 +10,7 @@ import { settlingGuides } from '@/data/settling'
 import { sportsListings } from '@/data/sports'
 import { studyGuides } from '@/data/study'
 import { jouluGuides, jouluReviewed } from '@/data/joulu'
+import { celebrationHref, celebrations, finnishYearReviewed } from '@/data/finnish-year'
 import { getArticles, getBusinesses, getEmbassies, getEvents, getNewsStories } from '@/lib/content'
 
 export const dynamic = 'force-dynamic'
@@ -66,6 +67,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://expats.fi/explore/walks-and-hikes/', lastModified: new Date('2026-10-04T00:00:00.000Z'), priority: .9 },
     { url: 'https://expats.fi/events/', lastModified: latestEvent, priority: .9 },
     { url: 'https://expats.fi/joulu/', lastModified: checkedDate(jouluReviewed), priority: .9 },
+    { url: 'https://expats.fi/finnish-year/', lastModified: checkedDate(finnishYearReviewed), priority: .9 },
+    ...celebrations.map((guide) => ({ url: `https://expats.fi${celebrationHref(guide.slug)}`, lastModified: checkedDate(finnishYearReviewed), priority: .8 })),
     ...jouluGuides.map((guide) => ({ url: `https://expats.fi/joulu/${guide.slug}/`, lastModified: checkedDate(jouluReviewed), priority: .8 })),
     { url: 'https://expats.fi/sports/', lastModified: latestSportsListing, priority: .9 },
     { url: 'https://expats.fi/businesses/', lastModified: latestBusiness, priority: .9 },
