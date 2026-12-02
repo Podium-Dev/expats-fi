@@ -16,6 +16,17 @@ export type NavigationItem = {
   children?: readonly NavigationChild[]
 }
 
+const finnishYearNavigation: NavigationChild = {
+  label: 'The Finnish Year',
+  href: '/finnish-year/',
+  children: [
+    { label: 'Joulu: Christmas in Finland', href: '/joulu/' },
+    { label: 'Pääsiäinen: Easter', href: '/finnish-year/paasiainen/' },
+    { label: 'Vappu: May Day', href: '/finnish-year/vappu/' },
+    { label: 'Juhannus: Midsummer', href: '/finnish-year/juhannus/' },
+  ],
+}
+
 /**
  * The shared information architecture for both desktop and mobile headers.
  * Keep links pointed at existing pages and resource filters so navigation
@@ -98,7 +109,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
           { label: 'Historic Finland to visit', href: '/culture/historic-finland-you-can-visit/' },
         ],
       },
-      { label: 'The Finnish Year', href: '/finnish-year/' },
+      finnishYearNavigation,
       {
         label: 'Learn Finnish',
         href: '/learn-finnish/',
@@ -165,7 +176,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
           { label: 'Family-friendly', href: '/events/?cost=family#events-listing' },
         ],
       },
-      { label: 'The Finnish Year', href: '/finnish-year/' },
+      finnishYearNavigation,
       {
         label: 'Sports & activities',
         href: '/sports/',
