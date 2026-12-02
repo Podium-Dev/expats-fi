@@ -41,7 +41,7 @@ const helsinkiHubs = [
   { label: 'Food & Drink', detail: 'Finnish dishes and recipes, plus cafés and places worth planning dinner around', href: '/eats/', image: '/images/heroes/eats-cafe.webp' },
   { label: 'Neighbourhoods', detail: 'Eleven local guides with walks, food and honest area notes', href: '/areas/', image: '/images/heroes/areas-helsinki-street.webp' },
   { label: 'Things to do', detail: 'Museums, islands, saunas, libraries and family days out', href: '/explore/', image: '/images/heroes/explore-suomenlinna.webp' },
-  { label: 'Sports and activities', detail: 'Teams, beginner sessions and places to get moving', href: '/sports/', image: null },
+  { label: 'Sports and activities', detail: 'Teams, beginner sessions and places to get moving', href: '/sports/', image: '/images/heroes/sports-rugby-team-v2.webp' },
   { label: 'Meet people', detail: 'Language cafés, groups, volunteering and routes into community', href: '/community/', image: '/images/heroes/community-city-friends.webp' },
 ] as const
 
