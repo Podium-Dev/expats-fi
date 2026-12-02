@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { HubStructuredData } from '@/components/HubStructuredData'
-import { jouluDates, jouluEvents, jouluGuideImages, jouluGuides, jouluImage, jouluReviewed, jouluYear } from '@/data/joulu'
+import { decemberEventsReviewed, jouluCalendarEvents } from '@/data/december-events'
+import { jouluDates, jouluGuideImages, jouluGuides, jouluImage, jouluYear } from '@/data/joulu'
 import { socialMetadata } from '@/lib/seo'
 import './joulu.css'
 
@@ -31,12 +32,23 @@ export default function JouluPage() {
       </section>
       <section id="events" className="joulu-events-wrap"><div className="shell joulu-section">
         <div className="joulu-heading"><p className="eyebrow">Out and about · Helsinki {jouluYear}</p><h2>Make a little festive plan.</h2><p>Markets, skating, family days and celebrations. Dates, prices and official links in one place.</p></div>
-        <div className="joulu-events">{jouluEvents.map((event) => <article key={event.title} className="joulu-event"><div className="joulu-event__top"><span>{event.date}</span>{event.end < today ? <small>Past event</small> : <small>{event.cost}</small>}</div><h3>{event.title}</h3><p className="joulu-place">{event.place}</p><p>{event.detail}</p><p className="joulu-note">{event.note}</p><a href={event.url} target="_blank" rel="noreferrer">Official information ↗</a></article>)}</div>
+        <div className="joulu-events">
+          {jouluCalendarEvents.map((event) => (
+            <article key={event.slug} className="joulu-event">
+              <div className="joulu-event__top"><span>{event.dateLabel}</span><small>{event.endDate < today ? 'Past event' : event.price}</small></div>
+              <h3>{event.title}</h3>
+              <p className="joulu-place">{event.location} · {event.timeLabel}</p>
+              <p>{event.blurb}</p>
+              <p className="joulu-note">{event.bookingNote}</p>
+              <Link href={`/events/${event.slug}/`}>Event details →</Link>
+            </article>
+          ))}
+        </div>
         <aside className="joulu-callout"><strong>A little change to the usual plans</strong><p>Seurasaari’s popular Christmas Path is not taking place in 2026. The organisers have confirmed the cancellation. <a href="https://www.joulupolku.fi/seurasaari-christmas-path/">Read their update.</a></p></aside>
       </div></section>
       <section id="guides" className="shell joulu-section"><div className="joulu-heading"><p className="eyebrow">Make it your own</p><h2>A little more about Joulu.</h2><p>Get acquainted with the traditions and foods that make the season special here.</p></div><div className="joulu-guides">{jouluGuides.map((guide, index) => <Link className={`joulu-guide joulu-guide--${index}`} key={guide.slug} href={`/joulu/${guide.slug}/`}><div className="joulu-guide__image"><Image src={jouluGuideImages[guide.slug].src} alt={jouluGuideImages[guide.slug].alt} fill sizes="(max-width: 680px) 100vw, (max-width: 900px) 48vw, 32vw" /></div><div className="joulu-guide__copy"><span>{guide.label}</span><h3>{guide.title}</h3><p>{guide.summary}</p><span className="joulu-guide__arrow" aria-hidden="true">↗</span></div></Link>)}</div></section>
       <section id="practical" className="shell joulu-section joulu-practical"><div><p className="eyebrow">Before you head out</p><h2>A few useful things.</h2><p>Christmas can be a quiet time for shops and services. Check holiday hours and your journey before setting off, and post gifts early if you are sending something home.</p></div><div className="joulu-practical__links"><a href="https://www.posti.fi/en/christmas/dates">Posti’s Christmas mailing dates ↗</a><a href="https://www.hsl.fi/en/travelling/bank-holidays-and-changes-to-public-transport-services">HSL holiday timetables ↗</a><a href="https://www.hel.fi/en/news/helsinki-in-winter-invites-you-to-enjoy-yourself-from-holiday-markets-to-new-years-celebrations">City of Helsinki seasonal programme ↗</a><Link href="/events/">More upcoming events →</Link></div></section>
-      <div className="shell joulu-checked"><p>Event details checked {jouluReviewed}. Schedules and availability can change; please check organisers before heading out.</p><p>Traditions: <a href="https://finland.fi/christmas/a-time-of-tradition/">thisisFINLAND</a> · <a href="https://finland.fi/facts-stats-and-info/the-finnish-flag/">Finnish flag days</a>. Header image is an illustrative seasonal image.</p></div>
+      <div className="shell joulu-checked"><p>Event details checked {decemberEventsReviewed}. Schedules and availability can change; please check organisers before heading out.</p><p>Traditions: <a href="https://finland.fi/christmas/a-time-of-tradition/">thisisFINLAND</a> · <a href="https://finland.fi/facts-stats-and-info/the-finnish-flag/">Finnish flag days</a>. Header image is an illustrative seasonal image.</p></div>
     </main>
   )
 }

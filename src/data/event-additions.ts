@@ -1,6 +1,8 @@
 import type { CityEvent } from './events'
+import { decemberCalendarEvents } from './december-events'
 
 export const eventAdditions: CityEvent[] = [
+  ...decemberCalendarEvents,
   {
     slug: 'helsinki-philharmonic-outdoor-screening-2026',
     title: 'Helsinki Philharmonic outdoor screening',

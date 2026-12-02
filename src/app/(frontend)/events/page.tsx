@@ -89,7 +89,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
           <button type="submit">Find events</button>
         </form>
         <EventsMap events={filteredEvents} />
-        {filteredEvents.length ? <div className="event-grid">{filteredEvents.map((event) => <EventCard event={event} key={event.slug} />)}</div> : <div className="empty-state"><h2>No events match <em>those filters</em></h2><p>Try another category or remove a filter.</p></div>}
+        {filteredEvents.length ? <div className="event-grid">{filteredEvents.map((event) => <EventCard event={event} key={event.slug} />)}</div> : allEvents.length ? <div className="empty-state"><h2>No events match <em>those filters</em></h2><p>Try another category or <Link href="/events/#events-listing">see all upcoming events</Link>.</p></div> : <div className="empty-state"><h2>No upcoming listings just now</h2><p>In the meantime, see <a href="https://www.hel.fi/en/culture-and-leisure/events-and-hobbies">the City of Helsinki’s events calendar</a> for current plans.</p></div>}
         <div className="event-source-note"><strong>Plans can change.</strong><p>We link every listing to its organiser or a trusted city source. Check the official page before travelling or buying a ticket.</p></div>
       </section>
     </main>

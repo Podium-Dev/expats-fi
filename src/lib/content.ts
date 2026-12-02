@@ -344,6 +344,7 @@ function mapEvent(record: Record<string, unknown>): CityEvent {
 }
 
 export async function getEvents({ upcoming = false }: { upcoming?: boolean } = {}): Promise<CityEvent[]> {
+  const today = upcoming ? helsinkiDateKey() : undefined
   const payload = await getPayload({ config })
   const result = await payload.find({
     collection: 'events',
@@ -351,7 +352,9 @@ export async function getEvents({ upcoming = false }: { upcoming?: boolean } = {
     pagination: false,
     overrideAccess: false,
     sort: 'startDate',
-    where: { status: { equals: 'published' } },
+    where: today
+      ? { and: [{ status: { equals: 'published' } }, { endDate: { greater_than_equal: `${today}T00:00:00.000Z` } }] }
+      : { status: { equals: 'published' } },
   })
   const mapped = result.docs.map((record) => mapEvent(record as unknown as Record<string, unknown>))
   const mappedSlugs = new Set(mapped.map((event) => event.slug))
@@ -359,10 +362,7 @@ export async function getEvents({ upcoming = false }: { upcoming?: boolean } = {
     ...mapped,
     ...eventAdditions.filter((event) => !mappedSlugs.has(event.slug)),
   ].sort((a, b) => a.startDate.localeCompare(b.startDate))
-  if (!upcoming) return combined
-
-  const today = helsinkiDateKey()
-  return combined.filter((event) => event.endDate >= today)
+  return today ? combined.filter((event) => event.endDate >= today) : combined
 }
 
 export async function getEvent(slug: string): Promise<CityEvent | null> {
