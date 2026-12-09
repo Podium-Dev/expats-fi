@@ -6,6 +6,7 @@ import { HubStructuredData } from '@/components/HubStructuredData'
 import { SectionHero } from '@/components/SectionHero'
 import { settlingGuides } from '@/data/settling'
 import { socialMetadata } from '@/lib/seo'
+import './arrival-faq.css'
 
 export const metadata: Metadata = socialMetadata({
   title: 'Moving to Finland checklist: start here',
@@ -26,6 +27,45 @@ const systems = [
   { label: 'Your official details', name: 'DVV', description: 'Personal data, identity code, address and municipality of residence.', url: 'https://dvv.fi/en/foreigner-registration' },
   { label: 'Tax and tax cards', name: 'Vero', description: 'Tax cards, tax residency, MyTax and working in Finland.', url: 'https://www.vero.fi/en/individuals/tax-cards-and-tax-returns/arriving_in_finland/' },
   { label: 'Benefits', name: 'Kela', description: 'Benefit eligibility, Kela cards and notifying Kela of your move.', url: 'https://www.kela.fi/moving-to-finland' },
+] as const
+
+const movingQuestions = [
+  {
+    question: 'I’ve just moved to Finland. What should I sort out first?',
+    answer: 'Check what lets you stay in Finland and which registrations apply to you. Then book any appointments you’ll need, get your documents together and work through banking, tax and healthcare one at a time.',
+    label: 'Follow the first 90 days checklist',
+    href: '/start-here/first-90-days-in-finland/',
+  },
+  {
+    question: 'Do I go to Migri or DVV?',
+    answer: 'Migri handles residence permits and registration of EU citizens’ right of residence. DVV handles your registered personal details, address and municipality of residence. Nordic citizens use DVV rather than registering their right of residence with Migri.',
+    label: 'Check your route with Migri',
+    href: 'https://migri.fi/en/i-want-to-come-to-finland',
+  },
+  {
+    question: 'Is a Finnish personal identity code the same as a municipality of residence?',
+    answer: 'No. The identity code is your personal number in Finnish records. A municipality of residence is a separate registration that can affect access to local services. Having the code doesn’t mean you’ve been registered in a municipality.',
+    label: 'Check what DVV can register for you',
+    href: 'https://dvv.fi/en/foreigner-registration',
+  },
+  {
+    question: 'Can I open a Finnish bank account while I’m waiting for my identity code?',
+    answer: 'Ask the bank what it can accept in your situation before booking. A basic account and the online banking credentials you can use to identify yourself to public services are two different things. You may be able to open the account before the digital identification side is sorted.',
+    label: 'See what to ask the bank about',
+    href: '/start-here/digital-finland-survival-kit/',
+  },
+  {
+    question: 'Do I get Kela benefits as soon as I move to Finland?',
+    answer: 'Not automatically. Kela looks at your circumstances, including whether you live here permanently or work here, and each benefit has its own rules. A Finnish identity code or registered address isn’t a Kela decision.',
+    label: 'Check Kela’s moving-to-Finland guidance',
+    href: 'https://www.kela.fi/moving-to-finland',
+  },
+  {
+    question: 'What’s a neuvola, and how do I ask for help in English?',
+    answer: 'Neuvola is Finland’s maternity and child health clinic service. It’s where you go for pregnancy follow-ups and routine check-ups for young children. Ask your local clinic about English or interpreting when you first contact them.',
+    label: 'Read our guide to neuvola in English',
+    href: '/family/babies-and-neuvola/',
+  },
 ] as const
 
 export default function StartHerePage() {
@@ -69,6 +109,22 @@ export default function StartHerePage() {
 
       <section className="family-real-life" aria-labelledby="arrival-habits-heading">
         <div className="shell family-real-life__inner"><div className="family-real-life__copy"><p className="eyebrow">The habits that help</p><h2 id="arrival-habits-heading">You do not need to sort everything in your <em>first week.</em></h2><p>Finland will still be here if the bank appointment takes another week. Keep moving one dependency at a time.</p></div><ol className="family-real-life__list"><li><span>01</span><div><strong>Book scarce appointments early.</strong><p>You can keep researching while the appointment date approaches.</p></div></li><li><span>02</span><div><strong>Use one exact version of your name.</strong><p>Match your identity document unless an authority tells you otherwise.</p></div></li><li><span>03</span><div><strong>Keep a tiny application timeline.</strong><p>Date, office, reference number, missing item and next follow-up.</p></div></li><li><span>04</span><div><strong>Do not share bank credentials.</strong><p>Use proper authorisations when a partner or trusted person helps.</p></div></li><li><span>05</span><div><strong>Build one recurring human routine.</strong><p>A class, club, café or group helps the country feel like somewhere you live.</p></div></li></ol></div>
+      </section>
+
+      <section id="moving-to-finland-questions" className="shell section arrival-faq" aria-labelledby="arrival-faq-heading">
+        <div className="section-heading">
+          <div><p className="eyebrow">Quick answers</p><h2 id="arrival-faq-heading">Moving to Finland? <em>Start with these questions.</em></h2></div>
+          <p>For when you just want to know what to do next, without opening twelve tabs.</p>
+        </div>
+        <div className="arrival-faq__grid">
+          {movingQuestions.map(({ question, answer, label, href }) => (
+            <article key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+              {href.startsWith('/') ? <Link className="text-link" href={href}>{label} <span aria-hidden="true">→</span></Link> : <a className="text-link" href={href}>{label} <span aria-hidden="true">↗</span></a>}
+            </article>
+          ))}
+        </div>
       </section>
 
       <ContinueExploring

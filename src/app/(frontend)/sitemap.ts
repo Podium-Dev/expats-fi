@@ -33,8 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const reviewed28August = new Date('2026-08-28T00:00:00.000Z')
   const updated14September = new Date('2026-09-14T05:43:45.000Z')
   const updated15September = new Date('2026-09-15T05:37:38.000Z')
-  const updated15SeptemberStartHere = new Date('2026-09-15T12:22:09.000Z')
-  const updated23September = new Date('2026-09-23T10:10:52.000Z')
+  const updated9DecemberStartHere = new Date('2026-12-09T00:00:00.000Z')
   const updated24September = new Date('2026-09-24T00:00:00.000Z')
   const latestArticle = latestDate(articles.map((article) => new Date(article.updatedAt)), updated14September)
   const latestNewsStory = latestDate(newsStories.map((story) => new Date(story.updatedAt)), updated14September)
@@ -44,9 +43,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const latestBusiness = latestDate(businesses.map((business) => new Date(business.updatedAt)), updated14September)
   const latestEmbassy = latestDate(embassies.map((embassy) => new Date(embassy.updatedAt)), updated14September)
   const entries: MetadataRoute.Sitemap = [
-    { url: 'https://expats.fi/', lastModified: latestDate([updated23September, latestNewsStory, latestEvent], updated23September), priority: 1 },
+    { url: 'https://expats.fi/', lastModified: latestDate([updated9DecemberStartHere, latestNewsStory, latestEvent], updated9DecemberStartHere), priority: 1 },
     { url: 'https://expats.fi/about/', lastModified: updated14September, priority: .7 },
-    { url: 'https://expats.fi/start-here/', lastModified: updated15SeptemberStartHere, priority: 1 },
+    { url: 'https://expats.fi/start-here/', lastModified: updated9DecemberStartHere, priority: 1 },
     { url: 'https://expats.fi/culture/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/community/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/community/board/', lastModified: updated24September, priority: .8 },
