@@ -348,3 +348,22 @@ export const migrations = [
   },
   {
     up: migration_20261117_103000_publish_november_seventeen_editorial.up,
+    down: migration_20261117_103000_publish_november_seventeen_editorial.down,
+    name: '20261117_103000_publish_november_seventeen_editorial',
+  },
+  {
+    up: migration_20261123_120000_publish_november_twenty_three_editorial.up,
+    down: migration_20261123_120000_publish_november_twenty_three_editorial.down,
+    name: '20261123_120000_publish_november_twenty_three_editorial',
+  },
+  {
+    up: migration_20261125_120000_publish_november_twenty_five_editorial.up,
+    down: migration_20261125_120000_publish_november_twenty_five_editorial.down,
+    name: '20261125_120000_publish_november_twenty_five_editorial',
+  },
+  {
+    up: migration_20261209_120000_publish_jeslor.up,
+    down: migration_20261209_120000_publish_jeslor.down,
+    name: '20261209_120000_publish_jeslor',
+  },
+];
