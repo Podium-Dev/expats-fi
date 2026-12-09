@@ -81,6 +81,12 @@ export default async function NewsStoryPage({ params }: { params: Promise<{ slug
         <div className="news-story__layout">
           <div>
             <aside className="news-story__takeaway"><span>The useful bit</span><p>{story.practicalSummary}</p></aside>
+            {story.slug === 'hsl-contactless-fare-cap-november-2026' && (
+              <aside className="news-story__takeaway">
+                <span>January 2027 fares</span>
+                <p>The amounts below are the 2026 prices. From 1 January, the cap still follows the matching adult day ticket price. <a className="text-link" href="https://www.hsl.fi/en/hsl/news/news/2026/10/changes-to-fares-from-1-january-2027">Check HSL’s 2027 fare table</a> before you travel.</p>
+              </aside>
+            )}
             <div className="prose news-story__prose"><RichText data={story.content as SerializedEditorState} /></div>
           </div>
           <aside className="news-story__aside">

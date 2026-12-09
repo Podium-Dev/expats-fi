@@ -4,6 +4,14 @@ type NewsImage = {
 }
 
 const newsImages: Record<string, NewsImage> = {
+  'finland-72-hour-home-preparedness-checklist': {
+    src: '/images/heroes/food-supermarket-cart.webp',
+    alt: 'Illustration of everyday groceries for a household shopping trip',
+  },
+  'finland-student-residence-permit-social-assistance-december-2026': {
+    src: '/images/heroes/study-fees-budget.avif',
+    alt: 'Illustration for planning the cost of studying in Finland',
+  },
   'kela-child-home-care-allowance-2027': {
     src: '/images/heroes/family-benefits-budget.jpg',
     alt: 'Illustration for a guide to planning family finances in Finland',

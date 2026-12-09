@@ -165,7 +165,10 @@ export default function HelpPage() {
       <section className="shell section family-guides" aria-labelledby="help-guides-heading">
         <div className="section-heading">
           <div><p className="eyebrow">The calm route through it</p><h2 id="help-guides-heading">What to do, who can help and what <em>to keep.</em></h2></div>
-          <p>These are starting points, not substitutes for emergency, medical or legal advice. Use the linked official service for your exact situation.</p>
+          <div>
+            <p>These are starting points, not substitutes for emergency, medical or legal advice. Use the linked official service for your exact situation.</p>
+            <Link className="text-link" href="/news/finland-72-hour-home-preparedness-checklist/">Get your 72-hour home checklist <span aria-hidden="true">→</span></Link>
+          </div>
         </div>
         <div className="family-guide-grid">
           {helpSections.map((section) => (
