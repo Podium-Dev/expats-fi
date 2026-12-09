@@ -5,6 +5,17 @@ import { labels } from '@/lib/content'
 
 import { SaveBusinessButton } from './SaveBusinessButton'
 
+export function businessPlaceholderImage(business: Business) {
+  if (business.slug !== 'jeslor' || business.logoPath || business.imagePath || business.image) return null
+
+  // Temporary stock photograph: RDNE Stock project, Pexels photo 7648049.
+  return {
+    src: '/businesses/jeslor/desk-placeholder.jpg',
+    alt: 'Stock photo of a pen and blue folder on a meeting table',
+    unoptimized: false,
+  }
+}
+
 export function businessImage(business: Business): { src: string; alt: string; unoptimized: boolean } | null {
   const media = business.image && typeof business.image === 'object' ? business.image : null
   const src = media?.url || media?.thumbnailURL || business.imagePath || ''
@@ -20,7 +31,7 @@ export function businessImage(business: Business): { src: string; alt: string; u
 export function BusinessCard({ business, saved = false, showSave = false }: { business: Business; saved?: boolean; showSave?: boolean }) {
   const categories = labels(business.categories)
   const locations = labels(business.locations)
-  const image = businessImage(business)
+  const image = businessImage(business) ?? businessPlaceholderImage(business)
   const href = `/businesses/${business.slug}/`
 
   return (

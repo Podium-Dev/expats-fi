@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { SaveBusinessButton } from '@/components/SaveBusinessButton'
+import { businessPlaceholderImage } from '@/components/BusinessCard'
 import { JsonLd } from '@/components/JsonLd'
 import { ShareButton } from '@/components/ShareButton'
 import { getAreaGuide } from '@/data/areas'
@@ -72,6 +73,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
   )
   const sameAs = [business.website, business.instagram, business.facebook, business.youtube, business.tiktok].filter((value): value is string => Boolean(value))
   const galleryImages = businessGalleryImages[business.slug] || []
+  const placeholder = businessPlaceholderImage(business)
 
   return (
     <main id="main"><div className="shell detail-shell business-profile">
@@ -82,10 +84,12 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
       <Link className="back-link" href="/businesses/">← Business directory</Link>
       <header className="business-profile__header">
         <div><p className="eyebrow">{categories.join(' · ')}</p><h1>{business.name}</h1><p className="business-profile__summary">{business.summary}</p><div className="business-profile__actions"><SaveBusinessButton businessSlug={business.slug} initialSaved={saved} /><ShareButton contentType="business" path={`/businesses/${business.slug}/`} title={business.name} text={business.summary} /></div></div>
-        <div className={`business-profile__mark${business.logoPath ? ' business-profile__mark--logo' : ''}`} data-business={business.slug} aria-hidden={!business.logoPath}>
+        <div className={`business-profile__mark${business.logoPath || placeholder ? ' business-profile__mark--logo' : ''}`} data-business={business.slug} aria-hidden={!business.logoPath && !placeholder} style={placeholder ? { padding: 0 } : undefined}>
           {business.logoPath
             ? <Image src={business.logoPath} alt={business.logoAlt || `${business.name} logo`} width={220} height={220} />
-            : business.name.slice(0, 1)}
+            : placeholder
+              ? <Image src={placeholder.src} alt={placeholder.alt} width={220} height={220} style={{ objectFit: 'cover' }} />
+              : business.name.slice(0, 1)}
         </div>
       </header>
       <div className="business-profile__body">
