@@ -88,7 +88,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           {business.logoPath
             ? <Image src={business.logoPath} alt={business.logoAlt || `${business.name} logo`} width={220} height={220} />
             : placeholder
-              ? <Image src={placeholder.src} alt={placeholder.alt} width={220} height={220} style={{ objectFit: 'cover' }} />
+              ? <Image src={placeholder.src} alt={placeholder.alt} width={220} height={220} style={{ objectFit: 'cover', objectPosition: '8% center' }} />
               : business.name.slice(0, 1)}
         </div>
       </header>

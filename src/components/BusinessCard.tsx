@@ -8,10 +8,10 @@ import { SaveBusinessButton } from './SaveBusinessButton'
 export function businessPlaceholderImage(business: Business) {
   if (business.slug !== 'jeslor' || business.logoPath || business.imagePath || business.image) return null
 
-  // Temporary stock photograph: RDNE Stock project, Pexels photo 7648049.
+  // Temporary illustration until Jeslor supplies an approved business photo or logo.
   return {
-    src: '/businesses/jeslor/desk-placeholder.jpg',
-    alt: 'Stock photo of a pen and blue folder on a meeting table',
+    src: '/businesses/jeslor/suomi-desk-illustration.jpg',
+    alt: 'Illustrative image of a pen and papers on a meeting table with a small Finnish flag',
     unoptimized: false,
   }
 }
