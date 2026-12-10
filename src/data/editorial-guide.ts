@@ -20,6 +20,7 @@ export type EditorialGuide = {
   summary: string
   intro: string[]
   goodFor: string
+  keyFactsHeading?: string
   keyFacts: string[]
   sections: EditorialSection[]
   insiderTips: string[]

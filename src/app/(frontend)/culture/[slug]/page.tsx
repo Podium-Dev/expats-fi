@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { EditorialGuideDetail } from '@/components/EditorialGuideDetail'
 import { ContinueExploring } from '@/components/ContinueExploring'
-import { cultureGuides, getCultureGuide } from '@/data/culture'
+import { cultureGuideReviewDates, cultureGuides, getCultureGuide } from '@/data/culture'
 import { socialMetadata } from '@/lib/seo'
 
 const seoOverrides: Record<string, { title: string; description: string }> = {
@@ -55,5 +55,5 @@ export default async function CultureGuidePage({ params }: { params: Promise<{ s
         ]}
       />
     : undefined
-  return <EditorialGuideDetail guide={guide} guides={cultureGuides} hubHref="/culture/" hubLabel="How Finland actually works" relatedHeading="More of the cultural bits" reviewedAt="2026-08-27" heroImage={heroImage} extraSection={extraSection} />
+  return <EditorialGuideDetail guide={guide} guides={cultureGuides} hubHref="/culture/" hubLabel="How Finland actually works" relatedHeading="More of the cultural bits" reviewedAt={cultureGuideReviewDates[slug] ?? '2026-08-27'} heroImage={heroImage} extraSection={extraSection} />
 }

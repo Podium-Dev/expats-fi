@@ -92,7 +92,7 @@ export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, related
           <article className="family-detail__story">
             <div className="family-detail__intro">{guide.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             <section className="family-key-facts" aria-labelledby="key-facts-heading">
-              <p className="eyebrow">The quick version</p><h2 id="key-facts-heading">A few things worth knowing first</h2>
+              <p className="eyebrow">The quick version</p><h2 id="key-facts-heading">{guide.keyFactsHeading ?? 'A few things worth knowing first'}</h2>
               <ul>{guide.keyFacts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
             </section>
             {guide.sections.map((section, index) => (

@@ -1,6 +1,10 @@
 import type { EditorialGuide } from './editorial-guide'
 import { finlandExplainedGuides } from './finland-explained'
 
+export const cultureGuideReviewDates: Record<string, string> = {
+  'finnish-workplace-culture': '2026-12-10',
+}
+
 export const cultureGuides: EditorialGuide[] = [
   {
     slug: 'directness-silence-and-making-plans',
@@ -232,18 +236,20 @@ export const cultureGuides: EditorialGuide[] = [
     number: '04',
     label: 'Work culture',
     tags: ['Work', 'Meetings', 'Employment'],
-    title: 'Finnish workplace culture: trust, first names and feedback without the wrapping paper',
-    summary: 'A practical guide to flat hierarchy, independent work, meetings, lunch, boundaries and figuring out what your manager expects.',
+    title: 'Finnish workplace culture: tips for your first week',
+    summary: 'What to ask your manager, how to handle quiet meetings and a few small things that make starting a job in Finland easier.',
     goodFor: 'New employees, international teams and anyone whose manager said “You can decide” and then walked away.',
     intro: [
-      'Finnish workplaces are often described as flat, informal and trusting. That can be brilliant. You may call senior leaders by their first names, receive real responsibility quickly and go home without pretending to be busy for another two hours. It can also be confusing when trust arrives with very little instruction.',
-      'There is no single Finnish workplace culture. A hospital, startup, factory, university and family business will all behave differently. Still, a few common expectations can help you ask better questions and avoid mistaking independence for abandonment.',
+      'Starting a job in Finland? The best thing you can do in week one is ask how your team actually works. A factory, a hospital and a wee startup won’t run the same way, but these questions will help you find your feet in any of them.',
     ],
+    keyFactsHeading: 'A wee checklist for your first week',
     keyFacts: [
-      'First names and informal clothing are common, but professional responsibility still matters.',
-      'Trust often means managing your own work and raising problems before a deadline is missed.',
-      'Feedback may be brief and problem-focused. Ask for examples and priorities rather than guessing at the emotional subtext.',
-      'Occupational healthcare, working time, breaks and collective agreements depend on the employer, role and sector. Check your own documents.',
+      'Ask your manager, “What would you like me to have sorted by Friday?” Find out what matters most, who can help and when they’d like an update.',
+      'Find out where decisions get shared. Ask which chat, inbox or handover to check and what language the team uses. If you miss a decision, ask someone to give you the short version.',
+      'Be ready at the agreed time. If a meeting goes quiet, give it a moment. Before you leave, check what was decided, who’s doing it and by when.',
+      'Say something early if you’re stuck. “I’m waiting on access, so Friday might be tight” is more useful on Wednesday than it is at five on Friday.',
+      'If feedback is brief, ask for an example. “Could you show me what you’d change first?” will get you further than rereading a two-word Teams reply all evening.',
+      'Sort the everyday bits. Ask who to call if you’re sick, what occupational healthcare covers and how hours are recorded. And if you fancy some company, “When do you lot go for lunch?” is a perfectly good start.',
     ],
     sections: [
       {
@@ -297,6 +303,7 @@ export const cultureGuides: EditorialGuide[] = [
       'Learn where the occupational healthcare agreement ends. It may cover far less or far more than you assume.',
     ],
     resources: [
+      { title: 'Finnish working life', description: 'An English-language overview of communication, initiative and everyday workplace habits in Finland.', url: 'https://infofinland.fi/en/work-and-enterprise/finnish-working-life', source: 'InfoFinland' },
       { title: 'Working in Finland', description: 'Official guidance on contracts, conditions, workplace problems and the practical steps around Finnish employment.', url: 'https://www.suomi.fi/guides/work-in-finland', source: 'Suomi.fi' },
       { title: 'Work in Finland', description: 'National guidance for international talent covering work, moving and Finnish working life.', url: 'https://www.workinfinland.com/en/', source: 'Work in Finland' },
       { title: 'Occupational safety and health', description: 'Official employment-relationship guidance and advisory services in English.', url: 'https://tyosuojelu.fi/en/employment-relationship', source: 'Occupational Safety and Health Administration' },
