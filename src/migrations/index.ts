@@ -1,6 +1,7 @@
 import * as migration_20260908_080000_restore_missing_events from './20260908_080000_restore_missing_events';
 import * as migration_20261209_120000_publish_jeslor from './20261209_120000_publish_jeslor';
 import * as migration_20261209_150000_publish_preparedness_and_student_news from './20261209_150000_publish_preparedness_and_student_news';
+import * as migration_20261210_150000_refresh_spouse_permit_guide from './20261210_150000_refresh_spouse_permit_guide';
 import * as migration_20260908_210000_refine_employment_guides from './20260908_210000_refine_employment_guides';
 import * as migration_20260909_070000_publish_pisa_driving_news from './20260909_070000_publish_pisa_driving_news';
 import * as migration_20260910_090000_publish_vacek_valmennus from './20260910_090000_publish_vacek_valmennus';
@@ -371,5 +372,10 @@ export const migrations = [
     up: migration_20261209_150000_publish_preparedness_and_student_news.up,
     down: migration_20261209_150000_publish_preparedness_and_student_news.down,
     name: '20261209_150000_publish_preparedness_and_student_news',
+  },
+  {
+    up: migration_20261210_150000_refresh_spouse_permit_guide.up,
+    down: migration_20261210_150000_refresh_spouse_permit_guide.down,
+    name: '20261210_150000_refresh_spouse_permit_guide',
   },
 ];
