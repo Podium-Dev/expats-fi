@@ -15,11 +15,16 @@ import { getHelsinkiWeather } from '@/lib/weather'
 
 export const dynamic = 'force-dynamic'
 
+const homeTitle = 'Living in Finland: A Practical Guide for Expats'
+const homeDescription = 'An independent English-language guide to moving to and living in Finland. Find help with permits, work, housing and healthcare, plus things to do and ways to meet people.'
+
 export const metadata: Metadata = {
+  title: homeTitle,
+  description: homeDescription,
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Expats.fi | Living in Finland, made clearer',
-    description: 'Friendly, practical help for moving to Finland, building a life here and making the most of Helsinki.',
+    title: `${homeTitle} | Expats.fi`,
+    description: homeDescription,
     url: '/',
     images: [{ url: defaultSocialImage, width: 1600, height: 1067, alt: 'Helsinki Cathedral beneath a blue Finnish sky' }],
   },
@@ -91,15 +96,15 @@ export default async function HomePage() {
   return (
     <main id="main">
       <JsonLd data={[
-        { '@context': 'https://schema.org', ...publisher, description: 'Friendly, practical help for moving to Finland, building a life here and making the most of Helsinki.' },
+        { '@context': 'https://schema.org', ...publisher, description: homeDescription },
         { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Expats.fi', url: siteUrl, publisher, inLanguage: 'en', potentialAction: { '@type': 'SearchAction', target: `${siteUrl}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
       ]} />
       <section className="home-hero">
         <div className="shell home-hero__inner">
           <div className="home-hero__copy">
             <p className="home-hero__kicker"><span aria-hidden="true" />Welcome to Expats.fi<small>60.17° N · 24.94° E</small></p>
-            <h1>Finland is easier when someone shows you <em>where to start.</em></h1>
-            <p className="home-hero__lede">We are building the useful, friendly guide we wish we had when we arrived: clear help with the serious stuff, good reasons to get out of the house and a place to find the people making life here better.</p>
+            <h1>Living in Finland is easier when you know <em>where to start.</em></h1>
+            <p className="home-hero__lede">Expats.fi is an independent English-language guide to moving to and living in Finland. Two Kiwis built it to help you sort the paperwork, find your people and enjoy life here.</p>
             <form className="search-box" action="/search/" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="home">
               <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
               <label className="sr-only" htmlFor="home-search">Search Expats.fi</label>

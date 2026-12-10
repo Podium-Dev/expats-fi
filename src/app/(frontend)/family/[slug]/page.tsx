@@ -46,8 +46,8 @@ const guideImages: Record<string, { src: string; position: string }> = {
 
 const seoOverrides: Record<string, { title: string; description: string }> = {
   'babies-and-neuvola': {
-    title: 'Neuvola in Helsinki: pregnancy and baby clinics',
-    description: 'How Helsinki neuvola services work, including maternity appointments, baby checks, vaccinations, English-language support and how to contact a clinic.',
+    title: 'Neuvola in English: Helsinki maternity and baby clinics',
+    description: 'Not sure how to book a neuvola appointment in Helsinki or ask for an interpreter? Here’s where to start with pregnancy appointments and baby check-ups.',
   },
   'daycare-and-preschool': {
     title: 'Daycare and preschool in Helsinki: applications and fees',

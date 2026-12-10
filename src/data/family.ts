@@ -92,10 +92,11 @@ export const familyGuides: FamilyGuide[] = [
     number: '02',
     label: 'Pregnancy & babies',
     title: 'Having a baby and getting to know neuvola',
-    summary: 'Pregnancy appointments, baby checks, vaccinations and the bit where neuvola looks after the parents too.',
+    summary: 'What neuvola does, how to book in Helsinki and what to do if you need an interpreter.',
     goodFor: 'Expectant parents, families with a baby, and anyone wondering what this “neuvola” word covers.',
     intro: [
       'Neuvola is one of those Finnish ideas that is hard to translate neatly. It is a free maternity and child health clinic, but it is also meant to support the whole family through pregnancy, birth and the years before school.',
+      'Need an interpreter for your first maternity appointment in Helsinki? Call the city’s maternity and child health clinic service to book and tell them which language you need. If you’d rather have the appointment in English, ask what the clinic can arrange when you book.',
       'You do not need to arrive knowing the system. Your nurse can talk through health, feeding, sleep, relationships, mood, vaccinations and development. If home is feeling much harder than the cheerful baby posters suggest, that belongs in the conversation too.',
     ],
     keyFacts: [
@@ -108,7 +109,7 @@ export const familyGuides: FamilyGuide[] = [
       {
         title: 'Starting during pregnancy',
         paragraphs: [
-          'Book the first maternity clinic appointment in Maisa or by phone. If you are unsure about the pregnancy dates, have an underlying condition or need an interpreter, the City asks you to book by phone so the right kind of appointment can be arranged.',
+          'Book the first maternity clinic appointment in Maisa or by phone. If you are unsure about the pregnancy dates, have an underlying condition or need an interpreter, the City asks you to book an in-person visit by phone. If you live outside Helsinki, check the booking instructions for your own area.',
           'Appointments follow the pregnancy and prepare you for birth and early family life. A partner or support person can usually come. If you are new to Finland, say that plainly. Questions about hospital routines, registration and parental leave are ordinary questions here, not an inconvenience.',
         ],
       },

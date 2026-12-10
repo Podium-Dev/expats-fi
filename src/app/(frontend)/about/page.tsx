@@ -81,12 +81,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="shell section about-method" aria-labelledby="about-method-heading">
+      <section id="editorial-standards" className="shell section about-method" aria-labelledby="about-method-heading">
         <div>
           <p className="eyebrow">How we work</p>
           <h2 id="about-method-heading">Useful information you <em>can trust</em></h2>
           <p>For practical guides and news, we begin with official and primary sources wherever possible. We check dates, keep the source links visible and update things as the details move. Community posts can tell us what people are worried about, but they are never treated as proof on their own.</p>
           <p>Business listings and directory features are written in our own voice. Where we are working directly with an owner, we send the piece through so they can correct the facts before it goes live. The warmth is ours. Their story remains theirs.</p>
+          <h3>Spotted something we got wrong?</h3>
+          <p>Send us the page link and tell us what looks off. If you have an official source, pop that in too. We check the detail, fix it if needed and make clear what changed when it affects the advice.</p>
+          <a className="text-link" href="mailto:moi@expats.fi?subject=Expats.fi%20correction">Report a correction <span aria-hidden="true">→</span></a>
         </div>
         <aside>
           <strong>Independent, not official</strong>
