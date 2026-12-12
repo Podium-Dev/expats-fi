@@ -1,3 +1,4 @@
+import { displayDate } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -109,7 +110,7 @@ export default async function EmbassyPage({ params }: { params: Promise<{ slug: 
         <aside className="facts embassy-facts">
           <div><strong>Based in</strong><span>{embassy.city}, {embassy.hostCountry}</span></div>
           <div><strong>Representation</strong><span>{representationLabels[embassy.representationType]}</span></div>
-          <div><strong>Last checked</strong><span>{new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date(embassy.lastVerifiedAt))}</span></div>
+          <div><strong>Last checked</strong><span>{displayDate(embassy.lastVerifiedAt)}</span></div>
           {embassy.website && <div><strong>Mission website</strong><a href={embassy.website} target="_blank" rel="noreferrer">Open official website ↗</a></div>}
           {embassy.phone && <div><strong>Phone</strong><a href={`tel:${embassy.phone}`}>{embassy.phone}</a></div>}
           {embassy.email && <div><strong>Email</strong><a href={`mailto:${embassy.email}`}>{embassy.email}</a></div>}

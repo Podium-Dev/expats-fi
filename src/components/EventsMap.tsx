@@ -1,5 +1,6 @@
 'use client'
 
+import { eventDates } from '@/lib/display-date'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Map as LeafletMap, Marker as LeafletMarker } from 'leaflet'
@@ -78,7 +79,7 @@ function MapCanvas({ events, selectedSlug, onSelect, compact = false }: {
         const title = document.createElement('strong')
         title.textContent = event.title
         const details = document.createElement('span')
-        details.textContent = `${event.dateLabel} · ${event.district}`
+        details.textContent = `${eventDates(event)} · ${event.district}`
         const link = document.createElement('a')
         link.href = `/events/${event.slug}/`
         link.textContent = 'Plan your visit →'
@@ -138,7 +139,7 @@ export function EventsMap({ events }: { events: CityEvent[] }) {
           {mappedEvents.map((event, index) => (
             <li key={event.slug} data-active={event.slug === activeSlug || undefined}>
               <button type="button" onClick={() => setSelectedSlug(event.slug)} aria-pressed={event.slug === activeSlug}>
-                <span>{index + 1}</span><span><strong>{event.title}</strong><small>{event.district} · {event.dateLabel}</small></span>
+                <span>{index + 1}</span><span><strong>{event.title}</strong><small>{event.district} · {eventDates(event)}</small></span>
               </button>
               <Link href={`/events/${event.slug}/`} aria-label={`Open ${event.title}`}>→</Link>
             </li>

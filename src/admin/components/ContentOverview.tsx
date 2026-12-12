@@ -1,3 +1,4 @@
+import { displayDate } from '@/lib/display-date'
 import config from '@payload-config'
 import Link from 'next/link'
 import { getPayload, type CollectionSlug, type Where } from 'payload'
@@ -133,12 +134,6 @@ async function getMetrics() {
   }
 }
 
-function formatSubmissionDate(value: string): string {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return 'Date unknown'
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date)
-}
-
 function reportTargetLabel(report: CommunityReport): string {
   if (report.targetType === 'post') {
     return report.post && typeof report.post === 'object' ? report.post.title : `Post #${report.post || 'unknown'}`
@@ -240,7 +235,7 @@ export default async function ContentOverview() {
               <div className="expats-admin-dashboard__submission-info">
                 <strong>{submission.businessName}</strong>
                 <span>{submission.category} · {submission.location}</span>
-                <time dateTime={submission.createdAt}>Submitted {formatSubmissionDate(submission.createdAt)}</time>
+                <time dateTime={submission.createdAt}>Submitted {displayDate(submission.createdAt)}</time>
               </div>
               <div className="expats-admin-dashboard__submission-actions">
                 <Link className="expats-admin-dashboard__open-review" href={`/admin/collections/business-submissions/${submission.id}`}>Open review</Link>
@@ -265,7 +260,7 @@ export default async function ContentOverview() {
                 <strong>{communityContributionLabel(kind, item)}</strong>
                 <span>{kind === 'post' ? 'Post' : 'Reply'} by {communityAuthorLabel(item)} · {item.status === 'flagged' ? 'Needs attention' : 'New member review'}</span>
                 <small className="expats-admin-dashboard__screening-note">{communityScreeningLabel(item)}</small>
-                <time dateTime={item.createdAt}>Submitted {formatSubmissionDate(item.createdAt)}</time>
+                <time dateTime={item.createdAt}>Submitted {displayDate(item.createdAt)}</time>
               </div>
               <div className="expats-admin-dashboard__submission-actions">
                 <Link className="expats-admin-dashboard__open-review" href={`/admin/collections/community-${kind === 'post' ? 'posts' : 'comments'}/${item.id}`}>Open</Link>
@@ -289,7 +284,7 @@ export default async function ContentOverview() {
               <div className="expats-admin-dashboard__submission-info">
                 <strong>{reportTargetLabel(report)}</strong>
                 <span>{communityReportReasonLabels[report.reason]} · {report.targetType === 'post' ? 'Post' : 'Reply'}</span>
-                <time dateTime={report.createdAt}>Reported {formatSubmissionDate(report.createdAt)}</time>
+                <time dateTime={report.createdAt}>Reported {displayDate(report.createdAt)}</time>
               </div>
               <div className="expats-admin-dashboard__submission-actions">
                 <Link className="expats-admin-dashboard__open-review" href={`/admin/collections/community-reports/${report.id}`}>Open report</Link>
@@ -313,7 +308,7 @@ export default async function ContentOverview() {
                 <strong>{post.title}</strong>
                 <span>{editorialStatusLabel(post.editorialStatus)} · {post.status === 'published' ? 'Live conversation' : 'Not public'}</span>
                 {post.editorialNotes && <small className="expats-admin-dashboard__editorial-note">{post.editorialNotes}</small>}
-                <time dateTime={post.updatedAt}>Updated {formatSubmissionDate(post.updatedAt)}</time>
+                <time dateTime={post.updatedAt}>Updated {displayDate(post.updatedAt)}</time>
               </div>
               <div className="expats-admin-dashboard__submission-actions">
                 {post.status === 'published' && <Link className="expats-admin-dashboard__open-review" href={`/community/board/${post.slug}/`}>Read conversation</Link>}

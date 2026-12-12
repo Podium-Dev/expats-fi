@@ -15,7 +15,7 @@ export const finlandExplainedGuides: EditorialGuide[] = [
     ],
     keyFacts: [
       'The area that is now Finland was part of the Swedish realm for centuries and became an autonomous Grand Duchy within the Russian Empire in 1809.',
-      'Parliament approved Finland\u2019s declaration of independence on 6 December 1917, which is why Independence Day falls on that date.',
+      'Parliament approved Finland\u2019s declaration of independence on 06-12-1917, which is why Independence Day falls on that date.',
       'The 1918 Civil War left deep divisions that shaped politics, families and public memory for decades.',
       'Finland fought the Soviet Union in the Winter War and Continuation War, then rebuilt while resettling more than 400,000 people from ceded territories.',
       'The S\u00e1mi are the Indigenous people of S\u00e1pmi, a cultural region extending across the north of Finland, Norway, Sweden and Russia.',

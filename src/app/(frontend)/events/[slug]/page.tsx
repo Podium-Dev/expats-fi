@@ -1,3 +1,4 @@
+import { datesInText, eventDates } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -43,7 +44,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
       <Link className="back-link" href="/events/">← All Helsinki events</Link>
       <header className="event-detail__header">
         <div><div className="event-detail__kicker"><span>{event.category}</span>{event.free && <span>Free</span>}{event.familyFriendly && <span>Family-friendly</span>}</div><h1>{event.title}</h1><p>{event.blurb}</p><div className="detail-share"><ShareButton contentType="event" path={`/events/${event.slug}/`} title={event.title} text={event.blurb} /></div></div>
-        <div className="event-detail__when"><strong>{event.dateLabel}</strong><span>{event.timeLabel}</span></div>
+        <div className="event-detail__when"><strong>{eventDates(event)}</strong><span>{event.timeLabel}</span></div>
       </header>
       {hasPassed && <div className="verification-callout"><strong>This event has now wrapped up</strong><p>We have kept the page here for anyone following an old link. <Link href="/events/">See what is coming up around Helsinki instead.</Link></p></div>}
       <div className="event-detail__layout">
@@ -55,13 +56,13 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <aside className="event-detail__aside">
           <EventLocationMap event={event} />
           <div className="event-detail__facts">
-            <div><strong>When</strong><span>{event.dateLabel}<br />{event.timeLabel}</span></div>
+            <div><strong>When</strong><span>{eventDates(event)}<br />{event.timeLabel}</span></div>
             <div><strong>Where</strong><span>{event.location}<br />{event.address}</span></div>
             <div><strong>Cost</strong><span>{event.price}</span></div>
             {event.ageNote && <div><strong>Age guidance</strong><span>{event.ageNote}</span></div>}
             <div><strong>Before you go</strong><span>{event.bookingNote}</span></div>
             <a className="button" href={event.sourceUrl} target="_blank" rel="noreferrer">Check official details ↗</a>
-            <small>Source: {event.sourceName}<br />Checked {event.lastChecked}</small>
+            <small>Source: {event.sourceName}<br />Checked {datesInText(event.lastChecked)}</small>
           </div>
         </aside>
       </div>

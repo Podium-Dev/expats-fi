@@ -1,3 +1,4 @@
+import { datesInText } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -64,8 +65,8 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
             {featuredImage && <Link className="news-lead__image" href={`/news/${featured.slug}/`} aria-label={`Read ${featured.title}`}><Image src={featuredImage.src} alt={featuredImage.alt} width={1600} height={900} sizes="(max-width: 760px) 100vw, 42vw" /><span aria-hidden="true">FI News</span></Link>}
             <div className="news-lead__copy">
               <div className="news-lead__meta"><span>{featured.category}</span><span>{featured.readingMinutes} min read</span></div>
-              <h2><Link href={`/news/${featured.slug}/`}>{featured.title}</Link></h2>
-              <p>{featured.standfirst}</p>
+              <h2><Link href={`/news/${featured.slug}/`}>{datesInText(featured.title)}</Link></h2>
+              <p>{datesInText(featured.standfirst)}</p>
               <Link className="news-lead__link" href={`/news/${featured.slug}/`}>Get the full story <span aria-hidden="true">→</span></Link>
             </div>
           </article>

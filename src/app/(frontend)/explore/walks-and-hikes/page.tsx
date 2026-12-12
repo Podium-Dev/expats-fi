@@ -1,3 +1,4 @@
+import { datesInText } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
@@ -73,7 +74,7 @@ export default function WalksAndHikesPage() {
                     <a href={hikeHslUrl(hike)} target="_blank" rel="noreferrer">Plan with HSL ↗</a>
                     <a href={hikeGoogleMapsUrl(hike)} target="_blank" rel="noreferrer">Driving directions ↗</a>
                   </div>
-                  <small className="hike-guide__checked">Details checked {hike.lastChecked}. Conditions and services can change.</small>
+                  <small className="hike-guide__checked">Details checked {datesInText(hike.lastChecked)}. Conditions and services can change.</small>
                 </div>
               </article>
             ))}

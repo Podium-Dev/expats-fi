@@ -1,3 +1,4 @@
+import { displayDate } from './display-date'
 import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
 
@@ -381,7 +382,7 @@ export async function getEvent(slug: string): Promise<CityEvent | null> {
 function reviewDate(value: unknown): string {
   const raw = dateOnly(value)
   if (!raw) return ''
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${raw}T00:00:00Z`))
+  return displayDate(raw)
 }
 
 export async function getLearningPageData(): Promise<{

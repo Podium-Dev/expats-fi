@@ -1,5 +1,6 @@
 'use client'
 
+import { displayDate } from '@/lib/display-date'
 import { useEffect, useState } from 'react'
 
 import type { HelsinkiWeather } from '@/lib/weather'
@@ -8,13 +9,6 @@ const timeFormatter = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Helsinki',
   hour: '2-digit',
   minute: '2-digit',
-})
-
-const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Helsinki',
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
 })
 
 export function HelsinkiNow({ initialNow, weather }: { initialNow: string; weather: HelsinkiWeather | null }) {
@@ -31,7 +25,7 @@ export function HelsinkiNow({ initialNow, weather }: { initialNow: string; weath
         <p className="helsinki-now__label">Helsinki right now</p>
         <p className="helsinki-now__time">
           <time dateTime={now.toISOString()}>{timeFormatter.format(now)}</time>
-          <span>{dateFormatter.format(now)}</span>
+          <span>{displayDate(now)}</span>
         </p>
       </div>
       {weather && (

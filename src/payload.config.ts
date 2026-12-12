@@ -2,7 +2,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'node:path'
-import { buildConfig } from 'payload'
+import { buildConfig, type CollectionConfig } from 'payload'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
@@ -28,8 +28,22 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 
+// Payload's date picker has its own format independent of the admin list view.
+function withDateDisplay(collection: CollectionConfig): CollectionConfig {
+  return {
+    ...collection,
+    fields: collection.fields.map((field) => {
+      if (field.type !== 'date') return field
+      const date = field.admin?.date
+      const displayFormat = date?.pickerAppearance === 'dayAndTime' ? 'dd-MM-yyyy HH:mm' : 'dd-MM-yyyy'
+      return { ...field, admin: { ...field.admin, date: { ...date, displayFormat } } }
+    }),
+  }
+}
+
 export default buildConfig({
   admin: {
+    dateFormat: 'dd-MM-yyyy HH:mm',
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     components: {
@@ -40,7 +54,7 @@ export default buildConfig({
       titleSuffix: ' | Expats.fi',
     },
   },
-  collections: [Users, Members, Articles, NewsStories, Businesses, BusinessSubmissions, CommunityPosts, CommunityComments, CommunityReports, Embassies, Events, LearningPaths, LearningResources, Media, PracticeGroups, YkiResources],
+  collections: [Users, Members, Articles, NewsStories, Businesses, BusinessSubmissions, CommunityPosts, CommunityComments, CommunityReports, Embassies, Events, LearningPaths, LearningResources, Media, PracticeGroups, YkiResources].map(withDateDisplay),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'local-development-secret-change-me',
   serverURL,

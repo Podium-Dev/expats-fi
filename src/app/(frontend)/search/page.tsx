@@ -1,3 +1,4 @@
+import { datesInText, eventDates } from '@/lib/display-date'
 import { cities } from '@/data/cities'
 import { normalizeSearch, relevance, shortcutFor, shortcuts } from '@/lib/discovery'
 import { housingGuides } from '@/data/housing'
@@ -202,9 +203,9 @@ function ResultSection({ group }: { group: ResultGroup }) {
               {result.meta && <small>{result.meta}</small>}
             </div>
             <h3>
-              <Link href={result.href}>{result.title}</Link>
+              <Link href={result.href}>{datesInText(result.title)}</Link>
             </h3>
-            <p>{excerpt(result.description)}</p>
+            <p>{excerpt(datesInText(result.description))}</p>
             <Link className="text-link" href={result.href}>
               Open this result <span aria-hidden="true">→</span>
             </Link>
@@ -350,7 +351,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       label: 'Event',
       title: event.title,
       description: event.blurb,
-      meta: `${event.dateLabel} · ${event.location}`,
+      meta: `${eventDates(event)} · ${event.location}`,
     }))
   const businessResults: SearchResult[] = businesses
     .filter((business) =>
@@ -533,7 +534,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <div className="action-panel">
             <p className="eyebrow">Best match</p>
             <h2>
-              <Link href={best.href}>{best.title} →</Link>
+              <Link href={best.href}>{datesInText(best.title)} →</Link>
             </h2>
             {best.href.includes('teeth-cleaning') && (
               <p>This guide covers dental costs. Ask providers directly about appointments in English.</p>

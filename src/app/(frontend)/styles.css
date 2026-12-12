@@ -301,8 +301,8 @@ h1 em { color: var(--blue); }
 .home-event-list { align-self: start; border-block-start: var(--rule); }
 .home-event-list > a { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 1.4rem; padding: 1.5rem 0; border-block-end: 1px solid var(--line); text-decoration: none; }
 .home-event-list__date { block-size: 5.2rem; display: grid; align-content: center; justify-items: center; border-radius: 1rem; background: var(--amber-soft); color: var(--ink); line-height: 1; transition: background 180ms ease, color 180ms ease; }
-.home-event-list__date strong { font-size: 2rem; font-weight: 740; letter-spacing: -.05em; }
-.home-event-list__date span { margin-block-start: .3rem; color: var(--coral-ink); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.home-event-list__date strong { font-size: 1.3rem; font-weight: 740; letter-spacing: -.05em; }
+.home-event-list__date span { margin-block-start: .3rem; color: var(--coral-ink); font-size: .64rem; font-weight: 700; letter-spacing: -.025em; text-transform: uppercase; }
 .home-event-list > a:hover .home-event-list__date { background: var(--ink); color: var(--paper); }
 .home-event-list > a:hover .home-event-list__date span { color: var(--mint); }
 .home-event-list__body { display: grid; gap: .35rem; }
@@ -398,6 +398,7 @@ h1 em { color: var(--blue); }
   .home-hub-grid > a { min-block-size: 11.5rem; }
   .home-event-list > a { grid-template-columns: 3.8rem minmax(0, 1fr); gap: 1rem; }
   .home-event-list__date { block-size: 4.4rem; }
+  .home-event-list > a .home-event-list__date span, .event-card .event-card__date span { font-size: .59rem; }
   .directory-callout { padding: 1.4rem; }
   .directory-callout .button { inline-size: 100%; }
   .site-footer__grid { grid-template-columns: 1fr; }
@@ -652,8 +653,8 @@ h1 em { color: var(--blue); }
 
 .event-card { min-inline-size: 0; display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 1.3rem; padding-block-start: 1.4rem; border-block-start: var(--rule); }
 .event-card__date { inline-size: 4.6rem; block-size: 5.2rem; display: grid; align-content: center; justify-items: center; border-radius: 1rem; background: var(--amber-soft); color: var(--ink); line-height: 1; }
-.event-card__date strong { font-size: 2rem; font-weight: 740; letter-spacing: -.05em; }
-.event-card__date span { margin-block-start: .3rem; color: var(--coral-ink); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.event-card__date strong { font-size: 1.3rem; font-weight: 740; letter-spacing: -.05em; }
+.event-card__date span { margin-block-start: .3rem; color: var(--coral-ink); font-size: .64rem; font-weight: 700; letter-spacing: -.025em; text-transform: uppercase; }
 .event-card__body { min-inline-size: 0; display: flex; flex-direction: column; }
 .event-card__meta { display: flex; flex-wrap: wrap; gap: .3rem .7rem; color: var(--muted); font-size: .72rem; font-weight: 720; letter-spacing: .07em; text-transform: uppercase; }
 .event-card__meta span + span::before { margin-inline-end: .7rem; content: "·"; }
@@ -712,7 +713,7 @@ h1 em { color: var(--blue); }
 @media (max-width: 480px) {
   .event-card { grid-template-columns: 3.8rem minmax(0, 1fr); gap: 1rem; }
   .event-card__date { inline-size: 3.8rem; block-size: 4.4rem; }
-  .event-card__date strong { font-size: 1.65rem; }
+  .event-card__date strong { font-size: 1.3rem; }
 }
 
 

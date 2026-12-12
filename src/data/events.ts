@@ -1,3 +1,4 @@
+import { displayDate } from '../lib/display-date'
 import { eventAdditions } from './event-additions'
 
 export const eventCategories = [
@@ -457,11 +458,11 @@ export function getUpcomingEvents(): CityEvent[] {
     .sort((a, b) => a.startDate.localeCompare(b.startDate))
 }
 
-export function eventDateParts(event: CityEvent): { day: string; month: string } {
-  const [year, month, day] = event.startDate.split('-').map(Number)
-  const date = new Date(Date.UTC(year, month - 1, day))
+const weekday = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'UTC' })
+
+export function eventDateParts(event: CityEvent) {
   return {
-    day: new Intl.DateTimeFormat('en-GB', { day: '2-digit', timeZone: 'UTC' }).format(date),
-    month: new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' }).format(date),
+    weekday: weekday.format(new Date(event.startDate)),
+    date: displayDate(event.startDate),
   }
 }

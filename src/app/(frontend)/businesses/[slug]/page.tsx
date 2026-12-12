@@ -1,3 +1,4 @@
+import { datesInText } from '@/lib/display-date'
 import { businessVerificationLabel,isPubliclyVerifiedBusiness } from '@/lib/business-verification'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -98,7 +99,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         <article>
           <h2>About {business.name}</h2>
           {business.description.split(/\n\s*\n/).map((paragraph, index) => (
-            <p key={`${business.slug}-paragraph-${index}`}>{paragraph}</p>
+            <p key={`${business.slug}-paragraph-${index}`}>{datesInText(paragraph)}</p>
           ))}
           {business.imagePath && <figure className="business-profile__image" data-business={business.slug}><Image src={business.imagePath} alt={business.imageAlt || business.name} width={1200} height={900} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1280px) 65vw, 47rem" /></figure>}
           {galleryImages.length > 0 && (

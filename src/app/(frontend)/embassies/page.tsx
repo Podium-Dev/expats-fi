@@ -61,7 +61,7 @@ export default async function EmbassiesPage({ searchParams }: { searchParams: Pr
         </form><datalist id="countries">{allEmbassies.map(e=><option key={e.slug} value={e.country}/>)}</datalist>
         <div id="missions" className="filter-target"><p>Matches include missions based in another country. Check the host city before travelling.</p></div>
         <EmbassyDirectoryView key={[q,region,type,view].join('|')} embassies={embassies} initialView={view === 'map' ? 'map' : 'list'} />
-        <div className="source-notice"><strong>Official starting point</strong><p>Representation details can change. Records were checked against the Finnish Ministry for Foreign Affairs’ Helsinki Diplomatic List on 3 August 2026.</p><a href="https://um.fi/the-helsinki-diplomatic-list" target="_blank" rel="noreferrer">Open the official diplomatic list ↗</a></div>
+        <div className="source-notice"><strong>Official starting point</strong><p>Representation details can change. Records were checked against the Finnish Ministry for Foreign Affairs’ Helsinki Diplomatic List on 03-08-2026.</p><a href="https://um.fi/the-helsinki-diplomatic-list" target="_blank" rel="noreferrer">Open the official diplomatic list ↗</a></div>
       </section>
     </main>
   )

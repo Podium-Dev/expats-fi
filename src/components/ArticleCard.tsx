@@ -1,3 +1,4 @@
+import { datesInText } from '@/lib/display-date'
 import Link from 'next/link'
 import type { Article } from '@/payload-types'
 import { articleSeoDescription, articleSeoTitle } from '@/lib/article-journeys'
@@ -21,8 +22,8 @@ export function ArticleCard({
   return (
     <article className="article-card" data-featured={featured || undefined}>
       <div className="article-card__meta"><span>{article.category}</span><span>{article.readingMinutes} min read</span></div>
-      <h3><Link href={`/resources/${article.slug}/`} data-analytics-event="guide_opened" data-analytics-label={article.slug} data-analytics-position="title">{title}</Link></h3>
-      <p>{description}</p>
+      <h3><Link href={`/resources/${article.slug}/`} data-analytics-event="guide_opened" data-analytics-label={article.slug} data-analytics-position="title">{datesInText(title)}</Link></h3>
+      <p>{datesInText(description)}</p>
       <div className="article-card__actions">
         <Link className="text-link" href={`/resources/${article.slug}/`} data-analytics-event="guide_opened" data-analytics-label={article.slug} data-analytics-position="card_cta">Read the guide <span aria-hidden="true">→</span></Link>
         {showSave && <SaveArticleButton articleSlug={article.slug} initialSaved={saved} compact />}

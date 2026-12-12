@@ -1,3 +1,4 @@
+import { eventDates } from '@/lib/display-date'
 import { shortcuts } from '@/lib/discovery'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -243,12 +244,12 @@ export default async function HomePage() {
               const date = eventDateParts(event)
               return (
                 <Link href={`/events/${event.slug}/`} key={event.slug} data-analytics-event="event_opened" data-analytics-label={event.slug} data-analytics-position="home_list">
-                  <span className="home-event-list__date" aria-hidden="true"><strong>{date.day}</strong><span>{date.month}</span></span>
+                  <span className="home-event-list__date" aria-hidden="true"><strong>{date.weekday}</strong><span>{date.date}</span></span>
                   <span className="home-event-list__body">
                     <span className="home-event-list__meta">{event.category} · {event.district}</span>
                     <strong>{event.title}</strong>
                     <span className="home-event-list__blurb">{event.blurb}</span>
-                    <span className="home-event-list__cta">{event.dateLabel} · Plan your visit →</span>
+                    <span className="home-event-list__cta">{eventDates(event)} · Plan your visit →</span>
                   </span>
                 </Link>
               )

@@ -1,3 +1,4 @@
+import { datesInText } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -77,7 +78,7 @@ export default async function SportsListingPage({ params }: { params: Promise<{ 
         <div className="sports-profile__layout">
           <article className="sports-profile__story">
             <h2>Why it could be a <em>good fit</em></h2>
-            {listing.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {listing.description.map((paragraph) => <p key={paragraph}>{datesInText(paragraph)}</p>)}
 
             <section className="sports-profile__highlights">
               <p className="eyebrow">Good to know</p>
@@ -104,7 +105,7 @@ export default async function SportsListingPage({ params }: { params: Promise<{ 
               <div><strong>Level</strong><span>{listing.level}</span></div>
               <div><strong>Who it suits</strong><span>{listing.audience}</span></div>
               <div><strong>Language</strong><span>{listing.languages.join(' · ')}</span></div>
-              <div><strong>When</strong><span>{listing.schedule}</span></div>
+              <div><strong>When</strong><span>{datesInText(listing.schedule)}</span></div>
               <div><strong>Cost</strong><span>{listing.cost}</span></div>
               <div><strong>Where</strong><span>{listing.location}<br />{listing.address}</span></div>
               {listing.contact && <div><strong>Contact</strong><a href={`mailto:${listing.contact}`}>{listing.contact}</a></div>}
@@ -113,7 +114,7 @@ export default async function SportsListingPage({ params }: { params: Promise<{ 
             <div className="sports-verification" data-official={listing.verification === 'Official source' || undefined}>
               <strong>{listing.verification === 'Official source' ? 'Official source checked' : 'Organisation confirmation pending'}</strong>
               <p>{listing.verification === 'Official source' ? 'This practical information comes from the operator’s official page.' : 'We built this independent community listing from the organisation’s public information and have not presented it as an endorsement.'}</p>
-              <small>Source: {listing.sourceName}<br />Checked {listing.lastChecked}</small>
+              <small>Source: {listing.sourceName}<br />Checked {datesInText(listing.lastChecked)}</small>
             </div>
           </aside>
         </div>

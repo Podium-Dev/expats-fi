@@ -1,3 +1,4 @@
+import { datesInText, displayDate, eventDates } from '@/lib/display-date'
 import Link from 'next/link'
 import { getArticles, getNewsStories, getEvents, getBusinesses } from '@/lib/content'
 import { inWindow, helsinkiDateKey } from '@/lib/events'
@@ -34,13 +35,13 @@ export default async function Briefing() {
   const weekend = events.filter((e) => inWindow(e.startDate, e.endDate, 'weekend')).slice(0, 4)
   return (
     <main id="main" className="shell section briefing">
-      <p className="eyebrow">Preview · {date}</p>
+      <p className="eyebrow">Preview · {displayDate(date)}</p>
       <h1>The Friday briefing</h1>
       <section className="action-panel">
         <h2>This weekend in Helsinki</h2>
         {weekend.map((e) => (
           <p key={e.slug}>
-            <Link href={'/events/' + e.slug + '/'}>{e.title}</Link> · {e.dateLabel}
+            <Link href={'/events/' + e.slug + '/'}>{e.title}</Link> · {eventDates(e)}
           </p>
         ))}
         {!weekend.length && <Link href="/explore/">Choose a day out in Helsinki →</Link>}
@@ -50,15 +51,15 @@ export default async function Briefing() {
         {!news.length && <Link href="/news/">Browse the latest stories →</Link>}
         {news.map((n) => (
           <p key={n.slug}>
-            <Link href={'/news/' + n.slug + '/'}>{n.title}</Link>
+            <Link href={'/news/' + n.slug + '/'}>{datesInText(n.title)}</Link>
           </p>
         ))}
       </section>
       {guide && (
         <section className="action-panel">
           <h2>One practical guide</h2>
-          <Link href={'/resources/' + guide.slug + '/'}>{guide.title}</Link>
-          <p>{guide.description}</p>
+          <Link href={'/resources/' + guide.slug + '/'}>{datesInText(guide.title)}</Link>
+          <p>{datesInText(guide.description)}</p>
         </section>
       )}
       {business && (

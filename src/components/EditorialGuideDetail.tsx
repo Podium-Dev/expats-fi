@@ -1,3 +1,4 @@
+import { displayDate } from '@/lib/display-date'
 import { ArrivalChecklist } from './ArrivalChecklist'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -29,12 +30,7 @@ type EditorialGuideDetailProps = {
 }
 
 export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, relatedHeading, reviewedAt, extraSection, heroImage, tone = 'blue' }: EditorialGuideDetailProps) {
-  const reviewedLabel = new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(`${reviewedAt}T00:00:00Z`))
+  const reviewedLabel = displayDate(reviewedAt)
   const related = guides
     .filter((item) => item.slug !== guide.slug)
     .map((item) => ({

@@ -1,3 +1,4 @@
+import { datesInText, displayDate, formatRichDates } from '@/lib/display-date'
 import { guideContent,sourceFor } from '@/lib/guide-review'
 import { GuideDiscussion } from '@/components/GuideDiscussion'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
@@ -54,9 +55,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const member = await getCurrentMember(await headers())
   const source=sourceFor(article.slug)
   const saved = member ? (await getSavedArticleIds(member.id)).has(article.id) : false
-  const dateFormatter = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Helsinki' })
-  const publishedDate = dateFormatter.format(new Date(article.publishedAt))
-  const updatedDate = dateFormatter.format(new Date(article.updatedAt))
+  const publishedDate = displayDate(article.publishedAt)
+  const updatedDate = displayDate(article.updatedAt)
   const wasUpdated = publishedDate !== updatedDate
   const categoryArticles = await getArticles({ category: article.category })
   const currentIndex = categoryArticles.findIndex((candidate) => candidate.slug === article.slug)
@@ -79,13 +79,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ]} />
         <Link className="back-link" href="/resources/">← All Finland guides</Link>
         <header className={`article-page__header${articleImage ? ' article-page__header--with-image' : ''}`}>
-          <div className="article-page__intro"><p className="eyebrow">{article.category}</p><h1>{title}</h1><p className="article-page__description">{description}</p><div className="article-page__meta"><span>Published {publishedDate}</span>{wasUpdated && <span>Updated {updatedDate}</span>}<span>{article.readingMinutes} min read</span><span>General guidance</span>{article.reviewedAt&&<span>Last reviewed {dateFormatter.format(new Date(article.reviewedAt))}{article.reviewedBy?' by '+article.reviewedBy:''}</span>}</div><div className="article-page__actions"><SaveArticleButton articleSlug={article.slug} initialSaved={saved} /><ShareButton contentType="guide" path={`/resources/${article.slug}/`} title={title} text={description} /></div></div>
+          <div className="article-page__intro"><p className="eyebrow">{article.category}</p><h1>{datesInText(title)}</h1><p className="article-page__description">{datesInText(description)}</p><div className="article-page__meta"><span>Published {publishedDate}</span>{wasUpdated && <span>Updated {updatedDate}</span>}<span>{article.readingMinutes} min read</span><span>General guidance</span>{article.reviewedAt&&<span>Last reviewed {displayDate(article.reviewedAt)}{article.reviewedBy?' by '+article.reviewedBy:''}</span>}</div><div className="article-page__actions"><SaveArticleButton articleSlug={article.slug} initialSaved={saved} /><ShareButton contentType="guide" path={`/resources/${article.slug}/`} title={title} text={description} /></div></div>
           {articleImage && <figure className="article-page__hero"><Image alt={articleImage.alt} fill priority sizes="(max-width: 960px) 100vw, 42vw" src={articleImage.src} /><figcaption>{articleImage.creditUrl ? <a href={articleImage.creditUrl} rel="noreferrer" target="_blank">Photo: {articleImage.credit}</a> : articleImage.credit}</figcaption></figure>}
         </header>
         <div className="article-page__layout">
           <article className="prose">
             {(source||article.officialLink) && <section className="action-panel"><h2>Start here</h2>{source&&!article.officialLink&&<p>{source[3]}</p>}<a data-analytics-event="official_source_clicked" data-analytics-label={article.slug} href={article.officialLink||source?.[2]}>{article.officialLink?'Official guidance':source?.[1]} ↗</a></section>}
-            <RichText data={demoteEmbeddedH1Headings(guideContent(article.content,description)) as SerializedEditorState} />
+            <RichText data={demoteEmbeddedH1Headings(formatRichDates(guideContent(article.content,description))) as SerializedEditorState} />
             <GuideDiscussion category={article.category}/>
           </article>
           <aside className="article-aside"><div><strong>About this guide</strong><p>{article.sourceUrl?.includes('expats.fi') ? 'This is part of the original Expats.fi guide library, kept here and updated as the practical details change.' : 'This is an original Expats.fi editorial guide, written as a practical starting point for life in Finland.'}</p></div>{journeyLinks.length > 0 && <nav className="article-next-steps" aria-label="Next useful steps"><strong>Next useful steps</strong>{journeyLinks.map((item) => <Link href={item.href} key={item.href}><span>{item.title}</span><small>{item.description}</small></Link>)}</nav>}<div><strong>Check before acting</strong><p>Rules, prices and available services can change. Confirm important decisions with the relevant Finnish authority.</p></div></aside>

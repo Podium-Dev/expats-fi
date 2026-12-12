@@ -1,3 +1,4 @@
+import { displayDate } from './display-date'
 import config from '@payload-config'
 import { getPayload, type Payload, type Where } from 'payload'
 
@@ -31,14 +32,8 @@ export function communityAuthorName(value: { anonymous?: boolean | null; anonymo
   return memberName(value.author)
 }
 
-export function formatCommunityDate(value: string): string {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return 'Date unknown'
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(date)
+export function formatCommunityDate(value: string) {
+  return displayDate(value)
 }
 
 export async function getCommunityPosts({

@@ -1,3 +1,4 @@
+import { eventDates } from '@/lib/display-date'
 import { inWindow } from '@/lib/events'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -70,7 +71,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
         <HeroBackdrop src="/images/heroes/events-evening-gathering.webp" position="center 48%" />
         <div className="shell events-hero__inner">
           <div><p className="eyebrow">Helsinki, right now</p><h1>Go somewhere. Meet someone. <em>Find your Helsinki.</em></h1><p>Fresh picks for festivals, gatherings, markets and memorable nights, with the practical details you need before leaving home.</p></div>
-          {featured && <div className="events-hero__spotlight"><span>Coming up</span><strong>{featured.title}</strong><p>{featured.dateLabel} · {featured.location}</p><Link href={`/events/${featured.slug}/`}>See the plan →</Link></div>}
+          {featured && <div className="events-hero__spotlight"><span>Coming up</span><strong>{featured.title}</strong><p>{eventDates(featured)} · {featured.location}</p><Link href={`/events/${featured.slug}/`}>See the plan →</Link></div>}
         </div>
       </header>
       <div className="shell early-search"><div className="quick-links"><Link href="/events/?when=today#events-listing">Today</Link><Link href="/events/?when=weekend#events-listing">This weekend</Link><Link href="/events/?cost=free#events-listing">Free entry</Link></div><form className="filter-form events-filter" action="/events/#events-listing" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="events">

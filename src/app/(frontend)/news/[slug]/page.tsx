@@ -1,3 +1,4 @@
+import { datesInText, displayDate, formatRichDates } from '@/lib/display-date'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
@@ -46,8 +47,8 @@ export default async function NewsStoryPage({ params }: { params: Promise<{ slug
   const story = await getNewsStory(slug)
   if (!story) notFound()
 
-  const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Helsinki' }).format(new Date(story.publishedAt))
-  const checked = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Helsinki' }).format(new Date(story.sourceCheckedAt))
+  const date = displayDate(story.publishedAt)
+  const checked = displayDate(story.sourceCheckedAt)
   const sources = sourcesFrom(story.sources)
   const image = getNewsImage(story.slug)
   const imageUrl = absoluteUrl(image.src)
@@ -70,8 +71,8 @@ export default async function NewsStoryPage({ params }: { params: Promise<{ slug
         <Link className="back-link" href="/news/">← All news</Link>
         <header className="news-story__header">
           <p className="eyebrow">{story.category}</p>
-          <h1>{story.title}</h1>
-          <p className="news-story__standfirst">{story.standfirst}</p>
+          <h1>{datesInText(story.title)}</h1>
+          <p className="news-story__standfirst">{datesInText(story.standfirst)}</p>
           <div className="news-story__meta"><span>{date}</span><span>{story.readingMinutes} min read</span><span>By Expats.fi</span></div>
           <div className="news-story__actions"><ShareButton contentType="news" path={`/news/${story.slug}/`} title={story.title} text={story.standfirst} /></div>
         </header>
@@ -80,18 +81,18 @@ export default async function NewsStoryPage({ params }: { params: Promise<{ slug
 
         <div className="news-story__layout">
           <div>
-            <aside className="news-story__takeaway"><span>The useful bit</span><p>{story.practicalSummary}</p></aside>
+            <aside className="news-story__takeaway"><span>The useful bit</span><p>{datesInText(story.practicalSummary)}</p></aside>
             {story.slug === 'hsl-contactless-fare-cap-november-2026' && (
               <aside className="news-story__takeaway">
                 <span>January 2027 fares</span>
                 <p>The amounts below are the 2026 prices. From 1 January, the cap still follows the matching adult day ticket price. <a className="text-link" href="https://www.hsl.fi/en/hsl/news/news/2026/10/changes-to-fares-from-1-january-2027">Check HSL’s 2027 fare table</a> before you travel.</p>
               </aside>
             )}
-            <div className="prose news-story__prose"><RichText data={story.content as SerializedEditorState} /></div>
+            <div className="prose news-story__prose"><RichText data={formatRichDates(story.content) as SerializedEditorState} /></div>
           </div>
           <aside className="news-story__aside">
             <div><span>Source check</span><strong>Checked {checked}</strong><p>Details can change after publication. We link the material used so you can confirm anything important.</p></div>
-            <div><span>Sources</span><ul>{sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.name} <span aria-hidden="true">↗</span></a></li>)}</ul></div>
+            <div><span>Sources</span><ul>{sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{datesInText(source.name)} <span aria-hidden="true">↗</span></a></li>)}</ul></div>
             <div><span>Something changed?</span><p>Spotted an update or a detail we missed?</p><a href="mailto:moi@expats.fi?subject=News%20story%20update">Give us a heads-up</a></div>
           </aside>
         </div>

@@ -20,7 +20,7 @@
 .joulu-heading p, .joulu-practical p { line-height: 1.65; }
 .joulu-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .joulu-dates article { display: grid; grid-template-columns: 104px 1fr; align-items: start; gap: 16px; padding: 20px; border: 1px solid #ded9ce; background: #fff; border-radius: 15px; }
-.joulu-date { background: #eaf0e8; color: #193b38; border-radius: 10px; text-align: center; padding: 15px 6px; font-size: 1.15rem; font-weight: 800; }
+.joulu-date { background: #eaf0e8; color: #193b38; border-radius: 10px; text-align: center; padding: 12px 3px; font-size: .8rem; font-weight: 750; line-height: 1.45; word-break: keep-all; }
 .joulu-dates h3, .joulu-event h3, .joulu-guide h3 { margin: 0 0 6px; font-size: 1.3rem; line-height: 1.2; }
 .joulu-dates article span { display: block; color: #596961; font-size: .9rem; font-weight: 650; margin-bottom: 8px; }
 .joulu-dates article p, .joulu-event p { margin: 0; line-height: 1.6; }
@@ -76,3 +76,8 @@
 @media (max-width: 680px) { .joulu-promo > a { flex-wrap: wrap; gap: 10px; padding: 16px; } .joulu-promo__tag { width: 100%; } .joulu-promo__action { margin-left: 0; } }
 @media (max-width: 900px) { .joulu-events { grid-template-columns: repeat(2, minmax(0, 1fr)); } .joulu-hero { gap: 22px; } .joulu-guides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .joulu-hero, .joulu-practical, .joulu-dates, .joulu-events, .joulu-guides { grid-template-columns: 1fr; } .joulu-hero { gap: 10px; padding-block: 18px; } .joulu-hero__copy { padding-block: 15px; } .joulu-hero__image { min-height: 260px; } .joulu-section { padding-block: 34px; } .joulu-dates article { grid-template-columns: 82px 1fr; padding: 16px; gap: 12px; } }
+
+@media (max-width: 420px) {
+  .joulu-dates article { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .joulu-date { justify-self: start; padding: 6px 12px; }
+}

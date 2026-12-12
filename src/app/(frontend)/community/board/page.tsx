@@ -1,3 +1,4 @@
+import { displayDate } from '@/lib/display-date'
 import {helsinkiDateKey} from '@/lib/events'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
@@ -26,12 +27,6 @@ type BoardSearchParams = Promise<{ topic?: string; q?: string }>
 function excerpt(value: string, maxLength = 260) {
   const clean = value.trim().replace(/\s+/g, ' ')
   return clean.length > maxLength ? `${clean.slice(0, maxLength).trimEnd()}…` : clean
-}
-
-function displayDate(value: string) {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return 'Date unknown'
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(date)
 }
 
 export default async function CommunityBoardPage({ searchParams }: { searchParams: BoardSearchParams }) {

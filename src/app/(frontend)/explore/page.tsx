@@ -1,3 +1,4 @@
+import { datesInText } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -131,7 +132,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
 
       <section className="shell explore-free section" id="free-days" aria-labelledby="free-days-heading">
         <div className="explore-free__intro"><p className="eyebrow">Save the dates</p><h2 id="free-days-heading">Upcoming free days <em>in 2026</em></h2><p>These are the useful dates still ahead this year. Regular always-free places are in the main directory.</p></div>
-        <div className="explore-free__list">{exploreFreeDates.map((item) => <article key={`${item.date}-${item.place}`}><time>{item.date}</time><div><strong>{item.place}</strong><p>{item.detail}</p></div></article>)}</div>
+        <div className="explore-free__list">{exploreFreeDates.map((item) => <article key={`${item.date}-${item.place}`}><time>{datesInText(item.date)}</time><div><strong>{item.place}</strong><p>{item.detail}</p></div></article>)}</div>
       </section>
 
       <section className="explore-memberships" id="join" aria-labelledby="memberships-heading">

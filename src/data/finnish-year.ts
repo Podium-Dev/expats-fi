@@ -14,7 +14,7 @@ type Celebration = {
 
 export const celebrations: Celebration[] = [
   {
-    slug: 'uusivuosi', name: 'Uusivuosi', english: 'New Year', date: '31 December & 1 January', status: '1 January is a public holiday',
+    slug: 'uusivuosi', name: 'Uusivuosi', english: 'New Year', date: '31 December 2026 & 1 January 2027', status: '1 January is a public holiday',
     summary: 'A little sparkle in the middle of winter, with gatherings, midnight celebrations and a quiet start to January.', alt: 'Two glasses of sparkling drink beside a snowy window on New Year’s Eve',
     sections: [
       { title: 'Welcoming another year', body: 'New Year’s Eve (uudenvuodenaatto) is when many people get together with friends, watch celebrations and count down to midnight. The following day is uudenvuodenpäivä, a public holiday and a good excuse for a slower morning.' },
@@ -24,7 +24,7 @@ export const celebrations: Celebration[] = [
     ], sources: [holidays, traditions, transport, { label: 'City of Helsinki: winter celebrations 2026–27', url: 'https://www.hel.fi/en/news/helsinki-in-winter-invites-you-to-enjoy-yourself-from-holiday-markets-to-new-years-celebrations' }],
   },
   {
-    slug: 'runebergin-paiva', name: 'Runebergin päivä', english: 'Runeberg Day', date: '5 February', status: 'Customary flag day, not a public holiday',
+    slug: 'runebergin-paiva', name: 'Runebergin päivä', english: 'Runeberg Day', date: '5 February 2027', status: 'Customary flag day, not a public holiday',
     summary: 'Meet Finland’s national poet and the little almond cake that makes February a bit sweeter.', alt: 'Runeberg tortes topped with raspberry jam and an icing ring beside coffee',
     sections: [
       { title: 'Who was Runeberg?', body: 'Johan Ludvig Runeberg was a nineteenth-century poet who wrote in Swedish. His poetry became an important part of Finnish national identity; the words of Maamme, Finland’s national anthem, come from his work. His birthday is marked on 5 February.' },
@@ -54,7 +54,7 @@ export const celebrations: Celebration[] = [
     ], sources: [holidays, traditions, daysOff, transport],
   },
   {
-    slug: 'vappu', name: 'Vappu', english: 'May Day', date: '30 April & 1 May', status: '1 May is a public holiday',
+    slug: 'vappu', name: 'Vappu', english: 'May Day', date: '30 April & 1 May 2027', status: '1 May is a public holiday',
     summary: 'Student caps, balloons, sima and picnics as Finland celebrates spring and workers together.', alt: 'A Finnish student cap, sima, doughnuts and streamers on a spring picnic blanket',
     sections: [
       { title: 'A rather different May Day', body: 'Vappu brings together a spring celebration, the labour movement and student traditions. It starts on the evening of 30 April and carries on into 1 May, when the country marks Finnish Labour Day. In Helsinki the city often feels particularly lively, with white student caps and colourful decorations everywhere.' },
@@ -84,7 +84,7 @@ export const celebrations: Celebration[] = [
     ], sources: [holidays, daysOff, transport, { label: 'thisisFINLAND: Finnish remembrance and cemetery candles', url: 'https://finland.fi/christmas/christmas-eve-in-a-candlelit-cemetery/' }],
   },
   {
-    slug: 'itsenaisyyspaiva', name: 'Itsenäisyyspäivä', english: 'Independence Day', date: '6 December', status: 'Public holiday and official flag day',
+    slug: 'itsenaisyyspaiva', name: 'Itsenäisyyspäivä', english: 'Independence Day', date: '6 December 2027', status: 'Public holiday and official flag day',
     summary: 'Two candles in the window, Finnish flags and a chance to understand the history behind a very special day.', alt: 'Two lit candles and a small Finnish flag on a winter windowsill',
     sections: [
       { title: 'What Finland is celebrating', body: 'Finland declared independence on 6 December 1917, after more than a century as an autonomous grand duchy within the Russian Empire. Independence Day is a chance to reflect on the country’s history, including the sacrifices made to protect its independence.' },
@@ -98,5 +98,5 @@ export const celebrations: Celebration[] = [
 export const celebrationHref = (slug: string) => slug === 'joulu' ? '/joulu/' : `/finnish-year/${slug}/`
 export const celebrationImage = (slug: string) => `/images/heroes/finnish-year-${slug}.webp`
 
-export const christmas = { slug: 'joulu', name: 'Joulu', english: 'Christmas', date: '24–26 December', status: '25 & 26 December are public holidays', summary: 'Christmas markets, festive food, family traditions and a little help making the most of December.', alt: 'A festive Finnish table with glögi, pastries and candles' }
+export const christmas = { slug: 'joulu', name: 'Joulu', english: 'Christmas', date: '24–26 December 2026', status: '25 & 26 December are public holidays', summary: 'Christmas markets, festive food, family traditions and a little help making the most of December.', alt: 'A festive Finnish table with glögi, pastries and candles' }
 export const finnishYearCards = [...celebrations, christmas]
