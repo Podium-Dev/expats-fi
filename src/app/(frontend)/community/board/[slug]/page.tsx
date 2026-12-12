@@ -35,6 +35,7 @@ export default async function CommunityPostPage({ params }: RouteContext) {
           <div className="community-post-page__meta"><span>{topicLabel(post.topic)}</span><time dateTime={post.createdAt}>{formatCommunityDate(post.createdAt)}</time></div>
           <h1>{post.title}</h1>
           <p className="community-post-page__byline">By {communityAuthorName(post)}</p>
+            {!post.anonymous&&typeof post.author==='object'&&post.author?.publicIntro&&<aside className="action-panel"><strong>About {communityAuthorName(post)}</strong><p>{post.author.publicIntro}</p></aside>}
         </header>
         <div className="community-post-page__layout">
           <article className="community-post-page__story">

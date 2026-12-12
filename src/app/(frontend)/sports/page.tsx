@@ -64,7 +64,7 @@ export default async function SportsPage({ searchParams }: { searchParams: Promi
   ]
 
   return (
-    <main id="main">
+    <main id="main" className="directory-first">
       <HubStructuredData
         name="Sports and activities in Helsinki"
         description="International sports clubs, beginner-friendly sessions, courses and places to get active around Helsinki."
@@ -88,6 +88,13 @@ export default async function SportsPage({ searchParams }: { searchParams: Promi
         </div>
       </header>
 
+      <div className="shell early-search"><form className="filter-form sports-filter" action="/sports/#sports-directory" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="sports">
+            <label>Search<input name="q" defaultValue={q} placeholder="Rugby, running, swimming…" /></label>
+            <label>Kind<select name="type" defaultValue={type}><option value="">Everything</option>{sportsListingTypes.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Sport<select name="sport" defaultValue={sport}><option value="">All sports</option>{sportsCategories.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Good for<select name="fit" defaultValue={fit}><option value="">Everyone</option><option value="beginner">Beginners</option><option value="family">Families</option></select></label>
+            <button type="submit">Find a fit</button>
+          </form></div>
       <section className="shell sports-branches" aria-labelledby="sports-branches-heading">
         <div className="section-heading">
           <div><p className="eyebrow">Choose your way in</p><h2 id="sports-branches-heading">More than a list <em>of clubs</em></h2></div>
@@ -108,13 +115,6 @@ export default async function SportsPage({ searchParams }: { searchParams: Promi
             <div className="filter-results-copy"><p className="eyebrow">{resultCopy.eyebrow}</p><h2>{resultCopy.title}</h2><p>{resultCopy.intro}</p></div>
             <div className="filter-results-status"><p aria-live="polite">{filteredListings.length} {filteredListings.length === 1 ? 'option' : 'options'} found</p>{hasFilters && <Link href="/sports/#sports-directory">Show everything</Link>}</div>
           </div>
-          <form className="filter-form sports-filter" action="/sports/#sports-directory" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="sports">
-            <label>Search<input name="q" defaultValue={q} placeholder="Rugby, running, swimming…" /></label>
-            <label>Kind<select name="type" defaultValue={type}><option value="">Everything</option>{sportsListingTypes.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label>Sport<select name="sport" defaultValue={sport}><option value="">All sports</option>{sportsCategories.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label>Good for<select name="fit" defaultValue={fit}><option value="">Everyone</option><option value="beginner">Beginners</option><option value="family">Families</option></select></label>
-            <button type="submit">Find a fit</button>
-          </form>
           <SportsMap listings={filteredListings} />
           {filteredListings.length ? <div className="sports-grid">{filteredListings.map((listing) => <SportsCard key={listing.slug} listing={listing} />)}</div> : <div className="empty-state"><h2>No exact match yet</h2><p>Try removing one filter. We are starting in Helsinki and will keep adding more sports, clubs and areas.</p></div>}
           <div className="sports-source-note">

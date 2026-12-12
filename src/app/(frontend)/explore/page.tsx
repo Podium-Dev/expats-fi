@@ -63,7 +63,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   ] as const
 
   return (
-    <main id="main">
+    <main id="main" className="directory-first">
       <HubStructuredData
         name="Things to do in Helsinki"
         description="Museums, family attractions, islands, saunas, libraries, beaches and free things to do around Helsinki."
@@ -89,6 +89,22 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           </aside>
         </div>
       </header>
+      <div className="shell early-search"><form className="filter-form explore-filter" action="/explore/#browse" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="explore">
+            <label>Search<input name="q" defaultValue={q} placeholder="Sauna, island, museum…" /></label>
+            <label>Category<select name="category" defaultValue={category}><option value="">Everything</option>{exploreCategories.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Cost<select name="cost" defaultValue={cost}><option value="">Any price</option><option value="free">Free or has a free option</option></select></label>
+            <label>Good for<select name="fit" defaultValue={fit}><option value="">Everyone</option><option value="family">Families</option></select></label>
+            <label>Setting<select name="setting" defaultValue={setting}><option value="">Any setting</option><option value="indoor">Indoors</option><option value="outdoor">Outdoors</option></select></label>
+            <button type="submit">Find a plan</button>
+          </form></div>
+      <section className="explore-directory" id="browse" aria-label="Helsinki attractions directory">
+        <div className="shell section">
+          <div className="section-heading"><div className="filter-results-copy"><p className="eyebrow">{resultCopy.eyebrow}</p><h2>{resultCopy.title}</h2><p>{resultCopy.intro}</p></div><div className="filter-results-status"><p className="explore-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'place' : 'places'} found</p>{hasFilters && <Link href="/explore/#browse">Show everything</Link>}</div></div>
+
+          {filtered.length ? <div className="explore-grid">{filtered.map((listing) => <ExploreCard key={listing.slug} listing={listing} />)}</div> : <div className="empty-state"><h2>No exact match yet</h2><p>Try removing one filter or searching by a broader word such as museum, beach or family.</p></div>}
+          <div className="explore-source-note"><strong>Prices and schedules move.</strong><p>Every listing links to an official venue or city source. Check that page before travelling, especially for ferries, swimming conditions, seasonal attractions and free days.</p></div>
+        </div>
+      </section>
 
       <JouluCallout />
       <nav className="explore-jump" aria-label="Explore page sections">
@@ -111,21 +127,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <section className="explore-directory" id="browse" aria-label="Helsinki attractions directory">
-        <div className="shell section">
-          <div className="section-heading"><div className="filter-results-copy"><p className="eyebrow">{resultCopy.eyebrow}</p><h2>{resultCopy.title}</h2><p>{resultCopy.intro}</p></div><div className="filter-results-status"><p className="explore-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'place' : 'places'} found</p>{hasFilters && <Link href="/explore/#browse">Show everything</Link>}</div></div>
-          <form className="filter-form explore-filter" action="/explore/#browse" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="explore">
-            <label>Search<input name="q" defaultValue={q} placeholder="Sauna, island, museum…" /></label>
-            <label>Category<select name="category" defaultValue={category}><option value="">Everything</option>{exploreCategories.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label>Cost<select name="cost" defaultValue={cost}><option value="">Any price</option><option value="free">Free or has a free option</option></select></label>
-            <label>Good for<select name="fit" defaultValue={fit}><option value="">Everyone</option><option value="family">Families</option></select></label>
-            <label>Setting<select name="setting" defaultValue={setting}><option value="">Any setting</option><option value="indoor">Indoors</option><option value="outdoor">Outdoors</option></select></label>
-            <button type="submit">Find a plan</button>
-          </form>
-          {filtered.length ? <div className="explore-grid">{filtered.map((listing) => <ExploreCard key={listing.slug} listing={listing} />)}</div> : <div className="empty-state"><h2>No exact match yet</h2><p>Try removing one filter or searching by a broader word such as museum, beach or family.</p></div>}
-          <div className="explore-source-note"><strong>Prices and schedules move.</strong><p>Every listing links to an official venue or city source. Check that page before travelling, especially for ferries, swimming conditions, seasonal attractions and free days.</p></div>
-        </div>
-      </section>
+
 
       <section className="shell explore-free section" id="free-days" aria-labelledby="free-days-heading">
         <div className="explore-free__intro"><p className="eyebrow">Save the dates</p><h2 id="free-days-heading">Upcoming free days <em>in 2026</em></h2><p>These are the useful dates still ahead this year. Regular always-free places are in the main directory.</p></div>

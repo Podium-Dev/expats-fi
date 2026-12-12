@@ -208,6 +208,14 @@ export interface User {
  */
 export interface Member {
   id: number;
+  /**
+   * Optional public contributor introduction. Never show with anonymous contributions.
+   */
+  publicIntro?: string | null;
+  /**
+   * Separate opt-in for the Friday email.
+   */
+  fridayDigest?: boolean | null;
   name: string;
   provider: 'password' | 'google' | 'both';
   googleSubject?: string | null;
@@ -300,6 +308,15 @@ export interface Member {
  */
 export interface Article {
   id: number;
+  /**
+   * Set after checking the linked sources, independently of routine edits.
+   */
+  reviewedAt?: string | null;
+  /**
+   * Public editorial credit
+   */
+  reviewedBy?: string | null;
+  officialLink?: string | null;
   title: string;
   slug: string;
   description: string;
@@ -343,6 +360,20 @@ export interface Article {
  */
 export interface Business {
   id: number;
+  contactClicks?: number | null;
+  websiteClicks?: number | null;
+  /**
+   * Confirmed languages, separated by commas
+   */
+  languages?: string | null;
+  /**
+   * Current opening hours or appointment details
+   */
+  openingHours?: string | null;
+  /**
+   * Paid listing. This displays a sponsored label.
+   */
+  sponsored?: boolean | null;
   name: string;
   slug: string;
   summary: string;
@@ -1047,6 +1078,8 @@ export interface UsersSelect<T extends boolean = true> {
  * via the `definition` "members_select".
  */
 export interface MembersSelect<T extends boolean = true> {
+  publicIntro?: T;
+  fridayDigest?: T;
   name?: T;
   provider?: T;
   googleSubject?: T;
@@ -1089,6 +1122,9 @@ export interface MembersSelect<T extends boolean = true> {
  * via the `definition` "articles_select".
  */
 export interface ArticlesSelect<T extends boolean = true> {
+  reviewedAt?: T;
+  reviewedBy?: T;
+  officialLink?: T;
   title?: T;
   slug?: T;
   description?: T;
@@ -1127,6 +1163,11 @@ export interface NewsStoriesSelect<T extends boolean = true> {
  * via the `definition` "businesses_select".
  */
 export interface BusinessesSelect<T extends boolean = true> {
+  contactClicks?: T;
+  websiteClicks?: T;
+  languages?: T;
+  openingHours?: T;
+  sponsored?: T;
   name?: T;
   slug?: T;
   summary?: T;

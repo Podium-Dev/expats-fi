@@ -15,18 +15,29 @@ export async function PATCH(request: Request) {
   const member = await getCurrentMember(request.headers)
   if (!member) return json({ message: 'Sign in to update your preferences.' }, 401)
 
-  const data = await request.json().catch(() => null) as Record<string, unknown> | null
+  const data = (await request.json().catch(() => null)) as Record<string, unknown> | null
   if (typeof data?.emailUpdates !== 'boolean' || typeof data?.newsletter !== 'boolean') {
     return json({ message: 'Please choose valid email preferences.' }, 400)
   }
 
+  if (data.fridayDigest !== undefined && typeof data.fridayDigest !== 'boolean')
+    return json({ message: 'Invalid Friday preference' }, 400)
+  const fridayDigest = data.fridayDigest ?? member.fridayDigest ?? false
+  if (data.publicIntro !== undefined && (typeof data.publicIntro !== 'string' || data.publicIntro.length > 160))
+    return json({ message: 'Keep the introduction under 161 characters.' }, 400)
+  const publicIntro = typeof data.publicIntro === 'string' ? data.publicIntro.trim() : undefined
   const interests = normaliseMemberInterests(data?.interests)
   const payload = await getPayload({ config: configPromise })
-  const emailPreferencesChanged = member.emailUpdates !== data.emailUpdates || member.newsletter !== data.newsletter
+  const emailPreferencesChanged =
+    member.fridayDigest !== fridayDigest ||
+    member.emailUpdates !== data.emailUpdates ||
+    member.newsletter !== data.newsletter
   await payload.update({
     collection: 'members',
     id: member.id,
     data: {
+      publicIntro,
+      fridayDigest,
       interests,
       emailUpdates: data.emailUpdates,
       newsletter: data.newsletter,
@@ -35,5 +46,5 @@ export async function PATCH(request: Request) {
     overrideAccess: true,
   })
 
-  return json({ ok: true, interests, emailUpdates: data.emailUpdates, newsletter: data.newsletter })
+  return json({ ok: true, fridayDigest, interests, emailUpdates: data.emailUpdates, newsletter: data.newsletter })
 }

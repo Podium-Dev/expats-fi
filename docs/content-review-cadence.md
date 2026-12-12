@@ -12,7 +12,7 @@ Expats.fi should remain useful after publication. A guide that still reads well 
 - Check event details against the organiser before publication and remove ended events from active discovery automatically.
 - Correct material changes as soon as they are discovered. The calendar is a backstop, not a reason to wait.
 
-The admin dashboard shows published high-change guides whose `updatedAt` date is more than 90 days old. Saving a guide after a proper source review resets its place in that queue.
+The admin dashboard flags published high-change articles when reviewedAt is missing or more than 90 days old. Record the review date and public reviewer credit after checking sources. Routine saves leave this date unchanged. The officialLink field overrides the default action link. Guides stored in the repository still have their own review dates.
 
 ## What a review includes
 
@@ -36,4 +36,4 @@ Review affected guides outside the normal cycle when:
 
 ## Ownership
 
-Uriah and Kieran can complete reviews directly. An editor may prepare an update, but high-stakes changes should be checked against the primary source before publication. The reviewer should make the actual update in Payload so the dashboard receives a reliable fresh timestamp.
+Uriah and Kieran can complete reviews directly. An editor may prepare an update, but high-stakes changes should be checked against the primary source before publication. The reviewer should make the actual update in Payload and enter the date the sources were checked.

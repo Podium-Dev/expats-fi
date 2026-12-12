@@ -1,3 +1,4 @@
+import { businessVerificationLabel,isPubliclyVerifiedBusiness } from '@/lib/business-verification'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Business } from '@/payload-types'
@@ -61,6 +62,9 @@ export function BusinessCard({ business, saved = false, showSave = false }: { bu
         <div className="business-card__mark" aria-hidden="true">{business.name.slice(0, 1)}</div>
       )}
       <div className="business-card__meta"><span>{categories[0]}</span><span>{locations.join(' · ')}</span></div>
+      {isPubliclyVerifiedBusiness(business.verificationStatus)&&<small className="business-trust">{businessVerificationLabel(business.verificationStatus)}</small>}
+      {business.sponsored && <strong>Sponsored listing</strong>}
+      {business.languages && <small>Languages · {business.languages}</small>}
       <h3><Link href={href} data-analytics-event="business_profile_opened" data-analytics-label={business.slug} data-analytics-position="title">{business.name}</Link></h3>
       <p>{business.summary}</p>
       <div className="business-card__actions">

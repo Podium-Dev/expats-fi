@@ -9,6 +9,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import './styles.css'
 import './scroll-stories.css'
 import './family.css'
+import './discovery.css'
 
 import { defaultSocialImage } from '@/lib/seo'
 

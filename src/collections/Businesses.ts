@@ -19,6 +19,11 @@ export const Businesses: CollectionConfig = {
     delete: ({ req: { user } }) => canManageContent(user),
   },
   fields: [
+    {name:'contactClicks',type:'number',defaultValue:0,admin:{readOnly:true},access:{read:({req:{user}})=>canManageContent(user),update:()=>false,create:()=>false}},
+    {name:'websiteClicks',type:'number',defaultValue:0,admin:{readOnly:true},access:{read:({req:{user}})=>canManageContent(user),update:()=>false,create:()=>false}},
+    {name:'languages',type:'text',admin:{description:'Confirmed languages, separated by commas'}},
+    {name:'openingHours',type:'text',admin:{description:'Current opening hours or appointment details'}},
+    {name:'sponsored',type:'checkbox',defaultValue:false,admin:{description:'Paid listing. This displays a sponsored label.'}},
     {
       name: 'name',
       type: 'text',

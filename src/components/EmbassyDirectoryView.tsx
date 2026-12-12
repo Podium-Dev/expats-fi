@@ -78,6 +78,9 @@ export function EmbassyDirectoryView({
   embassies: Embassy[]
   initialView: DirectoryView
 }) {
+  const [page,setPage]=useState(0)
+  const [letter,setLetter]=useState('')
+  const filtered=embassies.filter(e=>e.country.startsWith(letter))
   const [view, setView] = useState<DirectoryView>(initialView)
   const mappedEmbassies = useMemo(
     () => embassies.filter((embassy) => embassyLocations[embassy.countryCode]),
@@ -102,7 +105,7 @@ export function EmbassyDirectoryView({
   return (
     <>
       <div className="directory-toolbar">
-        <p className="results-note">{embassies.length} {embassies.length === 1 ? 'country' : 'countries'} found</p>
+        <p role="status" className="results-note">{view==="list"?filtered.length:embassies.length} {(view==='list'?filtered.length:embassies.length) === 1 ? 'country' : 'countries'} found</p>
         <div className="view-toggle" role="group" aria-label="Directory view">
           <button type="button" aria-pressed={view === 'list'} onClick={() => changeView('list')}>
             <ListIcon /> List
@@ -113,9 +116,14 @@ export function EmbassyDirectoryView({
         </div>
       </div>
       {view === 'list' ? (
+        <>
+        {embassies.length>18 && <nav className="quick-links" aria-label="Countries by initial">{['',...new Set(embassies.map(e=>e.country[0]))].map(l=><button type="button" aria-pressed={l===letter} key={l} onClick={()=>{setLetter(l);setPage(0)}}>{l||'All'}</button>)}</nav>}
         <div className="embassy-grid">
-          {embassies.map((embassy) => <EmbassyCard embassy={embassy} key={embassy.id} />)}
+          {filtered.slice(page*18,page*18+18).map((embassy) => <EmbassyCard embassy={embassy} key={embassy.id} />)}
         </div>
+        {filtered.length>18 && <nav className="quick-links" aria-label="Directory pages">{Array.from({length:Math.ceil(filtered.length/18)},(_,i)=><button key={i} aria-current={page===i?'page':undefined} onClick={()=>{setPage(i);document.getElementById('missions')?.scrollIntoView()}}>{i+1}</button>)}</nav>}
+        {embassies.length>18 && <details className="action-panel"><summary>All country links</summary><div className="quick-links">{embassies.map(e=><a href={'/embassies/'+e.slug+'/'} key={e.slug}>{e.country}</a>)}</div></details>}
+        </>
       ) : (
         <EmbassyMap embassies={mappedEmbassies} approximateCount={approximateCount} />
       )}

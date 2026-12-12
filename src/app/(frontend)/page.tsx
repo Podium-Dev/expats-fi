@@ -1,3 +1,4 @@
+import { shortcuts } from '@/lib/discovery'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -108,10 +109,15 @@ export default async function HomePage() {
             <form className="search-box" action="/search/" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="home">
               <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
               <label className="sr-only" htmlFor="home-search">Search Expats.fi</label>
-              <input id="home-search" name="q" placeholder="Search Expats.fi" />
+              <input list="home-ideas" id="home-search" name="q" placeholder="Search Expats.fi" />
               <button type="submit">Search</button>
-            </form>
-            <div className="popular-links"><span>Good places to begin</span><Link href="/start-here/first-90-days-in-finland/">your first 90 days</Link><Link href="/community/">meet people</Link><Link href="/learn-finnish/">learn Finnish</Link><Link href="/study/">study in Finland</Link><Link href="/events/">what’s on</Link><Link href="/areas/">explore an area</Link></div>
+            </form><datalist id="home-ideas">{shortcuts.map(([key])=><option key={key} value={key}/>)}</datalist>
+            <div className="popular-links"><span>Good places to begin</span>
+              <Link href="/start-here/first-90-days-in-finland/#checklist">Moving to Finland</Link>
+              <Link href="/resources/?category=Work%20%26%20money#resource-library">Finding a job</Link>
+              <Link href="/housing/">Housing</Link><Link href="/resources/guide-living-in-finland-public-healthcare/">Healthcare</Link>
+              <Link href="/learn-finnish/">Learn Finnish</Link><Link href="/explore/">Things to do</Link>
+            </div>
           </div>
           <div className="home-hero__media">
             <Image

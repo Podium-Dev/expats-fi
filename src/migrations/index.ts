@@ -1,3 +1,4 @@
+import * as discoveryFields from './20261212_180000_discovery_fields';
 import * as migration_20260908_080000_restore_missing_events from './20260908_080000_restore_missing_events';
 import * as migration_20261209_120000_publish_jeslor from './20261209_120000_publish_jeslor';
 import * as migration_20261209_150000_publish_preparedness_and_student_news from './20261209_150000_publish_preparedness_and_student_news';
@@ -378,4 +379,5 @@ export const migrations = [
     down: migration_20261210_150000_refresh_spouse_permit_guide.down,
     name: '20261210_150000_refresh_spouse_permit_guide',
   },
+  {...discoveryFields, name: '20261212_180000_discovery_fields'},
 ];

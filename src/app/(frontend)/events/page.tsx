@@ -1,3 +1,4 @@
+import { inWindow } from '@/lib/events'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -19,11 +20,12 @@ export const metadata: Metadata = socialMetadata({
   image: '/images/heroes/events-evening-gathering.webp',
 })
 
-export default async function EventsPage({ searchParams }: { searchParams: Promise<{ category?: string; cost?: string; q?: string }> }) {
-  const { category = '', cost = '', q = '' } = await searchParams
+export default async function EventsPage({ searchParams }: { searchParams: Promise<{ when?: string; category?: string; cost?: string; q?: string }> }) {
+  const { when = '', category = '', cost = '', q = '' } = await searchParams
   const allEvents = await getEvents({ upcoming: true })
   const query = q.trim().toLocaleLowerCase('en')
   const filteredEvents = allEvents.filter((event) => {
+    if (!inWindow(event.startDate,event.endDate,when)) return false
     if (category && event.category !== category) return false
     if (cost === 'free' && !event.free) return false
     if (cost === 'family' && !event.familyFriendly) return false
@@ -40,7 +42,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
         : q
           ? { eyebrow: 'Search results', title: `Matches for “${q}”`, intro: 'The closest matches from the current Helsinki calendar.' }
           : { eyebrow: 'Curated and checked', title: 'Upcoming in Helsinki', intro: 'Browse everything coming up or choose a category that suits the day.' }
-  const hasFilters = Boolean(category || cost || q)
+  const hasFilters = Boolean(category || cost || q || when)
   const branches = [
     ...eventCategories.map((item) => ({
       count: allEvents.filter((event) => event.category === item).length,
@@ -57,7 +59,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
   ]
 
   return (
-    <main id="main">
+    <main id="main" className="directory-first">
       <HubStructuredData
         name="Events in Helsinki"
         description="Upcoming events, festivals, markets and gatherings in Helsinki, with practical details and transport tips."
@@ -71,6 +73,20 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
           {featured && <div className="events-hero__spotlight"><span>Coming up</span><strong>{featured.title}</strong><p>{featured.dateLabel} · {featured.location}</p><Link href={`/events/${featured.slug}/`}>See the plan →</Link></div>}
         </div>
       </header>
+      <div className="shell early-search"><div className="quick-links"><Link href="/events/?when=today#events-listing">Today</Link><Link href="/events/?when=weekend#events-listing">This weekend</Link><Link href="/events/?cost=free#events-listing">Free entry</Link></div><form className="filter-form events-filter" action="/events/#events-listing" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="events">
+          <label>Search<input name="q" defaultValue={q} placeholder="Music, market, Malmi…" /></label>
+          <label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{eventCategories.map((item) => <option key={item}>{item}</option>)}</select></label>
+          <label>Good for<select name="cost" defaultValue={cost}><option value="">Everyone</option><option value="free">Free entry</option><option value="family">Families</option></select></label>
+          <label>When<select name="when" defaultValue={when}><option value="">All dates</option><option value="today">Today</option><option value="weekend">This weekend</option></select></label>
+          <button type="submit">Find events</button>
+        </form></div>
+      <section className="shell events-listing filter-target" id="events-listing" aria-label="Upcoming Helsinki events">
+        <div className="events-listing__heading"><div className="filter-results-copy"><p className="eyebrow">{resultCopy.eyebrow}</p><h2>{when==='today'?'Today in Helsinki':when==='weekend'?'This weekend in Helsinki':resultCopy.title}</h2><p>{resultCopy.intro}</p></div><div className="filter-results-status"><p aria-live="polite">{filteredEvents.length} {filteredEvents.length === 1 ? 'event' : 'events'} found</p>{hasFilters && <Link href="/events/#events-listing">Show everything</Link>}</div></div>
+
+        <EventsMap events={filteredEvents} />
+        {filteredEvents.length ? <div className="event-grid">{filteredEvents.map((event) => <EventCard event={event} key={event.slug} />)}</div> : allEvents.length ? <div className="empty-state"><h2>No events match <em>those filters</em></h2><p>Try another category or <Link href="/events/#events-listing">see all upcoming events</Link>.</p></div> : <div className="empty-state"><h2>No upcoming listings just now</h2><p>In the meantime, see <a href="https://www.hel.fi/en/culture-and-leisure/events-and-hobbies">the City of Helsinki’s events calendar</a> for current plans.</p></div>}
+        <div className="event-source-note"><strong>Plans can change.</strong><p>We link every listing to its organiser or a trusted city source. Check the official page before travelling or buying a ticket.</p></div>
+      </section>
 
       <JouluCallout />
       <section className="shell event-branches" aria-labelledby="browse-events-heading">
@@ -80,18 +96,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
         </div>
       </section>
 
-      <section className="shell events-listing filter-target" id="events-listing" aria-label="Upcoming Helsinki events">
-        <div className="events-listing__heading"><div className="filter-results-copy"><p className="eyebrow">{resultCopy.eyebrow}</p><h2>{resultCopy.title}</h2><p>{resultCopy.intro}</p></div><div className="filter-results-status"><p aria-live="polite">{filteredEvents.length} {filteredEvents.length === 1 ? 'event' : 'events'} found</p>{hasFilters && <Link href="/events/#events-listing">Show everything</Link>}</div></div>
-        <form className="filter-form events-filter" action="/events/#events-listing" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="events">
-          <label>Search<input name="q" defaultValue={q} placeholder="Music, market, Malmi…" /></label>
-          <label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{eventCategories.map((item) => <option key={item}>{item}</option>)}</select></label>
-          <label>Good for<select name="cost" defaultValue={cost}><option value="">Everyone</option><option value="free">Free entry</option><option value="family">Families</option></select></label>
-          <button type="submit">Find events</button>
-        </form>
-        <EventsMap events={filteredEvents} />
-        {filteredEvents.length ? <div className="event-grid">{filteredEvents.map((event) => <EventCard event={event} key={event.slug} />)}</div> : allEvents.length ? <div className="empty-state"><h2>No events match <em>those filters</em></h2><p>Try another category or <Link href="/events/#events-listing">see all upcoming events</Link>.</p></div> : <div className="empty-state"><h2>No upcoming listings just now</h2><p>In the meantime, see <a href="https://www.hel.fi/en/culture-and-leisure/events-and-hobbies">the City of Helsinki’s events calendar</a> for current plans.</p></div>}
-        <div className="event-source-note"><strong>Plans can change.</strong><p>We link every listing to its organiser or a trusted city source. Check the official page before travelling or buying a ticket.</p></div>
-      </section>
+
     </main>
   )
 }

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           <p className="eyebrow">Privacy at Expats.fi</p>
           <h1>Plain answers about <em>your data.</em></h1>
           <p>We collect the information needed to run accounts, keep the community board safe and understand whether the site is useful. This page explains what that means without burying the important bits.</p>
-          <small>Last updated 7 October 2026</small>
+          <small>Last updated 12 December 2026</small>
         </div>
       </header>
 
@@ -30,6 +30,8 @@ export default function PrivacyPage() {
 
           <section>
             <h2>What we collect</h2>
+            <p>An optional contributor introduction appears on your non-anonymous discussion posts until you remove it. The optional arrival checklist stores your selected route and progress in this browser. Use Clear progress to remove it. Friday briefing and monthly email preferences are separate and can be changed in your account.</p>
+            <p>When you open the business map, your browser requests map tiles from OpenStreetMap. With analytics enabled, we count contact and website clicks for listings. Owners see aggregate counts only.</p>
             <ul>
               <li><strong>Account information:</strong> your name, email address, sign-in provider and securely hashed password information or Google account identifier.</li>
               <li><strong>Optional profile choices:</strong> city, languages, arrival stage, interests, email preferences and saved guides or businesses.</li>

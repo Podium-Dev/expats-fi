@@ -86,7 +86,7 @@ export function PrivacyConsent() {
         <section className="privacy-banner" aria-label="Privacy choices">
           <div>
             <strong>Your privacy, your call.</strong>
-            <p>Essential sign-in storage keeps accounts working. With your permission, analytics help us see which guides are useful. The site works either way.</p>
+            <p>We use essential storage for sign-in. Optional analytics help us improve the guides.</p>
             <Link href="/privacy/">Read the privacy details</Link>
           </div>
           <div className="privacy-banner__actions">

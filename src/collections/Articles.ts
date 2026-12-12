@@ -36,6 +36,9 @@ export const Articles: CollectionConfig = {
     maxPerDoc: 20,
   },
   fields: [
+    {name:'reviewedAt',type:'date',admin:{description:'Set after checking the linked sources, independently of routine edits.'}},
+    {name:'reviewedBy',type:'text',admin:{description:'Public editorial credit'}},
+    {name:'officialLink',type:'text',validate: (value: string | null | undefined) => !value || /^https:\/\/[^\s]+$/.test(value) || 'Use an HTTPS link'},
     {
       name: 'title',
       type: 'text',

@@ -22,3 +22,14 @@ export function eventOfferJsonLd(event: Pick<CityEvent, 'free' | 'offerPrice' | 
     ...(typeof price === 'number' ? { price, priceCurrency: 'EUR' } : {}),
   }
 }
+
+export function inWindow(start: string, end: string, when: string, now = new Date()) {
+  const today = helsinkiDateKey(now)
+  if (when === 'today') return start <= today && end >= today
+  if (when !== 'weekend') return true
+  const date = new Date(today + 'T12:00:00Z')
+  date.setUTCDate(date.getUTCDate() + ((7 - date.getUTCDay()) % 7))
+  const sunday = date.toISOString().slice(0, 10)
+  date.setUTCDate(date.getUTCDate() - 1)
+  return start <= sunday && end >= date.toISOString().slice(0, 10) && end >= today
+}

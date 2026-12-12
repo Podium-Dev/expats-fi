@@ -1,3 +1,4 @@
+import {BusinessMap} from '@/components/BusinessMap'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import Link from 'next/link'
@@ -19,12 +20,15 @@ export const metadata: Metadata = socialMetadata({
   image: '/images/heroes/businesses-bookshop-owner.webp',
 })
 
-export default async function BusinessesPage({ searchParams }: { searchParams: Promise<{ category?: string; location?: string; q?: string }> }) {
-  const { category = '', location = '', q = '' } = await searchParams
-  const [businesses, allBusinesses] = await Promise.all([
+export default async function BusinessesPage({ searchParams }: { searchParams: Promise<{ category?: string; language?:string; location?: string; q?: string }> }) {
+  const { language='',category = '', location = '', q = '' } = await searchParams
+  const [matching, allBusinesses] = await Promise.all([
     getBusinesses({ category: category || undefined, location: location || undefined, query: q || undefined }),
     getBusinesses(),
   ])
+  const spoken=(b:typeof matching[number])=>b.languages?.split(',').map(s=>s.trim()).filter(Boolean)??[]
+  const languages=[...new Set(allBusinesses.flatMap(spoken))].sort()
+  const businesses=matching.filter(b=>!language||spoken(b).includes(language))
   const member = await getCurrentMember(await headers())
   const savedBusinessIds = member ? await getSavedBusinessIds(member.id) : new Set<number>()
   const categories = [...new Set(allBusinesses.flatMap((business) => labels(business.categories)))].sort()
@@ -34,7 +38,7 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
     .slice(0, 4)
 
   return (
-    <main id="main">
+    <main id="main" className="directory-first">
       <HubStructuredData
         name="Expat-owned businesses in Finland"
         description="Restaurants, services and independent businesses owned by people who moved to Finland."
@@ -45,6 +49,26 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
         <HeroBackdrop src="/images/heroes/businesses-bookshop-owner.webp" position="center 45%" />
         <div className="shell page-hero__inner"><p className="eyebrow">Community directory</p><h1>Find expat-owned businesses <em>across Finland.</em></h1><p>Spend locally and discover the people building restaurants, services and independent companies here.</p></div>
       </header>
+      <div className="shell early-search"><form className="filter-form" action="/businesses/#business-directory" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="businesses">
+          <label>Search<input name="q" defaultValue={q} placeholder="Pizza, barber, Helsinki…" /></label>
+          <label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
+          <label>Location<select name="location" defaultValue={location}><option value="">All locations</option>{locations.map((item) => <option key={item}>{item}</option>)}</select></label>
+          {languages.length>0&&<label>Language<select name="language" defaultValue={language}><option value="">All languages</option>{languages.map(l=><option key={l}>{l}</option>)}</select></label>}
+          <button type="submit">Find businesses</button>
+        </form></div>
+      <section className="shell listing-section filter-target" id="business-directory" aria-label="Business directory">
+        <div className="listing-section__heading">
+          <div>
+            <p className="eyebrow">Full directory</p>
+            <h2>Browse all {allBusinesses.length} businesses</h2>
+          </div>
+          <p>Search the complete directory or narrow it down by category and location.</p>
+        </div>
+
+        <BusinessMap areas={locations.map(city=>({city,count:businesses.filter(b=>labels(b.locations).includes(city)).length,href:'/businesses/?'+new URLSearchParams({location:city,category,q,language})+'#business-directory'})).filter(a=>a.count>0)}/>
+        <p className="results-note">{businesses.length} {businesses.length === 1 ? 'business' : 'businesses'} found</p>
+        {businesses.length ? <div className="business-grid">{businesses.map((business) => <BusinessCard business={business} key={business.id} showSave saved={savedBusinessIds.has(business.id)} />)}</div> : <div className="empty-state"><h2>No businesses match <em>those filters</em></h2><p>Try removing a filter or searching for a wider area.</p></div>}
+      </section>
       <section className="shell directory-submit-callout" aria-labelledby="directory-submit-title">
         <div>
           <p className="eyebrow">Join the directory</p>
@@ -93,23 +117,7 @@ export default async function BusinessesPage({ searchParams }: { searchParams: P
           </div>
         </section>
       )}
-      <section className="shell listing-section filter-target" id="business-directory" aria-label="Business directory">
-        <div className="listing-section__heading">
-          <div>
-            <p className="eyebrow">Full directory</p>
-            <h2>Browse all {allBusinesses.length} businesses</h2>
-          </div>
-          <p>Search the complete directory or narrow it down by category and location.</p>
-        </div>
-        <form className="filter-form" action="/businesses/#business-directory" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="businesses">
-          <label>Search<input name="q" defaultValue={q} placeholder="Pizza, barber, Helsinki…" /></label>
-          <label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
-          <label>Location<select name="location" defaultValue={location}><option value="">All locations</option>{locations.map((item) => <option key={item}>{item}</option>)}</select></label>
-          <button type="submit">Find businesses</button>
-        </form>
-        <p className="results-note">{businesses.length} {businesses.length === 1 ? 'business' : 'businesses'} found</p>
-        {businesses.length ? <div className="business-grid">{businesses.map((business) => <BusinessCard business={business} key={business.id} showSave saved={savedBusinessIds.has(business.id)} />)}</div> : <div className="empty-state"><h2>No businesses match <em>those filters</em></h2><p>Try removing a filter or searching for a wider area.</p></div>}
-      </section>
+
     </main>
   )
 }

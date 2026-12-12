@@ -112,7 +112,7 @@ async function getMetrics() {
         and: [
           { _status: { equals: 'published' } },
           { category: { in: [...highChangeGuideCategories] } },
-          { updatedAt: { less_than: highChangeGuideCutoff } },
+          { or: [{ reviewedAt: { less_than: highChangeGuideCutoff } },{reviewedAt:{exists:false}}] },
         ],
       }),
       countCollection(payload, 'embassies', { lastVerifiedAt: { less_than: reviewCutoff } }),
@@ -190,7 +190,8 @@ function highChangeGuideReviewHref(value: string | undefined): string {
   if (!value) return '/admin/collections/articles'
   const query = new URLSearchParams()
   highChangeGuideCategories.forEach((category, index) => query.set(`where[category][in][${index}]`, category))
-  query.set('where[updatedAt][less_than]', value)
+  query.set('where[or][0][reviewedAt][less_than]', value)
+  query.set('where[or][1][reviewedAt][exists]', 'false')
   query.set('where[_status][equals]', 'published')
   return `/admin/collections/articles?${query.toString()}`
 }

@@ -22,6 +22,8 @@ export const Members: CollectionConfig = {
     delete: ({ req: { user } }) => canManageMembers(user),
   },
   fields: [
+    {name:'publicIntro',type:'text',maxLength:160,admin:{description:'Optional public contributor introduction. Never show with anonymous contributions.'}},
+    {name:'fridayDigest',type:'checkbox',defaultValue:false,admin:{description:'Separate opt-in for the Friday email.'}},
     {
       name: 'name',
       type: 'text',

@@ -1,3 +1,4 @@
+import {cities} from '@/data/cities'
 import type { MetadataRoute } from 'next'
 import { areaGuides } from '@/data/areas'
 import { communityGuides } from '@/data/community'
@@ -45,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const latestEmbassy = latestDate(embassies.map((embassy) => new Date(embassy.updatedAt)), updated14September)
   const entries: MetadataRoute.Sitemap = [
     { url: 'https://expats.fi/', lastModified: latestDate([updated10December, latestNewsStory, latestEvent], updated10December), priority: 1 },
+    ...['cities','friday',...cities.map(c=>'cities/'+c.slug)].map(path=>({url:'https://expats.fi/'+path+'/',priority:.7})),
     { url: 'https://expats.fi/about/', lastModified: updated10December, priority: .7 },
     { url: 'https://expats.fi/start-here/', lastModified: updated9DecemberStartHere, priority: 1 },
     { url: 'https://expats.fi/culture/', lastModified: updated14September, priority: .9 },

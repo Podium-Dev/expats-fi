@@ -33,7 +33,7 @@ export default function JouluPage() {
       <section id="events" className="joulu-events-wrap"><div className="shell joulu-section">
         <div className="joulu-heading"><p className="eyebrow">Out and about · Helsinki {jouluYear}</p><h2>Make a little festive plan.</h2><p>Markets, skating, family days and celebrations. Dates, prices and official links in one place.</p></div>
         <div className="joulu-events">
-          {jouluCalendarEvents.map((event) => (
+          {jouluCalendarEvents.filter(event=>event.endDate>=today).map((event) => (
             <article key={event.slug} className="joulu-event">
               <div className="joulu-event__top"><span>{event.dateLabel}</span><small>{event.endDate < today ? 'Past event' : event.price}</small></div>
               <h3>{event.title}</h3>
@@ -44,6 +44,7 @@ export default function JouluPage() {
             </article>
           ))}
         </div>
+        {jouluCalendarEvents.some(e=>e.endDate<today) && <details className="action-panel"><summary>Past events</summary>{jouluCalendarEvents.filter(e=>e.endDate<today).map(e=><p key={e.slug}>{e.dateLabel} · <Link href={'/events/'+e.slug+'/'}>{e.title}</Link></p>)}</details>}
         <aside className="joulu-callout"><strong>A little change to the usual plans</strong><p>Seurasaari’s popular Christmas Path is not taking place in 2026. The organisers have confirmed the cancellation. <a href="https://www.joulupolku.fi/seurasaari-christmas-path/">Read their update.</a></p></aside>
       </div></section>
       <section id="guides" className="shell joulu-section"><div className="joulu-heading"><p className="eyebrow">Make it your own</p><h2>A little more about Joulu.</h2><p>Get acquainted with the traditions and foods that make the season special here.</p></div><div className="joulu-guides">{jouluGuides.map((guide, index) => <Link className={`joulu-guide joulu-guide--${index}`} key={guide.slug} href={`/joulu/${guide.slug}/`}><div className="joulu-guide__image"><Image src={jouluGuideImages[guide.slug].src} alt={jouluGuideImages[guide.slug].alt} fill sizes="(max-width: 680px) 100vw, (max-width: 900px) 48vw, 32vw" /></div><div className="joulu-guide__copy"><span>{guide.label}</span><h3>{guide.title}</h3><p>{guide.summary}</p><span className="joulu-guide__arrow" aria-hidden="true">↗</span></div></Link>)}</div></section>

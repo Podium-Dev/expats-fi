@@ -22,6 +22,8 @@ export type MemberSession = {
   arrivalStage?: MemberArrivalStage | null
   interests?: MemberInterest[]
   emailUpdates?: boolean
+  publicIntro?:string
+  fridayDigest?: boolean
   newsletter?: boolean
   emailVerifiedAt?: string | null
   termsAcceptedAt?: string | null
@@ -85,6 +87,8 @@ function toMemberSession(user: Record<string, unknown>): MemberSession | null {
     arrivalStage: isMemberArrivalStage(user.arrivalStage) ? user.arrivalStage : null,
     interests: normaliseMemberInterests(user.interests),
     emailUpdates: user.emailUpdates === true,
+    publicIntro: typeof user.publicIntro === 'string' ? user.publicIntro : '',
+    fridayDigest: user.fridayDigest === true,
     newsletter: user.newsletter === true,
     emailVerifiedAt: typeof user.emailVerifiedAt === 'string' ? user.emailVerifiedAt : null,
     termsAcceptedAt: typeof user.termsAcceptedAt === 'string' ? user.termsAcceptedAt : null,

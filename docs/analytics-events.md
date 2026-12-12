@@ -34,3 +34,11 @@ Do not add names, email addresses, phone numbers, search terms, free-text fields
 4. Watch saves separately from opens. Saves are a stronger signal that a guide or business is genuinely useful.
 5. Compare account creation with community posts and replies to spot friction between joining and contributing.
 6. Use `content_shared` by content type and method to see what visitors consider worth passing on.
+
+## Discovery and local services
+
+- Search reports search_results with a count bucket and search_result_clicked with a position and section. These event parameters omit the submitted text. Check page URL capture separately in the analytics provider.
+- checklist_started, checklist_resumed and checklist_completed describe progress. The browser stores task selections locally.
+- official_source_clicked identifies the resource guide slug for its primary source action.
+- web_vital records LCP and INP in milliseconds and CLS multiplied by 1,000. Compare distributions by section after sufficient real traffic.
+- With analytics consent the directory counts contact and website clicks for published listings linked to a submission. The submitting member can see the totals. Counts can include repeat clicks and exclude visitors using essential storage only. Do not use them to calculate charges or claim confirmed leads.

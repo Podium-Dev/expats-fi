@@ -34,7 +34,7 @@ const movingQuestions = [
     question: 'I’ve just moved to Finland. What should I sort out first?',
     answer: 'Check what lets you stay in Finland and which registrations apply to you. Then book any appointments you’ll need, get your documents together and work through banking, tax and healthcare one at a time.',
     label: 'Follow the first 90 days checklist',
-    href: '/start-here/first-90-days-in-finland/',
+    href: '/start-here/first-90-days-in-finland/#checklist',
   },
   {
     question: 'Do I go to Migri or DVV?',

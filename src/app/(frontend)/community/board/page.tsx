@@ -1,3 +1,4 @@
+import {helsinkiDateKey} from '@/lib/events'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import Image from 'next/image'
@@ -81,6 +82,10 @@ export default async function CommunityBoardPage({ searchParams }: { searchParam
       <div className="shell community-board__layout">
         <div id="start-a-conversation" className="community-board__composer"><CommunityPostForm isAuthenticated={Boolean(member)} canPost={member?.communityTrust !== 'restricted'} rulesAccepted={Boolean(member?.communityRulesAcceptedAt)} /></div>
 
+        <section className="action-panel"><p className="eyebrow">From the editors · Weekly question</p>
+        <h2>{['Which service helped you settle in your first week?', 'Where do you practise Finnish without pressure?', 'What do you wish you had asked before renting?', 'Which free event would you bring a newcomer to?'][Math.floor((Date.parse(helsinkiDateKey())+259200000)/604800000)%4]}</h2>
+        <p>Share a local tip or an experience. Leave out personal contact details.</p>
+        <div className="quick-links"><Link href="#start-a-conversation">Start a conversation</Link><Link href="/events/?category=Community%20%26%20free#events-listing">Find a community event</Link><Link href="/community/rules/">How to contribute</Link></div></section>
         <section id="community-conversations" className="community-board-feed" aria-labelledby="community-board-feed-title">
           <div className="community-board-feed__heading"><div><p className="eyebrow">Recent conversations</p><h2 id="community-board-feed-title">What people are <em>talking about</em></h2></div><span>{posts.length} {posts.length === 1 ? 'conversation' : 'conversations'}</span></div>
           <form className="community-board-filter" method="get">

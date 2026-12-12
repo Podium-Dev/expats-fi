@@ -55,7 +55,7 @@ export default async function EatsPage({ searchParams }: { searchParams: Promise
   ] as const
 
   return (
-    <main id="main" className="eats-page">
+    <main id="main" className="eats-page directory-first">
       <HubStructuredData
         name="Food and drink in Finland"
         description="Finnish food, seasonal favourites, practical recipes and places to eat around Helsinki."
@@ -73,6 +73,14 @@ export default async function EatsPage({ searchParams }: { searchParams: Promise
         image={{ src: '/images/heroes/food-main-herring.webp', position: 'center 50%' }}
       />
 
+      <div className="shell early-search"><form className="filter-form eats-filter" action="/eats/#helsinki-food" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="eats">
+            <label>Search<input name="q" defaultValue={q} placeholder="Coffee, pizza, date night…" /></label>
+            <label>Area<select name="area" defaultValue={area}><option value="">All areas</option>{eatAreas.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Kind<select name="kind" defaultValue={kind}><option value="">Everything</option>{eatKinds.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Mood<select name="mood" defaultValue={mood}><option value="">Any mood</option>{eatMoods.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Spend<select name="price" defaultValue={price}><option value="">Any budget</option><option value="€">€</option><option value="€€">€€</option><option value="€€€">€€€</option></select></label>
+            <button type="submit">Find food</button>
+          </form></div>
       <JouluCallout />
       <section className="shell eats-starts" aria-labelledby="eats-starts-heading">
         <div className="section-heading"><div><p className="eyebrow">Start with the mood</p><h2 id="eats-starts-heading">What sounds good <em>right now?</em></h2></div><Link className="text-link" href="/areas/">Browse by neighbourhood <span aria-hidden="true">→</span></Link></div>
@@ -92,14 +100,6 @@ export default async function EatsPage({ searchParams }: { searchParams: Promise
             <div className="filter-results-copy"><p className="eyebrow">{resultCopy.eyebrow}</p><h2>{resultCopy.title}</h2><p>{resultCopy.intro}</p></div>
             <div className="filter-results-status"><p aria-live="polite">{filtered.length} {filtered.length === 1 ? 'place' : 'places'} found</p>{hasFilters && <Link href="/eats/#helsinki-food">Show everything</Link>}</div>
           </div>
-          <form className="filter-form eats-filter" action="/eats/#helsinki-food" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="eats">
-            <label>Search<input name="q" defaultValue={q} placeholder="Coffee, pizza, date night…" /></label>
-            <label>Area<select name="area" defaultValue={area}><option value="">All areas</option>{eatAreas.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label>Kind<select name="kind" defaultValue={kind}><option value="">Everything</option>{eatKinds.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label>Mood<select name="mood" defaultValue={mood}><option value="">Any mood</option>{eatMoods.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label>Spend<select name="price" defaultValue={price}><option value="">Any budget</option><option value="€">€</option><option value="€€">€€</option><option value="€€€">€€€</option></select></label>
-            <button type="submit">Find food</button>
-          </form>
           {filtered.length ? <><EatsMap spots={filtered} /><div className="eats-grid">{filtered.map((spot) => <EatsCard key={spot.slug} spot={spot} />)}</div></> : <div className="empty-state"><h2>Nothing matches every filter</h2><p>Try dropping one filter. The guide is growing, but there should still be something good nearby.</p></div>}
           <div className="eats-source-note"><div><strong>{eatSpots.length} researched places and plenty more to come.</strong><p>Hours, menus and prices change. We link you to the place or the trusted current source we used, so have a quick check before crossing town.</p></div><a href="mailto:moi@expats.fi?subject=Food%20and%20Drink%20suggestion">Suggest a place or correction</a></div>
         </div>

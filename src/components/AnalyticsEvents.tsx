@@ -1,5 +1,6 @@
 'use client'
 
+import { useReportWebVitals } from 'next/web-vitals'
 import { useEffect } from 'react'
 
 import { trackAnalyticsEvent } from '@/lib/analytics'
@@ -17,6 +18,17 @@ function trackElement(element: TrackedElement) {
   const eventName = element.dataset.analyticsEvent
   if (!eventName) return
 
+  if ((eventName === 'business_contact_clicked' || eventName === 'business_website_clicked') && element.dataset.analyticsLabel) {
+    void fetch('/api/directory-click/', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        slug: element.dataset.analyticsLabel,
+        kind: eventName === 'business_contact_clicked' ? 'contact' : 'website',
+      }),
+    }).catch(() => {})
+  }
   trackAnalyticsEvent(eventName, {
     item_label: element.dataset.analyticsLabel,
     item_position: element.dataset.analyticsPosition,
@@ -24,7 +36,18 @@ function trackElement(element: TrackedElement) {
   })
 }
 
+function reportVital(metric: Parameters<typeof useReportWebVitals>[0] extends (m: infer T) => void ? T : never) {
+  if (['LCP', 'INP', 'CLS'].includes(metric.name)) {
+    const section = window.location.pathname.split('/')[1] || 'home'
+    trackAnalyticsEvent('web_vital', {
+      metric: metric.name,
+      section,
+      measurement: Math.round(metric.value * (metric.name === 'CLS' ? 1000 : 1)),
+    })
+  }
+}
 export function AnalyticsEvents() {
+  useReportWebVitals(reportVital)
   useEffect(() => {
     function handleClick(event: MouseEvent) {
       const target = event.target

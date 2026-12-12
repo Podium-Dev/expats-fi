@@ -31,7 +31,7 @@ export default async function EmbassiesPage({ searchParams }: { searchParams: Pr
   const otherOfficialContacts = allEmbassies.length - residentCount - accreditedCount
 
   return (
-    <main id="main">
+    <main id="main" className="directory-first">
       <HubStructuredData
         name="Embassies and consulates in Finland"
         description="Find the embassy, accredited mission, honorary consulate or best official contact for every country while living in Finland."
@@ -51,15 +51,17 @@ export default async function EmbassiesPage({ searchParams }: { searchParams: Pr
         </div>
       </header>
       <section className="shell listing-section" aria-label="Embassy directory">
-        <div className="source-notice"><strong>Official starting point</strong><p>Representation details can change. Records were checked against the Finnish Ministry for Foreign Affairs’ Helsinki Diplomatic List on 3 August 2026.</p><a href="https://um.fi/the-helsinki-diplomatic-list" target="_blank" rel="noreferrer">Open the official diplomatic list ↗</a></div>
-        <form className="filter-form embassy-filter" action="/embassies/" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="embassies">
+
+        <form className="filter-form embassy-filter" action="/embassies/#missions" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="embassies">
           {view === 'map' ? <input type="hidden" name="view" value="map" /> : null}
-          <label>Country or city<input name="q" defaultValue={q} placeholder="India, Helsinki, Stockholm…" /></label>
+          <label>Country or city<input list="countries" name="q" defaultValue={q} placeholder="India, Helsinki, Stockholm…" /></label>
           <label>Region<select name="region" defaultValue={region}><option value="">All regions</option>{regions.map((item) => <option key={item}>{item}</option>)}</select></label>
           <label>Representation<select name="type" defaultValue={type}><option value="">All types</option>{representationTypes.map((item) => <option key={item} value={item}>{representationLabels[item]}</option>)}</select></label>
           <button type="submit">Find a mission</button>
-        </form>
-        <EmbassyDirectoryView embassies={embassies} initialView={view === 'map' ? 'map' : 'list'} />
+        </form><datalist id="countries">{allEmbassies.map(e=><option key={e.slug} value={e.country}/>)}</datalist>
+        <div id="missions" className="filter-target"><p>Matches include missions based in another country. Check the host city before travelling.</p></div>
+        <EmbassyDirectoryView key={[q,region,type,view].join('|')} embassies={embassies} initialView={view === 'map' ? 'map' : 'list'} />
+        <div className="source-notice"><strong>Official starting point</strong><p>Representation details can change. Records were checked against the Finnish Ministry for Foreign Affairs’ Helsinki Diplomatic List on 3 August 2026.</p><a href="https://um.fi/the-helsinki-diplomatic-list" target="_blank" rel="noreferrer">Open the official diplomatic list ↗</a></div>
       </section>
     </main>
   )

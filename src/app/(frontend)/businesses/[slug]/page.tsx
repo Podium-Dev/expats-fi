@@ -1,3 +1,4 @@
+import { businessVerificationLabel,isPubliclyVerifiedBusiness } from '@/lib/business-verification'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { headers } from 'next/headers'
@@ -83,7 +84,8 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
       ]} />
       <Link className="back-link" href="/businesses/">← Business directory</Link>
       <header className="business-profile__header">
-        <div><p className="eyebrow">{categories.join(' · ')}</p><h1>{business.name}</h1><p className="business-profile__summary">{business.summary}</p><div className="business-profile__actions"><SaveBusinessButton businessSlug={business.slug} initialSaved={saved} /><ShareButton contentType="business" path={`/businesses/${business.slug}/`} title={business.name} text={business.summary} /></div></div>
+        <div><p className="eyebrow">{categories.join(' · ')}</p>{isPubliclyVerifiedBusiness(business.verificationStatus)&&<small className="business-trust">{businessVerificationLabel(business.verificationStatus)}</small>}
+      {business.sponsored && <strong>Sponsored listing</strong>}<h1>{business.name}</h1><p className="business-profile__summary">{business.summary}</p><div className="business-profile__actions"><SaveBusinessButton businessSlug={business.slug} initialSaved={saved} /><ShareButton contentType="business" path={`/businesses/${business.slug}/`} title={business.name} text={business.summary} /></div></div>
         <div className={`business-profile__mark${business.logoPath || placeholder ? ' business-profile__mark--logo' : ''}`} data-business={business.slug} aria-hidden={!business.logoPath && !placeholder} style={placeholder ? { padding: 0 } : undefined}>
           {business.logoPath
             ? <Image src={business.logoPath} alt={business.logoAlt || `${business.name} logo`} width={220} height={220} />
@@ -112,6 +114,8 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         <aside className="facts">
           {hasCurrentOffer && <div className="facts__offer"><strong>Current offer</strong><span>{business.currentOffer}</span></div>}
           <div><strong>Locations</strong><span>{locations.join(', ')}</span></div>
+          {business.languages && <div><strong>Languages</strong><span>{business.languages}</span></div>}
+          {business.openingHours && <div><strong>Hours</strong><span>{business.openingHours}</span></div>}
           <div><strong>Address or service area</strong><span>{business.address}</span>{mapUrl && <a href={mapUrl} target="_blank" rel="noreferrer" data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="map">Open in Google Maps ↗</a>}</div>
           {business.phone && <div><strong>Phone</strong><a href={`tel:${business.phone.replace(/\s/g, '')}`} data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="phone">{business.phone}</a></div>}
           {business.website && <div><strong>Website</strong><a href={business.website} target="_blank" rel="noreferrer" data-analytics-event="business_website_clicked" data-analytics-label={business.slug}>Visit {business.name} ↗</a></div>}
