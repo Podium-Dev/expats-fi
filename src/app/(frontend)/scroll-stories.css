@@ -1,3 +1,95 @@
+/* Helsinki postcard. Keep copy and controls independent of the moving photo. */
+.home-hero .home-hero__inner {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  padding: clamp(3rem, 5vw, 6rem) max(4vw, (100% - 82rem) / 2);
+  background: #092044;
+  color: var(--paper);
+}
+.home-hero .home-hero__media {
+  position: absolute;
+  inset: 0;
+  min-block-size: 0;
+  border-radius: 0;
+  animation: none;
+  background: #092044;
+}
+.home-hero .home-hero__media > img { object-position: 70% top; }
+@media (min-width: 58.01rem) {
+  .home-hero h1 { font-size: min(6.15vw, 5.3rem); }
+}
+.home-hero .home-hero__wash {
+  background: linear-gradient(90deg, #04172ef5, #082040cf 34%, #08204070 54%, transparent 76%),
+    linear-gradient(0deg, #061932b3, transparent 48%);
+}
+.home-hero .home-hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: min(52%, 42rem);
+}
+.home-hero .home-hero__kicker, .home-hero .home-hero__kicker small,
+.home-hero h1 em, .home-hero .helsinki-now__label { color: #bceec9; }
+.home-hero .home-hero__kicker > span { background: #bceec9; box-shadow: 0 0 0 5px #bceec91c; }
+.home-hero .home-hero__kicker { padding-left: 4px; }
+.home-hero h1, .home-hero .home-hero__lede, .home-hero .popular-links > span,
+.home-hero .helsinki-now__weather small, .home-hero .helsinki-now__credit { color: var(--paper); }
+.home-hero .home-hero__lede { margin-top: 1.15rem; text-wrap: pretty; }
+.home-hero .search-box { color: var(--ink); border-color: transparent; margin-top: 1.4rem; }
+.home-hero .search-box:focus-within { outline: 3px solid var(--mint); outline-offset: 3px; }
+.home-hero .popular-links { max-width: 38rem; }
+.home-hero .popular-links a { border-color: #ffffff65; background: #02142e50; }
+.home-hero .popular-links a:hover, .home-hero .popular-links a:focus-visible {
+  background: #bceec9;
+  color: var(--ink);
+}
+.home-hero .home-hero__ring {
+  color: #c9fad8;
+  inset: 5% auto auto 54%;
+  width: clamp(7rem, 10vw, 10rem);
+  filter: drop-shadow(0 1px 5px #051b39a8);
+}
+.home-hero .helsinki-now {
+  inset: auto max(4vw, (100% - 82rem) / 2) clamp(3rem, 5vw, 6rem) auto;
+  max-width: 37%;
+  align-items: center;
+  color: white;
+  background: #071d39bf;
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffffff50;
+  box-shadow: 0 1rem 3rem #00132b33;
+}
+.home-hero .helsinki-now__time { flex-direction: column; }
+.home-hero .helsinki-now__time time { font-size: 2.7rem; }
+.home-hero .helsinki-now__time span { font-size: 1.1rem; }
+.home-hero .home-trust-points { justify-content: center; }
+@media (max-width: 58rem) {
+  .home-hero .home-hero__inner { padding: 0; display: flex; flex-direction: column; }
+  .home-hero .home-hero__copy { max-width: 100%; padding: 0 5vw 2rem; }
+  .home-hero .home-hero__media { position: relative; order: -1; height: clamp(15rem, 57vw, 22rem); }
+  .home-hero .home-hero__ring { inset: 4% auto auto 3%; width: 6rem; }
+  .home-hero .home-hero__wash { background: linear-gradient(0deg, #092044 0%, #092044b0 30%, transparent 65%); }
+  .home-hero .helsinki-now {
+    inset: auto 5vw .9rem;
+    max-width: none;
+    border: 0;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    text-shadow: 0 1px 5px #00132b;
+    gap: .5rem;
+  }
+  .home-hero .helsinki-now__time time { font-size: 1.7rem; }
+  .home-hero .helsinki-now__weather { gap: .5rem; font-size: .73rem; }
+  .home-hero .helsinki-now__weather > strong { font-size: 1.5rem; }
+  .home-hero .home-hero__kicker { display: none; }
+  .home-hero h1 { margin-top: .5rem; font-size: clamp(2.4rem, 9.6vw, 4rem); }
+  .home-hero .home-hero__lede { font-size: 1rem; }
+  .home-hero .home-trust-points { justify-content: flex-start; padding-inline: 3vw; }
+}
+
 /* Keep the ordinary, fully linked layouts for print, reduced motion and older engines. */
 @keyframes nordic-window {
   from { transform: scale(1.02) translateY(0); }
@@ -23,7 +115,7 @@
 @supports (animation-timeline: view()) and (animation-range: entry 0% cover 50%) {
   @media screen and (prefers-reduced-motion: no-preference) {
     .home-hero__media > img, .explore-hero .photo-hero__media img,
-    .fy-hero__image img, .fy-grid .fy-card__image img {
+    .fy-hero__image img, .fy-grid .fy-card__image img, .fy-article__image img {
       animation: nordic-window linear both;
       animation-timeline: view();
       animation-range: cover 30% cover 100%;

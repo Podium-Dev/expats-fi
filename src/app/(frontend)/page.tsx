@@ -51,11 +51,11 @@ const helsinkiHubs = [
 ] as const
 
 const needRoutes = [
-  { label: 'I’ve just arrived', detail: 'Start with the first 90 days', href: '/start-here/first-90-days-in-finland/' },
-  { label: 'I need work', detail: 'Jobs, tax and money', href: '/resources/?category=Work%20%26%20money#resource-library' },
-  { label: 'I have kids', detail: 'Family life and services', href: '/family/' },
-  { label: 'I need help', detail: 'Find the right support', href: '/help/' },
-  { label: 'I want to get out', detail: 'Events and things to do', href: '/events/' },
+  { image: '/images/heroes/start-here-helsinki-station.webp', label: 'I’ve just arrived', detail: 'Start with the first 90 days', href: '/start-here/first-90-days-in-finland/' },
+  { icon: 'case', label: 'I need work', detail: 'Jobs, tax and money', href: '/resources/?category=Work%20%26%20money#resource-library' },
+  { icon: 'people', label: 'I have kids', detail: 'Family life and services', href: '/family/' },
+  { icon: 'lifebuoy', label: 'I need help', detail: 'Find the right support', href: '/help/' },
+  { image: '/images/heroes/events-evening-gathering.webp', label: 'I want to get out', detail: 'Events and things to do', href: '/events/' },
 ] as const
 
 const arrivalSteps = [
@@ -108,7 +108,7 @@ export default async function HomePage() {
             <form className="search-box" action="/search/" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="home">
               <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
               <label className="sr-only" htmlFor="home-search">Search Expats.fi</label>
-              <input id="home-search" name="q" placeholder="What are you trying to sort out?" />
+              <input id="home-search" name="q" placeholder="Search Expats.fi" />
               <button type="submit">Search</button>
             </form>
             <div className="popular-links"><span>Good places to begin</span><Link href="/start-here/first-90-days-in-finland/">your first 90 days</Link><Link href="/community/">meet people</Link><Link href="/learn-finnish/">learn Finnish</Link><Link href="/study/">study in Finland</Link><Link href="/events/">what’s on</Link><Link href="/areas/">explore an area</Link></div>
@@ -120,12 +120,14 @@ export default async function HomePage() {
               fill
               priority
               fetchPriority="high"
-              sizes="(max-width: 900px) 100vw, 50vw"
+              sizes="100vw"
             />
             <span className="home-hero__wash" aria-hidden="true" />
             <svg className="home-hero__ring" viewBox="0 0 120 120" aria-hidden="true">
               <defs><path id="home-hero-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
               <text><textPath href="#home-hero-ring" textLength="286">INDEPENDENT · FREE TO USE · SOURCE CHECKED · </textPath></text>
+              <path d="M60 32Q61 59 82 60Q61 61 60 88Q59 61 38 60Q59 59 60 32" fill="currentColor" />
+              <circle cx="60" cy="60" r="32" fill="none" stroke="currentColor" strokeWidth=".6" />
             </svg>
             <HelsinkiNow initialNow={new Date().toISOString()} weather={weather} />
           </div>
@@ -142,12 +144,13 @@ export default async function HomePage() {
         <div className="shell section">
           <div className="section-heading">
             <div><p className="eyebrow">Living in Finland</p><h2 id="pathways-heading">What do you need help with <em>today?</em></h2></div>
-            <p>Pick the sentence that sounds most like today. We will take you to the sensible first stop.</p>
           </div>
           <div className="home-need-routes">
-            {needRoutes.map((route, index) => (
+            {needRoutes.map((route) => (
               <Link href={route.href} key={route.label}>
-                <span className="home-need-routes__number">{twoDigits(index)}</span>
+                {'image' in route
+                  ? <Image src={route.image} fill alt="" sizes="(max-width: 760px) 100vw, 55vw" />
+                  : <QuickIcon name={route.icon} />}
                 <strong>{route.label}</strong>
                 <span className="home-need-routes__detail">{route.detail}</span>
                 <i aria-hidden="true">→</i>
