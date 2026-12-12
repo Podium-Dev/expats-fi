@@ -160,11 +160,13 @@ export default async function HomePage() {
       <section className="home-arrival" aria-labelledby="arrival-heading">
         <div className="home-arrival__numeral" aria-hidden="true">90</div>
         <div className="shell home-arrival__inner">
+          <div className="home-arrival__intro">
           <p className="eyebrow">New to Finland?</p>
           <h2 id="arrival-heading">Your first 90 days, <em>in the right order.</em></h2>
           <p>One calm route through Migri, DVV, tax, banking, Kela, healthcare and the ordinary jobs that turn arriving into actually living here.</p>
           <Link className="button" href="/start-here/first-90-days-in-finland/">Open the 90-day guide <span aria-hidden="true">→</span></Link>
           <p><Link className="text-link" href="/start-here/#moving-to-finland-questions">Quick answers about moving to Finland <span aria-hidden="true">→</span></Link></p>
+          </div>
           <ol className="home-arrival__steps">
             {arrivalSteps.map((step, index) => (
               <li key={step.title}><span>{twoDigits(index)}</span><strong>{step.title}</strong><small>{step.detail}</small></li>

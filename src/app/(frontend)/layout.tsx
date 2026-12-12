@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 
 import './styles.css'
+import './scroll-stories.css'
 import './family.css'
 
 import { defaultSocialImage } from '@/lib/seo'

@@ -234,7 +234,7 @@ h1 em { color: var(--blue); }
 .home-arrival__inner { position: relative; padding-block: clamp(4.5rem, 9vw, 8rem); }
 .home-arrival .eyebrow { margin-block-end: .9rem; color: var(--mint); }
 .home-arrival h2 { max-inline-size: 14ch; color: var(--paper); font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.05em; }
-.home-arrival__inner > p:not(.eyebrow) { max-inline-size: 36rem; margin: 1.5rem 0 2rem; font-size: 1.1rem; line-height: 1.6; }
+.home-arrival__intro > p:not(.eyebrow) { max-inline-size: 36rem; margin: 1.5rem 0 2rem; font-size: 1.1rem; line-height: 1.6; }
 .home-arrival .button { border-color: var(--paper); background: var(--paper); color: var(--blue); }
 .home-arrival .button:hover { border-color: var(--mint); background: var(--mint); color: var(--ink); }
 .home-arrival__steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 0; margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; list-style: none; }

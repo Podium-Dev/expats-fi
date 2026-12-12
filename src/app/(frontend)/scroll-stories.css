@@ -1,0 +1,145 @@
+/* Keep the ordinary, fully linked layouts for print, reduced motion and older engines. */
+@keyframes nordic-window {
+  from { transform: scale(1.02) translateY(0); }
+  to { transform: scale(1.24) translateY(7%); }
+}
+@keyframes nordic-stamp { to { rotate: 150deg; } }
+@keyframes nordic-drift { from { translate: 0 15%; } to { translate: 0 -15%; } }
+@keyframes nordic-line { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes nordic-deal {
+  from { translate: var(--offset, 0) 3rem; rotate: var(--angle, 0deg); }
+  to { translate: 0 0; rotate: 0deg; }
+}
+@keyframes nordic-pan { to { translate: calc(-100% - .9rem) 0; } }
+@keyframes nordic-progress { from { scale: .5 1; } to { scale: 1 1; } }
+@keyframes nordic-year {
+  0% { background-color: #e0effa; }
+  35% { background-color: #e2f1e0; }
+  55% { background-color: #fff1bd; }
+  78% { background-color: #f9dfcb; }
+  100% { background-color: #e3e7fb; }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 50%) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .home-hero__media > img, .explore-hero .photo-hero__media img,
+    .fy-hero__image img, .fy-grid .fy-card__image img {
+      animation: nordic-window linear both;
+      animation-timeline: view();
+      animation-range: cover 30% cover 100%;
+    }
+    /* Individual rotate composes with the stamp's existing continuous transform. */
+    .home-hero__ring {
+      animation: expats-spin 40s linear infinite, nordic-stamp linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0px 550px;
+    }
+    .home-arrival { overflow: clip; }
+    .home-arrival__numeral {
+      animation: nordic-drift linear both;
+      animation-timeline: view();
+    }
+    .home-arrival__steps li, .home-business-grid > a, .explore-outdoor-grid > a {
+      animation: nordic-deal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .home-business-grid > a:focus-visible, .explore-outdoor-grid > a:focus-visible {
+      animation: none;
+    }
+    .finnish-year-page:has(.fy-grid) {
+      animation: nordic-year linear both;
+      animation-timeline: scroll(root);
+    }
+
+    @media (min-width: 64rem) and (min-height: 43rem) {
+      .home-business-grid > a:first-child { --offset: 55%; --angle: -9deg; }
+      .home-business-grid > a:last-child { --offset: -55%; --angle: 9deg; }
+      .home-business-grid:focus-within > a { animation: none; }
+      .home-arrival__inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7%;
+        align-items: start;
+      }
+      .home-arrival__intro { position: sticky; top: 8rem; }
+      .home-arrival__steps {
+        position: relative;
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin: 0;
+      }
+      .home-arrival__steps::before, .home-arrival__steps::after {
+        content: "";
+        position: absolute;
+        inset: .5rem auto 33.33% .45rem;
+        width: 2px;
+        background: #ffffff40;
+      }
+      .home-arrival__steps::after {
+        background: var(--mint);
+        transform-origin: top;
+        animation: nordic-line linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 65%;
+      }
+      .home-arrival__steps li {
+        z-index: 1;
+        min-height: 34svh;
+        padding: 0 0 3rem 2.5rem;
+        border: 0;
+        animation: none;
+      }
+      .home-arrival__steps li::before { top: .25rem; }
+      .home-arrival__steps strong {
+        font-size: clamp(2rem, 3.2vw, 3.6rem);
+        animation: nordic-deal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 38%;
+        --offset: 9%;
+      }
+      .home-arrival__steps small { font-size: 1.1rem; }
+    }
+
+    /* Only pan on roomy screens with exactly two sets of three cards. */
+    @media (min-width: 70rem) and (min-height: 45rem) and (hover: hover) {
+      .home-helsinki:has(.home-helsinki-grid > a:nth-child(6):last-child) {
+        view-timeline-name: --helsinki;
+        min-height: 205svh;
+        overflow: clip;
+      }
+      .home-helsinki:has(a:nth-child(6):last-child) > .shell {
+        position: sticky;
+        top: 5rem;
+        overflow: clip;
+        overflow-clip-margin: 7px;
+        padding-block: 4svh;
+      }
+      .home-helsinki .section-heading { margin-bottom: 4svh; }
+      .home-helsinki h2 { font-size: min(5vw, 7svh); }
+      .home-helsinki-grid:where(:has(> a:nth-child(6):last-child)) {
+        grid-template-columns: repeat(6, calc((100% - 1.8rem) / 3));
+        animation: nordic-pan linear both;
+        animation-timeline: --helsinki;
+        animation-range: contain 0% contain 88%;
+      }
+      .home-helsinki-grid > a { min-block-size: 46svh; }
+      .home-helsinki > .shell::after {
+        content: "";
+        display: block;
+        margin-top: 3svh;
+        background: var(--mint);
+        height: 2px;
+        transform-origin: left;
+        animation: nordic-progress linear both;
+        animation-timeline: --helsinki;
+        animation-range: contain 0% contain 88%;
+      }
+      /* Keep the focused triplet in view when tabbing in either direction. */
+      .home-helsinki-grid:has(:focus-visible) { animation: none; }
+      .home-helsinki-grid:where(:has(> a:nth-child(6):last-child)):has(> a:nth-child(n+4):focus-visible) {
+        translate: calc(-100% - .9rem) 0;
+      }
+    }
+  }
+}
