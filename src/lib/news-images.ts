@@ -4,6 +4,14 @@ type NewsImage = {
 }
 
 const newsImages: Record<string, NewsImage> = {
+  'finland-tax-card-december-deadline-2026': {
+    src: '/images/heroes/work-money-financial-planning.webp',
+    alt: 'Planning household finances in Finland',
+  },
+  'helsinki-school-enrolment-grades-1-7-january-2027': {
+    src: '/images/heroes/family-schooling-supplies.jpg',
+    alt: 'School supplies for the new school year',
+  },
   'finland-72-hour-home-preparedness-checklist': {
     src: '/images/heroes/food-supermarket-cart.webp',
     alt: 'Illustration of everyday groceries for a household shopping trip',

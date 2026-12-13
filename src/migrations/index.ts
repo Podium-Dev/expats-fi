@@ -1,3 +1,4 @@
+import * as taxAndSchool from './20261213_100000_publish_tax_and_school_dates';
 import * as discoveryFields from './20261212_180000_discovery_fields';
 import * as migration_20260908_080000_restore_missing_events from './20260908_080000_restore_missing_events';
 import * as migration_20261209_120000_publish_jeslor from './20261209_120000_publish_jeslor';
@@ -380,4 +381,5 @@ export const migrations = [
     name: '20261210_150000_refresh_spouse_permit_guide',
   },
   {...discoveryFields, name: '20261212_180000_discovery_fields'},
+  {...taxAndSchool, name: '20261213_100000_publish_tax_and_school_dates'},
 ];
