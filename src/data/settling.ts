@@ -1,3 +1,4 @@
+import { budgetGuide } from './moving-budget'
 import type { EditorialGuide } from './editorial-guide'
 
 export const settlingGuides: EditorialGuide[] = [
@@ -205,6 +206,7 @@ export const settlingGuides: EditorialGuide[] = [
       { title: 'OmaPosti', description: 'Official parcel tracking, delivery choices, digital letters and invoices.', url: 'https://www.posti.fi/en/omaposti', source: 'Posti' },
     ],
   },
+  budgetGuide,
 ]
 
 export function getSettlingGuide(slug: string) {

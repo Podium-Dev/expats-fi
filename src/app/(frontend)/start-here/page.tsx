@@ -113,7 +113,8 @@ export default function StartHerePage() {
           <article>
             <h3>How much will I need before payday?</h3>
             <p>Add the deposit, first rent payment, temporary accommodation, food and transport. Ask when you’ll actually get paid. A job starting on the 1st won’t necessarily cover a deposit due the week before.</p>
-            <Link className="text-link" href="/housing/finding-a-rental-home-in-finland/">Plan your first rental →</Link>
+            <Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Calculate your moving budget →</Link>
+            <br /><Link className="text-link" href="/housing/finding-a-rental-home-in-finland/">Plan your first rental →</Link>
           </article>
           <article>
             <h3>Where can I get help in English?</h3>
@@ -132,7 +133,7 @@ export default function StartHerePage() {
       </section>
 
       <section className="shell section family-guides" aria-labelledby="settling-guides-heading">
-        <div className="section-heading"><div><p className="eyebrow">The properly useful guides</p><h2 id="settling-guides-heading">Start with the route, <em>then learn the digital keys.</em></h2></div><p>Both guides are designed to be followed, bookmarked and returned to as each new piece comes online.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">The properly useful guides</p><h2 id="settling-guides-heading">Start with the route, <em>then learn the digital keys.</em></h2></div><p>Plan your moving budget, work through your first 90 days and get set up with Finnish online services.</p></div>
         <div className="family-guide-grid">{settlingGuides.map((guide) => <article className="family-guide-card" key={guide.slug}><div><span>{guide.number}</span><small>{guide.label}</small></div><h3><Link href={`/start-here/${guide.slug}/`}>{guide.title}</Link></h3><p>{guide.summary}</p><Link className="text-link" href={`/start-here/${guide.slug}/`}>Open the guide <span aria-hidden="true">→</span></Link></article>)}</div>
       </section>
 

@@ -17,6 +17,7 @@ type EditorialGuideDetailProps = {
   hubLabel: string
   relatedHeading: string
   reviewedAt: string
+  beforeIntro?: ReactNode
   extraSection?: ReactNode
   heroImage?: {
     src: string
@@ -29,7 +30,7 @@ type EditorialGuideDetailProps = {
   tone?: 'blue' | 'warm'
 }
 
-export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, relatedHeading, reviewedAt, extraSection, heroImage, tone = 'blue' }: EditorialGuideDetailProps) {
+export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, relatedHeading, reviewedAt, beforeIntro, extraSection, heroImage, tone = 'blue' }: EditorialGuideDetailProps) {
   const reviewedLabel = displayDate(reviewedAt)
   const related = guides
     .filter((item) => item.slug !== guide.slug)
@@ -88,6 +89,7 @@ export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, related
         <div className="family-detail__layout">
           <article className="family-detail__story">
             {guide.slug==='first-90-days-in-finland' && <ArrivalChecklist/>}
+            {beforeIntro}
             <div className="family-detail__intro">{guide.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             <section className="family-key-facts" aria-labelledby="key-facts-heading">
               <p className="eyebrow">The quick version</p><h2 id="key-facts-heading">{guide.keyFactsHeading ?? 'A few things worth knowing first'}</h2>
