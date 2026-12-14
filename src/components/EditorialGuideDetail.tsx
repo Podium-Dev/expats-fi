@@ -99,6 +99,11 @@ export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, related
               <section className="family-story-section" id={`guide-section-${index + 1}`} key={section.title}>
                 <h2>{section.title}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.tips && <ol start={1 + guide.sections.slice(0, index).reduce((sum, item) => sum + (item.tips?.length ?? 0), 0)}>
+                  {section.tips.map(([heading, copy]) => (
+                    <li key={heading}><h3>{heading}</h3><p>{copy}</p></li>
+                  ))}
+                </ol>}
                 {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
               </section>
             ))}

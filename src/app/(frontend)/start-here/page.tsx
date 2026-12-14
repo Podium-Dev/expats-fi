@@ -97,7 +97,7 @@ export default function StartHerePage() {
       <section className="shell arrival-faq" id="before-you-move" aria-labelledby="before-heading">
         <div className="section-heading">
           <div><p className="eyebrow">Before you book</p><h2 id="before-heading">What to know before <em>moving to Finland</em></h2></div>
-          <p>Two people starting the same job in Helsinki can have very different paperwork. Start with your citizenship, why you’re moving and how long you plan to stay.</p>
+          <p>Two people starting the same job in Helsinki can have very different paperwork. Start with your citizenship, why you’re moving and how long you plan to stay. <Link className="text-link" href="/start-here/15-things-to-know-before-moving-to-finland/">15 things to know before moving to Finland →</Link></p>
         </div>
         <div className="arrival-faq__grid">
           <article>

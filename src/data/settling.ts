@@ -1,3 +1,4 @@
+import { beforeMoveGuide } from './before-moving'
 import { budgetGuide } from './moving-budget'
 import type { EditorialGuide } from './editorial-guide'
 
@@ -207,6 +208,7 @@ export const settlingGuides: EditorialGuide[] = [
     ],
   },
   budgetGuide,
+  beforeMoveGuide,
 ]
 
 export function getSettlingGuide(slug: string) {

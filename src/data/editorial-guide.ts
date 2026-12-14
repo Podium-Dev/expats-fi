@@ -8,6 +8,7 @@ export type EditorialResource = {
 export type EditorialSection = {
   title: string
   paragraphs: string[]
+  tips?: [string, string][]
   bullets?: string[]
 }
 
