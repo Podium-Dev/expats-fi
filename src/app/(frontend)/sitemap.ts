@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const reviewed28August = new Date('2026-08-28T00:00:00.000Z')
   const updated14September = new Date('2026-09-14T05:43:45.000Z')
   const updated15September = new Date('2026-09-15T05:37:38.000Z')
-  const updated9DecemberStartHere = new Date('2026-12-09T00:00:00.000Z')
+  const updated14December = new Date('2026-12-14T00:00:00.000Z')
   const updated10December = new Date('2026-12-10T00:00:00.000Z')
   const updated24September = new Date('2026-09-24T00:00:00.000Z')
   const latestArticle = latestDate(articles.map((article) => new Date(article.updatedAt)), updated14September)
@@ -45,10 +45,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const latestBusiness = latestDate(businesses.map((business) => new Date(business.updatedAt)), updated14September)
   const latestEmbassy = latestDate(embassies.map((embassy) => new Date(embassy.updatedAt)), updated14September)
   const entries: MetadataRoute.Sitemap = [
-    { url: 'https://expats.fi/', lastModified: latestDate([updated10December, latestNewsStory, latestEvent], updated10December), priority: 1 },
+    { url: 'https://expats.fi/', lastModified: latestDate([updated14December, latestNewsStory, latestEvent], updated10December), priority: 1 },
     ...['cities','friday',...cities.map(c=>'cities/'+c.slug)].map(path=>({url:'https://expats.fi/'+path+'/',priority:.7})),
     { url: 'https://expats.fi/about/', lastModified: updated10December, priority: .7 },
-    { url: 'https://expats.fi/start-here/', lastModified: updated9DecemberStartHere, priority: 1 },
+    { url: 'https://expats.fi/start-here/', lastModified: updated14December, priority: 1 },
     { url: 'https://expats.fi/culture/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/community/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/community/board/', lastModified: updated24September, priority: .8 },
@@ -56,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://expats.fi/terms/', priority: .3 },
     { url: 'https://expats.fi/housing/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/help/', lastModified: updated14September, priority: .9 },
-    { url: 'https://expats.fi/resources/', lastModified: latestArticle, priority: .9 },
+    { url: 'https://expats.fi/resources/', lastModified: latestDate([latestArticle, updated14December], updated14December), priority: .9 },
     { url: 'https://expats.fi/family/', lastModified: updated15September, priority: .9 },
     { url: 'https://expats.fi/family/things-to-do-with-kids/', lastModified: updated15September, priority: .85 },
     { url: 'https://expats.fi/learn-finnish/', lastModified: updated14September, priority: .9 },

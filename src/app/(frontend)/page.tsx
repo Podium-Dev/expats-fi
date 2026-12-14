@@ -114,7 +114,7 @@ export default async function HomePage() {
               <button type="submit">Search</button>
             </form><datalist id="home-ideas">{shortcuts.map(([key])=><option key={key} value={key}/>)}</datalist>
             <div className="popular-links"><span>Good places to begin</span>
-              <Link href="/start-here/first-90-days-in-finland/#checklist">Moving to Finland</Link>
+              <Link href="/start-here/">Moving to Finland</Link>
               <Link href="/resources/?category=Work%20%26%20money#resource-library">Finding a job</Link>
               <Link href="/housing/">Housing</Link><Link href="/resources/guide-living-in-finland-public-healthcare/">Healthcare</Link>
               <Link href="/learn-finnish/">Learn Finnish</Link><Link href="/explore/">Things to do</Link>
@@ -302,7 +302,7 @@ export default async function HomePage() {
       </section>
 
       {articles.length > 0 && <section className="section shell home-reading" aria-labelledby="latest-heading">
-        <div className="section-heading"><div><p className="eyebrow">Useful when you need it</p><h2 id="latest-heading">Practical reading, without taking over <em>the front door.</em></h2></div><div className="home-reading__links"><Link className="text-link" href="/news/">Read the news <span aria-hidden="true">→</span></Link><Link className="text-link" href="/resources/">Browse every guide <span aria-hidden="true">→</span></Link></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Useful when you need it</p><h2 id="latest-heading">Practical reading, without taking over <em>the front door.</em></h2></div><div className="home-reading__links"><Link className="text-link" href="/news/">Read the news <span aria-hidden="true">→</span></Link><Link className="text-link" href="/resources/">Resources for newcomers <span aria-hidden="true">→</span></Link></div></div>
         <div className="home-reading-list">
           {articles.map((article) => (
             <Link href={`/resources/${article.slug}/`} key={article.id} data-analytics-event="guide_opened" data-analytics-label={article.slug} data-analytics-position="home_list">

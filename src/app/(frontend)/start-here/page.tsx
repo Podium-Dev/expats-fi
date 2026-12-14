@@ -9,17 +9,17 @@ import { socialMetadata } from '@/lib/seo'
 import './arrival-faq.css'
 
 export const metadata: Metadata = socialMetadata({
-  title: 'Moving to Finland checklist: start here',
-  description: 'A practical moving-to-Finland checklist covering what to prepare before arrival, then permits, DVV registration, banking, tax, Kela and healthcare.',
+  title: 'Moving to Finland: checklist and first 90 days',
+  description: 'What to know before moving to Finland, from permits and rental deposits to documents. Then follow a step-by-step checklist for your first 90 days.',
   path: '/start-here/',
   image: '/images/heroes/start-here-central-station.webp',
 })
 
 const arrivalStages = [
-  { number: '01', title: 'Before you arrive', detail: 'Legal route, documents, money buffer and medication', href: '/start-here/first-90-days-in-finland/' },
-  { number: '02', title: 'The first two weeks', detail: 'Daily life, Migri, DVV, your address and tax', href: '/start-here/first-90-days-in-finland/' },
-  { number: '03', title: 'The first month', detail: 'Banking, identification, Kela, healthcare and home services', href: '/start-here/first-90-days-in-finland/' },
-  { number: '04', title: 'By day 90', detail: 'Language, community, family, work and a routine that sticks', href: '/start-here/first-90-days-in-finland/' },
+  { number: '01', title: 'Before you arrive', detail: 'Your route, documents and first month’s budget', href: '#before-you-move' },
+  { number: '02', title: 'The first two weeks', detail: 'Getting connected, registering and sorting your address', href: '/start-here/first-90-days-in-finland/#guide-section-2' },
+  { number: '03', title: 'The first month', detail: 'Your first payday, banking, Kela and healthcare', href: '/start-here/first-90-days-in-finland/#guide-section-4' },
+  { number: '04', title: 'By day 90', detail: 'Language, community, family and work', href: '/start-here/first-90-days-in-finland/#guide-section-6' },
 ] as const
 
 const systems = [
@@ -80,18 +80,47 @@ export default function StartHerePage() {
       <SectionHero
         className="hub-hero--arrival"
         eyebrow="Start here"
-        title="Your first months in Finland, without doing everything twice."
-        intro="One calm route through the authorities, accounts and ordinary jobs that turn arriving in Finland into actually living here."
-        noteLabel="Start here first"
-        noteTitle="One job at a time."
-        noteBody="Open the 90-day route, find the step that applies today and keep a note of what each office still needs."
+        title="Moving to Finland? Start here."
+        intro="Check what lets you live here, work out what you’ll need before payday and get your documents together. Already unpacking? Jump straight to your first few weeks."
+        noteLabel="A wee tip"
+        noteTitle="Keep your old SIM handy."
+        noteBody="If your bank back home sends a code by text, check you can still receive it in Finland before cancelling your number."
         tone="dark"
         image={{ src: '/images/heroes/start-here-central-station.webp', position: 'center 47%' }}
       />
 
       <section className="shell family-stages" aria-labelledby="arrival-stages-heading">
-        <div className="section-heading"><div><p className="eyebrow">Follow the timeline</p><h2 id="arrival-stages-heading">Do what matters now. <em>Let the rest wait.</em></h2></div><p>The exact route changes by citizenship and life situation, but the order below will stop six separate systems becoming one giant blur.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Follow the timeline</p><h2 id="arrival-stages-heading">Your move, <em>step by step.</em></h2></div><p>Pick the stage you’re at, or <Link className="text-link" href="/start-here/first-90-days-in-finland/#checklist">open the printable 90-day checklist</Link>.</p></div>
         <div className="family-stage-grid">{arrivalStages.map((stage) => <Link href={stage.href} key={stage.number}><span>{stage.number}</span><strong>{stage.title}</strong><small>{stage.detail}</small><i aria-hidden="true">→</i></Link>)}</div>
+      </section>
+
+      <section className="shell arrival-faq" id="before-you-move" aria-labelledby="before-heading">
+        <div className="section-heading">
+          <div><p className="eyebrow">Before you book</p><h2 id="before-heading">What to know before <em>moving to Finland</em></h2></div>
+          <p>Two people starting the same job in Helsinki can have very different paperwork. Start with your citizenship, why you’re moving and how long you plan to stay.</p>
+        </div>
+        <div className="arrival-faq__grid">
+          <article>
+            <h3>Which route applies to me?</h3>
+            <p>A citizen of Sweden, Norway, Denmark or Iceland? Start with DVV. Other EU citizens and citizens of Switzerland or Liechtenstein should <a href="https://migri.fi/en/eu-citizen">check EU registration</a> for stays over three continuous months. Otherwise, check Migri’s work, study or family routes before booking. Each person’s citizenship matters.</p>
+            <a className="text-link" href="https://migri.fi/en/i-want-to-come-to-finland">Find your route with Migri ↗</a>
+          </article>
+          <article>
+            <h3>What should I bring?</h3>
+            <p>Check the document list for your application. If you need a birth or marriage certificate, find out whether it needs a translation or legalisation while you’re still close to the office that issued it.</p>
+            <Link className="text-link" href="/resources/guide-moving-to-finland-registration/">Check your registration paperwork →</Link>
+          </article>
+          <article>
+            <h3>How much will I need before payday?</h3>
+            <p>Add the deposit, first rent payment, temporary accommodation, food and transport. Ask when you’ll actually get paid. A job starting on the 1st won’t necessarily cover a deposit due the week before.</p>
+            <Link className="text-link" href="/housing/finding-a-rental-home-in-finland/">Plan your first rental →</Link>
+          </article>
+          <article>
+            <h3>Where can I get help in English?</h3>
+            <p>Use InfoFinland for an overview. For an answer about your own tax card, go to Vero. For benefits, check with Kela. We’ve put the English links together so you can skip the guesswork.</p>
+            <Link className="text-link" href="/resources/#newcomer-resources">Find resources for moving to Finland →</Link>
+          </article>
+        </div>
       </section>
 
       <section className="family-systems" aria-labelledby="arrival-systems-heading">

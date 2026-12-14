@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import '../start-here/arrival-faq.css'
 import { AccentTitle } from '@/components/AccentTitle'
 import { headers } from 'next/headers'
 import Link from 'next/link'
@@ -14,11 +15,19 @@ import { socialMetadata } from '@/lib/seo'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = socialMetadata({
-  title: 'Life in Finland guides',
-  description: 'Plain-English guides covering permits, work, money, healthcare, housing and everyday life in Finland.',
+  title: 'Resources for foreigners in Finland: English guides',
+  description: 'Find English-language resources for moving to Finland and living here. Get help with permits, jobs, housing, taxes and benefits, with links to official services.',
   path: '/resources/',
   image: '/images/heroes/resources-documents-laptop.webp',
 })
+
+const newcomerResources = [
+  ['Planning the move', 'InfoFinland', 'See how housing, work and family fit together before you move.', 'https://infofinland.fi/en/moving-to-finland/moving-to-finland-checklist'],
+  ['Permits and registration', 'Migri', 'Choose your reason for coming to Finland and check the application steps.', 'https://migri.fi/en/i-want-to-come-to-finland'],
+  ['Looking for work', 'Job Market Finland', 'Browse vacancies and find employment services in your area.', 'https://tyomarkkinatori.fi/en'],
+  ['Starting work', 'Vero', 'Check what to do about tax when you arrive from abroad.', 'https://www.vero.fi/en/individuals/tax-cards-and-tax-returns/arriving_in_finland/'],
+  ['Benefits', 'Kela', 'Find out how to report your move and which benefits you can apply for.', 'https://www.kela.fi/moving-to-finland'],
+] as const
 
 const categories = ['Immigration & permits', 'Work & money', 'Housing', 'Health & wellbeing', 'Getting around', 'Family', 'Everyday life']
 
@@ -67,8 +76,8 @@ function getResourceHero(category: string, query: string) {
     src: '/images/heroes/resources-documents-laptop.webp',
     position: 'center 48%',
     eyebrow: 'Life in Finland',
-    title: 'Practical answers, without the runaround.',
-    description: 'Use these guides as a clear starting point, then confirm changing rules with the Finnish authority responsible.',
+    title: 'Resources for foreigners in Finland',
+    description: 'Looking for work, sorting your first tax card or figuring out where to start? Find the right service in English or search our practical guides.',
   }
 }
 
@@ -88,7 +97,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
   return (
     <main id="main">
       <HubStructuredData
-        name="Life in Finland guides"
+        name="Resources for foreigners in Finland"
         description="Plain-English guides covering permits, work, money, healthcare, housing, family and everyday life in Finland."
         path="/resources/"
         items={articles.slice(0, 50).map((article) => ({ name: article.title, path: `/resources/${article.slug}/` }))}
@@ -110,7 +119,29 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
           <label>Topic<select name="category" defaultValue={category}><option value="">All topics</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
           <button type="submit">Find guides</button>
         </form>
-        <div className="resource-listing__heading">
+        {!hasFilters && (
+          <section id="newcomer-resources" className="arrival-faq" aria-labelledby="newcomer-heading">
+            <div className="section-heading">
+              <h2 id="newcomer-heading">Useful resources for <em>moving to Finland</em></h2>
+              <a className="text-link" href="#all-guides">Skip to all guides ↓</a>
+            </div>
+            <div className="arrival-faq__grid">
+              <article>
+                <h3>What should I do first?</h3>
+                <p>Start with what you’ll need before you leave, then follow the first 90 days at your own pace.</p>
+                <Link className="text-link" href="/start-here/">Moving to Finland checklist →</Link>
+              </article>
+              {newcomerResources.map(([task, name, description, url]) => (
+                <article key={name}>
+                  <h3>{task}</h3>
+                  <p>{description}</p>
+                  <a className="text-link" href={url}>{name} ↗</a>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        <div className="resource-listing__heading filter-target" id="all-guides">
           <div className="filter-results-copy"><p className="eyebrow">Guide library</p><h2>{resultTitle}</h2><p>{hasFilters ? 'The results below match your current search. Clear the filters whenever you want the full library back.' : 'Browse the full collection or use the search and topic filters to narrow things down.'}</p></div>
           <div className="filter-results-status"><p aria-live="polite">{articles.length} {articles.length === 1 ? 'guide' : 'guides'} found</p>{hasFilters && <Link href="/resources/#resource-library">Show everything</Link>}</div>
         </div>
