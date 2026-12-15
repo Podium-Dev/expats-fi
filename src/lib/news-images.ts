@@ -4,6 +4,14 @@ type NewsImage = {
 }
 
 const newsImages: Record<string, NewsImage> = {
+  'kela-christmas-payment-dates-2026': {
+    src: '/images/news/kela-benefit-index-changes-2027.webp',
+    alt: 'Household paperwork, a calculator and euro coins on a kitchen table',
+  },
+  'hsl-christmas-new-year-transport-2026': {
+    src: '/images/news/helsinki-airport-trains-autumn-2026.webp',
+    alt: 'A traveller with a backpack waiting beside a train',
+  },
   'finland-tax-card-december-deadline-2026': {
     src: '/images/heroes/work-money-financial-planning.webp',
     alt: 'Planning household finances in Finland',

@@ -38,10 +38,10 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   return (
     <main id="main"><div className="shell detail-shell event-detail">
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'Event', name: event.title, description: event.blurb, startDate: event.startDate, endDate: event.endDate, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', url: absoluteUrl(`/events/${event.slug}/`), image: eventSocialImage, location: { '@type': 'Place', name: event.location, address: { '@type': 'PostalAddress', streetAddress: event.address, addressLocality: 'Helsinki', addressCountry: 'FI' } }, organizer: { '@type': 'Organization', name: event.sourceName, url: event.sourceUrl }, offers: eventOfferJsonLd(event) },
+        { '@context': 'https://schema.org', '@type': 'Event', name: event.title, description: event.blurb, startDate: event.startDate, endDate: event.endDate, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', url: absoluteUrl(`/events/${event.slug}/`), image: eventSocialImage, location: { '@type': 'Place', name: event.location, address: { '@type': 'PostalAddress', streetAddress: event.address, addressLocality: event.address.endsWith(', Espoo') ? 'Espoo' : 'Helsinki', addressCountry: 'FI' } }, organizer: { '@type': 'Organization', name: event.sourceName, url: event.sourceUrl }, offers: eventOfferJsonLd(event) },
         breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Events', path: '/events/' }, { name: event.title, path: `/events/${event.slug}/` }]),
       ]} />
-      <Link className="back-link" href="/events/">← All Helsinki events</Link>
+      <Link className="back-link" href="/events/">← All events</Link>
       <header className="event-detail__header">
         <div><div className="event-detail__kicker"><span>{event.category}</span>{event.free && <span>Free</span>}{event.familyFriendly && <span>Family-friendly</span>}</div><h1>{event.title}</h1><p>{event.blurb}</p><div className="detail-share"><ShareButton contentType="event" path={`/events/${event.slug}/`} title={event.title} text={event.blurb} /></div></div>
         <div className="event-detail__when"><strong>{eventDates(event)}</strong><span>{event.timeLabel}</span></div>
@@ -51,6 +51,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <article className="event-detail__story">
           <h2>Why it’s worth going</h2>
           {event.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {event.programmeLinks?.map(({ title, url }) => <p key={url}><a className="text-link" href={url}>{title} ↗</a></p>)}
           <div className="event-detail__transport"><p className="eyebrow">Getting there</p><h2>Choose your route</h2><div>{event.transport.map((option) => <section key={option.mode}><strong>{option.mode}</strong><p>{option.advice}</p></section>)}</div><a className="text-link" href="https://www.hsl.fi/en/journey-planner" target="_blank" rel="noreferrer">Open the HSL Journey Planner <span aria-hidden="true">↗</span></a></div>
         </article>
         <aside className="event-detail__aside">

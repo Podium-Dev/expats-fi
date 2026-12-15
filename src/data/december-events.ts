@@ -8,6 +8,7 @@ const tavastia = { location: 'Tavastia', address: 'Urho Kekkosen katu 4–6, Hel
 
 type DecemberEvent = Omit<CityEvent, 'lastChecked' | 'endDate' | 'description' | 'transport'> & {
   endDate?: string
+  lastChecked?: string
   description: string
   travel: string
 }
@@ -17,7 +18,7 @@ function listing({ travel, description, ...event }: DecemberEvent): CityEvent {
     ...event,
     endDate: event.endDate ?? event.startDate,
     description: [description],
-    lastChecked: decemberEventsReviewed,
+    lastChecked: event.lastChecked ?? decemberEventsReviewed,
     transport: [{ mode: 'Tram or bus', advice: travel }],
   }
 }
@@ -26,11 +27,16 @@ function listing({ travel, description, ...event }: DecemberEvent): CityEvent {
 export const jouluCalendarEvents = [
   listing({
     slug: 'burghers-house-christmas-2026', title: 'Christmas at Burgher’s House', category: 'Arts & culture',
+    lastChecked: '15 December 2026',
+    programmeLinks: [
+      { title: 'Topelius story times (in Finnish)', url: 'https://www.helsinginkaupunginmuseo.fi/tapahtuma/topeliuksen-joulusatuja-191226/' },
+      { title: 'Christmas decoration workshop (in Finnish)', url: 'https://www.helsinginkaupunginmuseo.fi/tapahtuma/kuusenkaramelleja-kamarissa-201226/' },
+    ],
     startDate: '2026-11-25', endDate: '2027-01-03', dateLabel: '25 November to 3 January', timeLabel: 'Wednesday to Sunday; hours vary',
     location: 'Burgher’s House Museum', address: 'Kristianinkatu 12, Helsinki', district: 'Kruununhaka',
     coordinates: { latitude: 60.1746, longitude: 24.9547 },
     blurb: 'Step into a small wooden home dressed for a mid-1800s Helsinki Christmas.',
-    description: 'This free museum visit is a lovely pairing with the Senate Square market. The rooms give a sense of how one Helsinki household lived before the streets outside looked anything like they do today.',
+    description: 'Pop into the courtyard building for a free hour of Finnish Christmas stories by Zachris Topelius on 19 or 27 December, or 2 or 3 January, from 14:00 to 15:00. The readings are in Finnish. Prefer something hands-on? On Sunday 20 December from 14:00 to 15:00, try making the sweet-shaped decorations families used to hang on their trees. No advance booking is listed for these sessions.',
     price: 'Free entry', free: true, familyFriendly: true,
     bookingNote: 'Closed 6, 24 and 25 December and 1 January. Check the museum’s opening hours for your date.',
     sourceName: 'Helsinki City Museum', sourceUrl: 'https://www.helsinginkaupunginmuseo.fi/en/christmas-at-the-museums-2026/',
@@ -137,7 +143,59 @@ export const jouluCalendarEvents = [
   }),
 ]
 
+const aurora = {
+  location: 'Aurora Children’s Cultural Centre, Taidetalo',
+  address: 'Järvenperäntie 1–3, Espoo', district: 'Järvenperä, Espoo',
+  timeLabel: '17:00–19:00', price: 'Free', free: true, familyFriendly: true,
+  ageNote: 'All ages with an adult. Instructions in English aren’t guaranteed.',
+  bookingNote: 'Free drop-in with your own adult. No advance booking needed.',
+  travel: 'Plan for Järvenperäntie 1–3 in Espoo. Look for Taidetalo when you arrive.',
+  sourceName: 'City of Espoo',
+} as const
+
+const holidayPicks = [
+  listing({
+    ...aurora, slug: 'aurora-wreath-workshop-2026', category: 'Community & free',
+    title: 'Make a Christmas wreath at Aurora', startDate: '2026-12-15', dateLabel: '15 December',
+    blurb: 'A free after-school workshop for kids and their grown-ups in Espoo.',
+    description: 'Got a bare front door and an hour to spare? Pop into Aurora’s Taidetalo and turn a willow ring and a handful of greenery into something to hang up at home. You make it together and can drop in between 17:00 and 19:00.',
+    sourceUrl: 'https://www.espoo.fi/fi/tapahtumat/espooevents%3Aagqkkftruu',
+  }),
+  listing({
+    ...aurora, slug: 'aurora-mini-elves-2026', category: 'Community & free',
+    title: 'A wee tonttu for the tree', startDate: '2026-12-16', dateLabel: '16 December',
+    blurb: 'Make tiny Christmas elves from acorns and wooden beads at Aurora in Espoo.',
+    description: 'Make one for the tree or tie it onto someone’s present. Bring a grown-up along to Taidetalo between 17:00 and 19:00. The beads are small, so keep a hand close with the littlest makers.',
+    sourceUrl: 'https://www.espoo.fi/fi/tapahtumat/espooevents%3Aagqmhledva',
+  }),
+  listing({
+    slug: 'kamu-christmas-singalong-2026', category: 'Arts & culture',
+    title: 'Christmas music quiz and singalong at KAMU', startDate: '2026-12-19', dateLabel: '19 December',
+    timeLabel: '14:00–15:30', location: 'KAMU at WeeGee', address: 'Ahertajantie 5, Espoo', district: 'Tapiola, Espoo',
+    blurb: 'Test your Finnish Christmas song knowledge over a cup of glögi.',
+    description: 'Know the tune but still working on the words? Join Iina Johanson and Valtteri Nurmiranta for Christmas songs and trivia in Finnish. A lovely excuse to practise with a bit of musical help.',
+    price: '€20 standard, €10 reduced, under 18s free', free: false, familyFriendly: true,
+    ageNote: 'No age minimum listed. Best for those comfortable with a quiz in Finnish.',
+    bookingNote: 'Included in WeeGee admission. No separate registration listed.',
+    sourceName: 'City of Espoo', sourceUrl: 'https://www.espoo.fi/fi/tapahtumat/espooevents%3Aagrdea3hcq',
+    travel: 'Use Ahertajantie 5 in the HSL Journey Planner and allow time to find KAMU inside WeeGee.',
+  }),
+  listing({
+    slug: 'glims-christmas-alpacas-2026', category: 'Arts & culture',
+    title: 'Christmas and alpacas at Glims Farmstead Museum', startDate: '2026-12-20', dateLabel: '20 December',
+    timeLabel: '10:00–16:00 · Alpacas 11:00–13:00', location: 'Glims Farmstead Museum', address: 'Glimsintie 1, Espoo', district: 'Espoo',
+    blurb: 'A farmyard Christmas with alpacas, live folk music and shiny tree decorations.',
+    description: 'If you’ve promised the kids alpacas, here’s the bit to screenshot: 11:00 to 13:00. The museum is open longer, but that’s when they’ll be in the yard. Stay for folk music at noon or 13:00, or come in the afternoon to make foil decorations from 13:30 to 15:30.',
+    price: '€6 standard, €3 reduced, under 18s free', free: false, familyFriendly: true,
+    ageNote: 'Whole family. Finnish, Swedish and English listed, but individual activities may vary.',
+    bookingNote: 'Museum admission. No advance booking listed. Programme subject to change.',
+    sourceName: 'Glims Farmstead Museum', sourceUrl: 'https://www.espoo.fi/fi/tapahtumat/espooevents%3Aagqwpmzuqq',
+    travel: 'Plan for Glimsintie 1, Espoo. Check Sunday connections for the return trip too.',
+  }),
+].map(event => ({ ...event, lastChecked: '15 December 2026' }))
+
 export const decemberCalendarEvents = [
+  ...holidayPicks,
   ...jouluCalendarEvents,
   listing({
     ...iceHall, slug: 'hifk-kookoo-december-2026', title: 'HIFK vs KooKoo: charity night at Nordis', category: 'Sports & outdoors',

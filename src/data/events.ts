@@ -42,6 +42,7 @@ export type CityEvent = {
   bookingNote: string
   sourceName: string
   sourceUrl: string
+  programmeLinks?: { title: string; url: string }[]
   lastChecked: string
   featured?: boolean
   transport: EventTransport[]
