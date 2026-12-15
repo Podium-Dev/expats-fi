@@ -10,8 +10,8 @@ import { socialMetadata } from '@/lib/seo'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = socialMetadata({
-  title: 'Housing in Finland: finding, renting and running your home',
-  description: 'Warm, practical guides to finding a rental home, understanding Finnish leases, setting up utilities and solving housing problems.',
+  title: 'Housing in Finland: renting, deposits and utilities',
+  description: 'Find a flat in Finland, compare rent and bills, check your lease and plan for the deposit. Includes help with repairs and moving out.',
   path: '/housing/',
   image: '/images/heroes/housing-helsinki-apartments.webp',
 })
@@ -41,8 +41,8 @@ export default function HousingPage() {
       />
       <SectionHero
         eyebrow="Housing in Finland"
-        title="Find a home, understand the paperwork and know who to call."
-        intro="A practical route from the first rental search to getting your deposit back, including the bits that are easy to miss when everything is in Finnish."
+        title="Housing in Finland: from finding a flat to getting your deposit back"
+        intro="Looking at two flats with the same rent? Ask what you’ll pay for water, heating and electricity on top. Then check how much you’ll need before you get the keys."
         noteLabel="Before you apply"
         noteTitle="Get your paperwork into one folder."
         noteBody="Keep your ID, income details, references and a short introduction ready. Good rentals can move quickly."
@@ -56,6 +56,7 @@ export default function HousingPage() {
 
       <section className="family-systems" aria-labelledby="housing-costs-heading">
         <div className="shell section">
+          <p><Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Calculate how much you’ll need before your first payday →</Link></p>
           <div className="section-heading family-systems__heading"><div><p className="eyebrow">The real monthly total</p><h2 id="housing-costs-heading">The headline rent is only the <em>first number.</em></h2></div><p>Ask what is included before comparing two homes. Water, heating and building services can make similar rents behave very differently.</p></div>
           <div className="family-system-grid">{monthlyCosts.map((cost) => <Link href={cost.href} key={cost.name}><small>{cost.label}</small><strong>{cost.name}</strong><p>{cost.description}</p><span>Understand this cost →</span></Link>)}</div>
           <div className="family-maisa-tip"><span>Worth doing</span><div><strong>Photograph the empty home before the boxes arrive.</strong><p>Record every existing mark, supplied appliance, key and meter reading. Send the condition report through a traceable channel.</p></div><Link href="/housing/lease-deposit-and-moving-in/">Open the move-in guide →</Link></div>

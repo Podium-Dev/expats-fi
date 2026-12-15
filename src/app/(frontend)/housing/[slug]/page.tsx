@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { EditorialGuideDetail } from '@/components/EditorialGuideDetail'
-import { getHousingGuide, housingGuides } from '@/data/housing'
+import { getHousingGuide, housingGuides, housingReviewDate, rentalSearchSlug } from '@/data/housing'
 import { socialMetadata } from '@/lib/seo'
 
 const guideImages: Record<string, { src: string; position: string }> = {
@@ -32,5 +33,22 @@ export default async function HousingGuidePage({ params }: { params: Promise<{ s
   const { slug } = await params
   const guide = getHousingGuide(slug)
   if (!guide) notFound()
-  return <EditorialGuideDetail guide={guide} guides={housingGuides} hubHref="/housing/" hubLabel="The Housing hub" relatedHeading="More help with your home" reviewedAt="2026-08-25" heroImage={guideImages[guide.slug]} />
+  return (
+    <EditorialGuideDetail
+      guide={guide}
+      guides={housingGuides}
+      hubHref="/housing/"
+      hubLabel="The Housing hub"
+      relatedHeading="More help with your home"
+      reviewedAt={housingReviewDate(slug)}
+      heroImage={guideImages[guide.slug]}
+      beforeIntro={slug === rentalSearchSlug ? (
+        <p>
+          <a className="text-link" href="https://www.vuokraovi.com/en">Vuokraovi (English)</a> ·{' '}
+          <a className="text-link" href="https://asunnot.oikotie.fi/vuokra-asunnot">Oikotie (Finnish)</a> ·{' '}
+          <Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Budget for rent and deposit</Link>
+        </p>
+      ) : undefined}
+    />
+  )
 }

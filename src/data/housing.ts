@@ -1,17 +1,21 @@
 import type { EditorialGuide } from './editorial-guide'
 
+export const rentalSearchSlug = 'finding-a-rental-home-in-finland'
+export const housingUpdated = '2026-12-15'
+export const housingReviewDate = (slug: string) => slug === rentalSearchSlug ? housingUpdated : '2026-08-25'
+
 export const housingGuides: EditorialGuide[] = [
   {
-    slug: 'finding-a-rental-home-in-finland',
+    slug: rentalSearchSlug,
     number: '01',
     label: 'Finding a home',
     tags: ['Rental search', 'Applications', 'Helsinki', 'Scam checks'],
-    title: 'Finding a rental home in Finland without applying in a blind panic',
-    summary: 'Where to search, what landlords usually ask for, how city housing differs and the checks worth making before any money leaves your account.',
+    title: 'How to rent an apartment in Finland from abroad',
+    summary: 'Where to find flats, what to send if you have no Finnish credit history and how to check a rental from abroad before paying a deposit.',
     goodFor: 'New arrivals, renters moving within Finland and anyone whose property search currently consists of forty tabs and one increasingly desperate group chat.',
     intro: [
-      'Finding a sensible rental in Helsinki can take time, particularly when the budget is tight, the moving date is close or the application does not yet include Finnish income and credit history. That pressure can make every listing feel like the last available home in the country. It is not.',
-      'A good search runs on several tracks at once. Apply to large rental companies and city-linked providers, watch private listings, tell your real-life network what you need and keep the application documents ready. Move quickly, but do not let urgency talk you into sending money before you understand who you are dealing with and what you are signing.',
+      'You can start looking for a rental in Finland before you arrive. Try Vuokraovi in English or Oikotie in Finnish. Before you spend an evening filling in forms, ask the landlord whether you can view the flat by video, how they’ll check your ID and whether you can sign from overseas.',
+      'One wee detail worth sorting early: when can you actually collect the keys? A lease starting on Friday isn’t much help if you land at eight that night and the office won’t open again until Monday.',
     ],
     keyFacts: [
       'Rental homes come from private landlords, housing companies, employers, student providers and state-subsidised municipal systems.',
@@ -21,38 +25,39 @@ export const housingGuides: EditorialGuide[] = [
     ],
     sections: [
       {
-        title: 'Run more than one search at the same time',
+        title: 'Where can I find apartments for rent in Finland?',
         paragraphs: [
           'Private rental websites can move quickly, but they are only one route. Check large professional landlords, smaller housing companies, city and state-subsidised providers, student housing where eligible, employer contacts and reputable relocation services. Some providers keep applications open and contact suitable applicants when a home becomes available.',
           'Set a realistic search area using actual HSL journey times rather than a mental map built around Helsinki Central Station. A home near a train or Metro stop farther out may create an easier daily life than a smaller, more expensive flat with several awkward connections. Search Helsinki, Espoo and Vantaa when your work and family arrangements allow it.',
         ],
       },
       {
-        title: 'Prepare one clean application pack',
+        title: 'What if I don’t have a Finnish credit history yet?',
         paragraphs: [
           'Keep your identification, contact details, household size, preferred moving date and evidence of income or funds ready. A landlord may ask about employment, benefits, studies, pets and previous rental references. Answer honestly and provide only what is reasonably needed through a secure channel.',
           'If you have just arrived and do not yet have Finnish credit history, say that plainly. Offer other useful evidence, such as an employment contract, proof of savings, guarantor information where appropriate or a reference from a previous landlord. Do not email copies of sensitive identity documents to an unverified stranger simply because they wrote “urgent” in capital letters.',
         ],
       },
       {
-        title: 'Read the listing beyond the headline rent',
+        title: 'What does the rent include?',
         paragraphs: [
           'Check the water charge, electricity arrangement, heating, internet, laundry, sauna, parking, storage and any advance payment. Look for the deposit, lease type, earliest termination date, annual rent review, pet and smoking rules, accessibility and whether the home is furnished. A slightly cheaper rent can stop being cheaper once separate heating or a difficult commute enters the picture.',
           'Useful listing words include vuokra for rent, vakuus or vuokratakuu for deposit, vesimaksu for water charge, yksiö for a studio and kaksio for a two-room home, usually a living room and one bedroom. The stated number of rooms normally does not count the kitchen. Ask when the layout or included equipment is unclear.',
         ],
       },
       {
-        title: 'Treat viewings as a two-way check',
+        title: 'How do I check a flat from abroad?',
         paragraphs: [
           'Look at ventilation, windows, water pressure, signs of moisture, storage, noise, mobile reception and the condition of appliances. Ask what belongs to the apartment, who handles maintenance and how keys are delivered. If the viewing is remote, request a live video call or another reliable way to confirm the home and the person offering it.',
           'A genuine landlord may need to choose quickly too, but you should still receive a written lease and enough information to understand it. Be cautious if you cannot verify the address, the supposed landlord will not show the home, the payment recipient keeps changing or you are pushed to transfer a deposit through an unusual payment method before a contract exists.',
         ],
       },
       {
-        title: 'Use city housing applications properly',
+        title: 'Can I apply for a Heka flat without Finnish bank codes?',
         paragraphs: [
-          'Helsinki’s Heka system uses housing need, urgency and application criteria rather than a simple waiting list. Keep the application accurate, include the areas and home types that genuinely work and update it when your household, address or circumstances change. Applying broadly may help, but accepting an impossible commute or inaccessible home helps nobody.',
-          'City housing is one part of the search, not an emergency guarantee. Keep looking elsewhere while the application is active. If online identification or the application itself is a barrier, use the provider’s advisory service rather than abandoning the route or paying somebody unofficial to complete it for you.',
+          'Yes. For Helsinki’s Heka rental homes, you can also use Mobile ID or take a passport or official ID card to the rental housing service point at Työpajankatu 8. Still overseas and unable to visit? Contact the city’s rental team to ask about your options.',
+          'Submitting the form is only half the job. You and any adult co-applicant need to confirm your identities before the city considers the application. Check the confirmation again after making changes. The application lasts 90 days from submission or editing.',
+          'These are Helsinki’s instructions, not a rule for every landlord in Finland. Keep looking elsewhere while you wait, especially if you’ve already booked your flights.',
         ],
       },
     ],
