@@ -1,5 +1,6 @@
 import { beforeMoveGuide, beforeMoveReviewed } from './before-moving'
 import { budgetGuide, budgetReviewed } from './moving-budget'
+import { livingCostsGuide, livingCostsReviewed } from './living-costs'
 import { languageGuide, languageReviewed } from './moving-language'
 import type { EditorialGuide } from './editorial-guide'
 
@@ -211,9 +212,11 @@ export const settlingGuides: EditorialGuide[] = [
   budgetGuide,
   beforeMoveGuide,
   languageGuide,
+  livingCostsGuide,
 ]
 
 export function settlingReviewed(slug: string) {
+  if (slug === livingCostsGuide.slug) return livingCostsReviewed
   if (slug === languageGuide.slug) return languageReviewed
   if (slug === beforeMoveGuide.slug) return beforeMoveReviewed
   if (slug === budgetGuide.slug) return budgetReviewed

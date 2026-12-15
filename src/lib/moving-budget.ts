@@ -18,11 +18,41 @@ export function budgetInputs(example: boolean): Budget {
   return Object.fromEntries(budgetFields.map(([key, , amount]) => [key, example ? amount : '0'])) as Budget
 }
 
-export function parseBudgetValue(key: Field, input: string) {
+export function parseBudgetValue(key: Field | MonthlyField, input: string) {
   const count = key === 'payments' || key === 'weeks'
   const value = input.trim().replace(',', '.')
   if (!(count ? /^\d{1,3}$/ : /^\d{1,8}(?:\.\d{1,2})?$/).test(value)) return null
   return count ? Number(value) : Math.round(Number(value) * 100)
+}
+
+export const monthlyFields = [
+  ['income', 'Household take-home pay', '2642.32'],
+  ['rent', 'Rent or mortgage payment', '900'],
+  ['food', 'Groceries', '350'],
+  ['transport', 'Travel and commuting', '70'],
+  ['bills', 'Utilities, phone and insurance', '130'],
+  ['care', 'Childcare and health', '0'],
+  ['other', 'Other spending and repayments', '200'],
+  ['savings', 'Savings goal', '300'],
+] as const
+
+type MonthlyField = typeof monthlyFields[number][0]
+type MonthlyInputs = Record<MonthlyField, string>
+
+export function monthlyInputs(example: boolean): MonthlyInputs {
+  return Object.fromEntries(monthlyFields.map(([key, , amount]) => [key, example ? amount : '0'])) as MonthlyInputs
+}
+
+export function monthlyBalance(input: MonthlyInputs) {
+  const amounts = {} as Record<MonthlyField, number>
+  for (const [key] of monthlyFields) {
+    const value = parseBudgetValue(key, input[key])
+    if (value === null) return null
+    amounts[key] = value
+  }
+  const { income, savings, ...expenses } = amounts
+  const spending = Object.values(expenses).reduce((sum, value) => sum + value, 0)
+  return { spending, savings, balance: income - spending - savings }
 }
 
 // Money stays in cents. Count actual rent due dates, not calendar months.

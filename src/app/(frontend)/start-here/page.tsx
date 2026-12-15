@@ -114,6 +114,7 @@ export default function StartHerePage() {
             <h3>How much will I need before payday?</h3>
             <p>Add the deposit, first rent payment, temporary accommodation, food and transport. Ask when you’ll actually get paid. A job starting on the 1st won’t necessarily cover a deposit due the week before.</p>
             <Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Calculate your moving budget →</Link>
+            <br /><Link className="text-link" href="/start-here/cost-of-living-in-finland/">Will your salary cover monthly living costs? →</Link>
             <br /><Link className="text-link" href="/housing/finding-a-rental-home-in-finland/">Plan your first rental →</Link>
           </article>
           <article>

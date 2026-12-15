@@ -20,4 +20,5 @@
 .move-budget__result { background: #0b3158; color: white; padding: 1.2rem; border-radius: 1rem; font-variant-numeric: tabular-nums; }
 .move-budget__result div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; padding-block: .4rem; }
 .move-budget__result div:last-child { border-top: 1px solid #8da6bf; margin-top: .6rem; padding-top: 1rem; color: #b7efd1; font-size: 1.3rem; }
+.move-budget__result div[data-shortfall=true]:last-child { color: #ffd1b8; }
 .move-budget__result strong { overflow-wrap: anywhere; }

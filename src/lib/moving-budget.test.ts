@@ -1,6 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { budgetInputs, movingBudget } from './moving-budget'
+import { budgetInputs, movingBudget, monthlyBalance, monthlyInputs } from './moving-budget'
+
+test('monthly costs and savings are separate and use net income', () => {
+  assert.deepEqual(monthlyBalance(monthlyInputs(true)), { spending: 165000, savings: 30000, balance: 69232 })
+  const empty = monthlyInputs(false)
+  assert.equal(monthlyBalance(empty)?.balance, 0)
+  assert.equal(monthlyBalance({ ...empty, income: '10,05', care: '12.30' })?.balance, -225)
+  assert.equal(monthlyBalance({ ...empty, income: '' }), null)
+  assert.equal(monthlyBalance({ ...empty, rent: '-1' }), null)
+})
 
 test('the published example separates cash tied up from spending', () => {
   assert.deepEqual(movingBudget(budgetInputs(true)), { spending: 195000, deposit: 90000, reserve: 25000, total: 310000 })

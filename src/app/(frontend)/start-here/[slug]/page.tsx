@@ -4,13 +4,15 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { beforeMoveGuide } from '@/data/before-moving'
 import { languageGuide } from '@/data/moving-language'
-import { MovingBudget } from '@/components/MovingBudget'
+import { MonthlyBudget, MovingBudget } from '@/components/MovingBudget'
+import { livingCostsGuide } from '@/data/living-costs'
 import { budgetGuide } from '@/data/moving-budget'
 import { EditorialGuideDetail } from '@/components/EditorialGuideDetail'
 import { getSettlingGuide, settlingGuides, settlingReviewed } from '@/data/settling'
 import { socialMetadata } from '@/lib/seo'
 
 const heroImages: Record<string, string> = {
+  [livingCostsGuide.slug]: '/images/heroes/housing-helsinki-apartments.webp',
   [languageGuide.slug]: '/images/heroes/community-language-cafe.jpg',
   [beforeMoveGuide.slug]: '/images/heroes/moving-relocation.webp',
   [budgetGuide.slug]: '/images/heroes/work-money-financial-planning.webp',
@@ -50,7 +52,17 @@ export default async function SettlingGuidePage({ params }: { params: Promise<{ 
       hubHref="/start-here/"
       hubLabel="The Start Here hub"
       relatedHeading="Keep getting settled"
-      beforeIntro={slug === budgetGuide.slug ? <MovingBudget /> : slug === beforeMoveGuide.slug ? (
+      beforeIntro={slug === livingCostsGuide.slug ? (
+        <>
+          <MonthlyBudget />
+          <p><Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Check costs before your first payday →</Link></p>
+        </>
+      ) : slug === budgetGuide.slug ? (
+        <>
+          <MovingBudget />
+          <p><Link className="text-link" href="/start-here/cost-of-living-in-finland/#calculator">Compare monthly living costs with your take-home pay →</Link></p>
+        </>
+      ) : slug === beforeMoveGuide.slug ? (
         <p><Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Try the free moving budget calculator →</Link></p>
       ) : slug === languageGuide.slug ? (
         <p>
