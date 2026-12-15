@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { compareRents } from '@/lib/city-rents'
 import { budgetFields, budgetInputs, monthlyBalance, monthlyFields, monthlyInputs, movingBudget, parseBudgetValue } from '@/lib/moving-budget'
 import './moving-budget.css'
 
@@ -63,7 +64,9 @@ function BudgetFields<K extends typeof budgetFields[number][0] | typeof monthlyF
 
 export function MonthlyBudget() {
   const [values, setValues] = useState(() => monthlyInputs(true))
+  const [rooms, setRooms] = useState<1 | 2 | 3>(2)
   const result = monthlyBalance(values)
+  const rentCents = parseBudgetValue('rent', values.rent)
   return (
     <section className="move-budget" id="calculator" aria-labelledby="monthly-title">
       <p className="eyebrow">After payday</p>
@@ -81,6 +84,33 @@ export function MonthlyBudget() {
         </> : 'Check the highlighted amounts to see your balance.'}
       </div>
       <p>This doesn’t calculate tax. Your entries stay on this page and reset on reload.</p>
+      <section id="city-costs" className="city-costs" aria-labelledby="city-costs-title">
+        <h2 id="city-costs-title">How far would your budget go in five Finnish cities?</h2>
+        <p>Pick a flat size. We swap in each area’s median rent and keep your other costs above the same. Monthly spending excludes savings. Select a rent to use it in your budget.</p>
+        <div className="move-budget__buttons" role="group" aria-label="Flat size">
+          {([1, 2, 3] as const).map(size => (
+            <button type="button" key={size} aria-pressed={rooms === size} onClick={() => setRooms(size)}>
+              {size === 1 ? '1 room' : size === 2 ? '2 rooms' : '3+ rooms'}
+            </button>
+          ))}
+        </div>
+        <table>
+          <caption>Monthly costs for {rooms === 3 ? '3+ rooms' : rooms === 2 ? '2 rooms' : '1 room'}</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col">Rent</th><th scope="col">Spending</th></tr></thead>
+          <tbody>
+            {compareRents(values, rooms).map(({ city, rent, result: comparison }) => (
+              <tr key={city}>
+                <th scope="row">{city}</th>
+                <td><button type="button" aria-label={`Use €${rent} rent for ${city}`}
+                  onClick={() => setValues({ ...values, rent })}>{euros(Number(rent) * 100)}</button></td>
+                <td>{comparison ? euros(comparison.spending) : 'Check inputs'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p role="status">Rent in your budget: {rentCents === null ? 'Check your rent above' : euros(rentCents)}.</p>
+        <p>Source: <a href="https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__asvu/15fc.px/">Statistics Finland, table 15fc</a>, July to September 2026. Non-subsidised rentals, not asking prices. Espoo includes Kauniainen. Kitchens don’t count as rooms.</p>
+      </section>
     </section>
   )
 }

@@ -57,6 +57,7 @@ export default function HousingPage() {
       <section className="family-systems" aria-labelledby="housing-costs-heading">
         <div className="shell section">
           <p><Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Calculate how much you’ll need before your first payday →</Link></p>
+          <p><Link className="text-link" href="/start-here/cost-of-living-in-finland/#city-costs">Compare rents by city and flat size →</Link></p>
           <div className="section-heading family-systems__heading"><div><p className="eyebrow">The real monthly total</p><h2 id="housing-costs-heading">The headline rent is only the <em>first number.</em></h2></div><p>Ask what is included before comparing two homes. Water, heating and building services can make similar rents behave very differently.</p></div>
           <div className="family-system-grid">{monthlyCosts.map((cost) => <Link href={cost.href} key={cost.name}><small>{cost.label}</small><strong>{cost.name}</strong><p>{cost.description}</p><span>Understand this cost →</span></Link>)}</div>
           <div className="family-maisa-tip"><span>Worth doing</span><div><strong>Photograph the empty home before the boxes arrive.</strong><p>Record every existing mark, supplied appliance, key and meter reading. Send the condition report through a traceable channel.</p></div><Link href="/housing/lease-deposit-and-moving-in/">Open the move-in guide →</Link></div>

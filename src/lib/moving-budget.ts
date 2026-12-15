@@ -37,7 +37,7 @@ export const monthlyFields = [
 ] as const
 
 type MonthlyField = typeof monthlyFields[number][0]
-type MonthlyInputs = Record<MonthlyField, string>
+export type MonthlyInputs = Record<MonthlyField, string>
 
 export function monthlyInputs(example: boolean): MonthlyInputs {
   return Object.fromEntries(monthlyFields.map(([key, , amount]) => [key, example ? amount : '0'])) as MonthlyInputs

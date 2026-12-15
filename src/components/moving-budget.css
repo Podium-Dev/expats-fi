@@ -22,3 +22,10 @@
 .move-budget__result div:last-child { border-top: 1px solid #8da6bf; margin-top: .6rem; padding-top: 1rem; color: #b7efd1; font-size: 1.3rem; }
 .move-budget__result div[data-shortfall=true]:last-child { color: #ffd1b8; }
 .move-budget__result strong { overflow-wrap: anywhere; }
+.city-costs { scroll-margin-top: 7rem; margin-top: 2rem; border-top: 1px solid #718aa4; padding-top: 1rem; }
+.city-costs button[aria-pressed=true] { background: #103c6d; color: white; }
+.city-costs table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(.8rem, 2vw, 1rem); }
+.city-costs caption { text-align: left; padding-top: 1rem; font-weight: 700; }
+.city-costs :is(th,td) { text-align: right; border-bottom: 1px solid #aebfd0; padding: .5rem .15rem; overflow-wrap: anywhere; }
+.city-costs th:first-child { text-align: left; }
+.city-costs td button { font-size: inherit; padding: .55rem .45rem; white-space: nowrap; }

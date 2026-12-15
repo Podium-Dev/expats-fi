@@ -6,7 +6,7 @@ export const livingCostsGuide: EditorialGuide = {
   number: '06',
   label: 'Salary and living costs',
   title: 'Cost of living in Finland: is your salary enough?',
-  summary: 'Compare your take-home pay with rent, groceries and bills using our monthly calculator. See what a €40,000 salary could leave you in Helsinki.',
+  summary: 'Compare rent and monthly living costs in Helsinki, Espoo, Tampere, Turku and Oulu. Try your take-home pay in our calculator or explore a €40,000 salary example.',
   goodFor: 'Anyone weighing up a job offer or working out whether one income will cover the household.',
   intro: [
     'You’ve got the offer. You’ve found a lovely flat. You’ve even had a wee look at how long it takes to get from one to the other. Now, can you afford to say yes?',
@@ -49,6 +49,14 @@ export const livingCostsGuide: EditorialGuide = {
         'Start with the income you know you’ll have. Use the rent for a place you’d both live in, then add a second travel budget, groceries and any care costs. If your partner is looking for work, try a few months without a second salary before you commit to the lease.',
         'Run the numbers twice. First put savings at zero to see whether you can cover the bills. Then add what you’d like to put aside. There’s a big difference between being €100 short on rent and saving €200 instead of €300.',
         'Finally, check the timing. A deposit and the first month’s rent can both be due before your first payslip. Use the moving calculator for that gap so you don’t count the deposit as a monthly bill.',
+      ],
+    },
+    {
+      title: 'How much cheaper is renting in Oulu than Helsinki?',
+      paragraphs: [
+        'For a two-room flat, the median monthly rent was €665 in Oulu and €950 in Helsinki in July to September 2026. That’s €285 a month, or €3,420 over a year if the gap stays the same. In between were Turku at €720, Tampere at €780 and Espoo with Kauniainen at €895.',
+        'That €55 difference between Helsinki and the Espoo area is worth a closer look. Say you’ve found a place that saves you €55 but getting to work costs an extra €40. You’re now talking about €15 a month. At that point we’d be looking at how much earlier we’d have to get out of bed.',
+        'When you see 2h on a listing, think two rooms in total, often a living room and one bedroom. If you need two separate bedrooms, start with 3+ rooms and check the floor plan. That category also includes larger homes, so use the rent from a real listing once you have one.',
       ],
     },
   ],

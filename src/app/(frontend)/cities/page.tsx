@@ -11,6 +11,7 @@ export default function CityIndex() {
       <p className="eyebrow">Across Finland</p>
       <h1>Find your city</h1>
       <p>Start with local advice, transport and places to ask a question.</p>
+      <p><Link className="text-link" href="/start-here/cost-of-living-in-finland/#city-costs">Compare rent and monthly costs across five cities →</Link></p>
       <div className="city-grid">
         {cities.map((c) => (
           <article key={c.slug} className="action-panel">
