@@ -10,8 +10,8 @@ import { socialMetadata } from '@/lib/seo'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = socialMetadata({
-  title: 'Community in Helsinki: meet people, find groups and support local businesses',
-  description: 'A friendly route into Helsinki community life through newcomer programmes, language cafés, hobbies, volunteering, family groups, meetups and expat-owned businesses.',
+  title: 'Expats in Helsinki: where to meet people and find groups',
+  description: 'Meet other expats and locals in Helsinki through free newcomer activities, community houses, language cafés and family groups. See where to go and how to join.',
   path: '/community/',
   image: '/images/heroes/community-city-friends.webp',
 })
@@ -26,8 +26,8 @@ const communityRoutes = [
 
 const usefulDoorways = [
   { label: 'The Expats.fi community', name: 'Join the Facebook group', description: 'Ask a question, share something useful and meet other people building a life in Finland.', href: 'https://www.facebook.com/groups/1579279056393368', external: true },
-  { label: 'Newcomer route', name: 'Friend Program', description: 'Free one-to-one, small-group and community activities for international newcomers.', href: 'https://ihhelsinki.fi/guidance-and-settling-in/friend-program/', external: true },
-  { label: 'Close to home', name: 'Community houses', description: 'Open neighbourhood spaces with free groups, events, support and people to ask what is happening locally.', href: 'https://www.hel.fi/en/decision-making/get-involved/support-and-collaboration/helsinkis-community-houses', external: true },
+  { label: 'Newcomer route', name: 'Friend Program', description: 'New to the capital region? Choose a one-to-one match, a small group or a larger event. Sign up for the activity itself. It’s free and you don’t need a membership.', href: 'https://ihhelsinki.fi/guidance-and-settling-in/friend-program/', external: true },
+  { label: 'Close to home', name: 'Community houses', description: 'Find your nearest house on the city’s list. You can drop in just to have a look around. Groups and events are free for visitors.', href: 'https://www.hel.fi/en/decision-making/get-involved/support-and-collaboration/helsinkis-community-houses', external: true },
   { label: 'Practise speaking', name: 'Language cafés', description: 'Public and recurring Finnish conversation groups around Helsinki, with current organiser links.', href: '/learn-finnish/#practice', external: false },
   { label: 'Do something together', name: 'Sports and activities', description: 'Beginner-friendly clubs, free sessions, outdoor facilities and less obvious ways to join in.', href: '/sports/', external: false },
   { label: 'Help with something useful', name: 'Volunteer Helsinki', description: 'One-off and recurring opportunities across community, culture, nature and events.', href: 'https://vapaaehtoistoiminta.hel.fi/en/', external: true },
@@ -40,41 +40,26 @@ export default function CommunityPage() {
   return (
     <main id="main" className="family-hub">
       <HubStructuredData
-        name="Community in Helsinki"
+        name="Expats in Helsinki: where to meet people and find groups"
         description="Guides to meeting people through newcomer programmes, language cafés, hobbies, volunteering, family groups and community events."
         path="/community/"
         items={communityGuides.map((guide) => ({ name: guide.title, path: `/community/${guide.slug}/` }))}
       />
       <SectionHero
-        eyebrow="Community in Helsinki"
+        eyebrow="Expat community in Finland"
         title="Find your people in Helsinki."
-        intro="Real places to start, recurring groups worth returning to and practical ways to turn a familiar face into somebody you actually know."
-        noteLabel="The honest version"
-        noteTitle="Regular beats spectacular."
-        noteBody="One group you return to every week will usually do more than a huge event where nobody remembers your name."
+        intro="New to Helsinki? Try International House Helsinki’s free Friend Program for a small group, pop into a neighbourhood community house or ask in our Facebook group who’s up for a coffee."
+        noteLabel="Going on your own?"
+        noteTitle="Ask this before you go."
+        noteBody="“Hi, it’s my first time and I’m coming on my own. Who should I look for when I get there?”"
         image={{ src: '/images/heroes/community-city-friends.webp', position: 'center 42%' }}
       />
-
-      <section className="shell community-board-callout" aria-labelledby="community-board-callout-heading">
-        <div><p className="eyebrow">New: the community board</p><h2 id="community-board-callout-heading">Ask the question that does not belong in <em>a guide.</em></h2><p>Compare neighbourhood notes, share a small win and get practical answers from people who are also making a life in Finland.</p><div className="community-board-callout__promises"><span>Post under a friendly alias</span><span>New accounts reviewed first</span><span>Real questions, practical answers</span></div></div>
-        <div className="community-board-callout__actions"><Link className="button" href="/community/board/" data-analytics-event="community_board_opened" data-analytics-position="community_hub_callout">Open the community board →</Link><Link className="text-link" href="/community/rules/">How we keep it useful</Link></div>
-      </section>
-
-      <section className="shell family-stages" aria-labelledby="community-routes-heading">
-        <div className="section-heading">
-          <div><p className="eyebrow">Start with your situation</p><h2 id="community-routes-heading">What kind of doorway <em>feels manageable?</em></h2></div>
-          <p>You do not need to attend everything. Pick one route that fits your life, then give people enough time to recognise you.</p>
-        </div>
-        <div className="family-stage-grid">
-          {communityRoutes.map((route) => <Link href={route.href} key={route.number}><span>{route.number}</span><strong>{route.title}</strong><small>{route.detail}</small><i aria-hidden="true">→</i></Link>)}
-        </div>
-      </section>
 
       <section className="family-systems" aria-labelledby="community-doorways-heading">
         <div className="shell section">
           <div className="section-heading family-systems__heading">
-            <div><p className="eyebrow">Useful doors that already exist</p><h2 id="community-doorways-heading">You do not have to build a social life <em>from scratch.</em></h2></div>
-            <p>These are practical starting points with a real organiser, a clear purpose and somewhere you can reasonably arrive on your own.</p>
+            <div><p className="eyebrow">Groups, clubs and meetups</p><h2 id="community-doorways-heading">Where can I meet other expats <em>in Helsinki?</em></h2></div>
+            <p>If a room full of strangers sounds like hard work, pick something you’d happily do anyway. It’s a lot easier to chat when you’re both trying to figure out the rules of badminton.</p>
           </div>
           <div className="family-system-grid">
             {usefulDoorways.map((doorway) => (
@@ -88,6 +73,21 @@ export default function CommunityPage() {
             <div><strong>Find and support expat-owned businesses.</strong><p>Meet the people building cafés, studios, services and useful local businesses around Finland.</p></div>
             <Link href="/businesses/#business-directory">Open the business directory →</Link>
           </div>
+        </div>
+      </section>
+
+      <section className="shell community-board-callout" aria-labelledby="community-board-callout-heading">
+        <div><p className="eyebrow">The Expats.fi community board</p><h2 id="community-board-callout-heading">Ask the question that does not belong in <em>a guide.</em></h2><p>Compare neighbourhood notes, share a small win and get practical answers from people who are also making a life in Finland.</p><div className="community-board-callout__promises"><span>Post under a friendly alias</span><span>New accounts reviewed first</span><span>Real questions, practical answers</span></div></div>
+        <div className="community-board-callout__actions"><Link className="button" href="/community/board/" data-analytics-event="community_board_opened" data-analytics-position="community_hub_callout">Open the community board →</Link><Link className="text-link" href="/community/rules/">How we keep it useful</Link></div>
+      </section>
+
+      <section className="shell family-stages" aria-labelledby="community-routes-heading">
+        <div className="section-heading">
+          <div><p className="eyebrow">Start with your situation</p><h2 id="community-routes-heading">What would you like <em>to try?</em></h2></div>
+          <p>You do not need to attend everything. Pick one route that fits your life, then give people enough time to recognise you.</p>
+        </div>
+        <div className="family-stage-grid">
+          {communityRoutes.map((route) => <Link href={route.href} key={route.number}><span>{route.number}</span><strong>{route.title}</strong><small>{route.detail}</small><i aria-hidden="true">→</i></Link>)}
         </div>
       </section>
 

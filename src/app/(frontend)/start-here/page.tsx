@@ -120,6 +120,7 @@ export default function StartHerePage() {
             <h3>Can I move without speaking Finnish?</h3>
             <p>You can get started in English in some jobs. Ask what language you’ll use with customers, not just what the team speaks in meetings.</p>
             <Link className="text-link" href="/start-here/moving-to-finland-without-speaking-finnish/">Getting by in English →</Link>
+            <br /><Link className="text-link" href="/community/">Meet other expats and locals in Helsinki →</Link>
           </article>
           <article>
             <h3>Moving with children?</h3>

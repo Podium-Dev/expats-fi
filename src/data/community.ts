@@ -28,9 +28,9 @@ export const communityGuides: EditorialGuide[] = [
         ],
       },
       {
-        title: 'Use the Friend Program as a proper first doorway',
+        title: 'How do I join the Friend Program?',
         paragraphs: [
-          'International House Helsinki’s Friend Program works with nonprofit organisations to connect newcomers through one-to-one friendship activities, small groups and larger community events. Activities are free, although individual sessions may require registration.',
+          'Open International House Helsinki’s Friend Program page and choose the option that suits you. There’s one-to-one matching, a small group called CIRKELN and larger Helsinki Friends events. All are free. Sign up for the activity you want, not the programme as a whole. You don’t need to become a member of the organisation running it.',
           'Read the current options and choose the format that suits your energy. A one-to-one match can feel calmer than a large room, while a group activity removes the pressure from one conversation. Register because you intend to participate, and cancel early if your plans change so the place can go to somebody else.',
         ],
       },
