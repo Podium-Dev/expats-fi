@@ -11,7 +11,7 @@ export const articleSeoTitles: Record<string, string> = {
   'guide-finance-account': 'Opening a bank account in Finland as a newcomer',
   'guide-living-in-finland-social-security': 'Kela after moving to Finland: eligibility and first steps',
   'guide-employment-foreign-qualifications': 'Recognition of foreign qualifications in Finland',
-  'guide-employment-finding-work': 'Finding a job in Finland: a practical guide for internationals',
+  'guide-employment-finding-work': 'How to find a job in Finland as a foreigner',
   'guide-employment-finnish-labour-market': 'The Finnish job market: sectors, language and local realities',
   'guide-employment-employment-services': 'Job Market Finland and local employment services',
   'guide-employment-eures-employment-service': 'EURES Finland: finding work across Europe',
@@ -84,6 +84,7 @@ export const articleSeoTitles: Record<string, string> = {
 }
 
 export const articleSeoDescriptions: Record<string, string> = {
+  'guide-employment-finding-work': 'Where to look for English-speaking jobs in Finland, how to check language requirements and what to put in your first application from abroad.',
   'fishing-licence-finland': 'Learn when Finland’s fishing fee is required, when hook-and-line fishing is free, what extra permits cover and how to check local restrictions.',
   '15-ects-of-finnish-fast-the-smartest-routes-for-expats-in-finland': 'Compare university, open-study and online routes to 15 ECTS of Finnish, including realistic timing, costs and the checks to make before enrolling.',
 }

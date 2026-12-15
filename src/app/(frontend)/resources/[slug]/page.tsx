@@ -84,6 +84,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </header>
         <div className="article-page__layout">
           <article className="prose">
+            {article.slug === 'guide-employment-finding-work' && (
+              <section aria-labelledby="job-search-english">
+                <h2 id="job-search-english">Where can I find English-speaking jobs in Finland?</h2>
+                <p>Start with <a href="https://www.workinfinland.com/en/wif/open-jobs/">Work in Finland</a> for roles aimed at English speakers. Then try <a href="https://tyomarkkinatori.fi/en">Job Market Finland</a> and the careers pages of employers in the towns you’d actually move to.</p>
+                <p>Before you spend Sunday writing applications, pick five ads for the same job. Write down which skills come up again and again, which languages are essential and which are a bonus. If the ad is in English but the role involves customers, ask which language you’ll use with them.</p>
+                <h3>What should I put in my application if I’m still abroad?</h3>
+                <p>Give the employer a date, a location and an example of work you’ve done. For example: “I’m moving to Turku in March and can interview by video now. In my current role I handle bookings for a 40-room hotel in English and Spanish.” Add your actual right-to-work situation and what you can do in Finnish or Swedish today.</p>
+                <p><Link href="/start-here/moving-to-finland-without-speaking-finnish/">What else can you do in English when you arrive?</Link></p>
+              </section>
+            )}
             {(source||article.officialLink) && <section className="action-panel"><h2>Start here</h2>{source&&!article.officialLink&&<p>{source[3]}</p>}<a data-analytics-event="official_source_clicked" data-analytics-label={article.slug} href={article.officialLink||source?.[2]}>{article.officialLink?'Official guidance':source?.[1]} ↗</a></section>}
             <RichText data={demoteEmbeddedH1Headings(formatRichDates(guideContent(article.content,description))) as SerializedEditorState} />
             <GuideDiscussion category={article.category}/>

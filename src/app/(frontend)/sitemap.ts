@@ -7,9 +7,7 @@ import { exploreListings } from '@/data/explore'
 import { familyGuides } from '@/data/family'
 import { finlandFoodGuides } from '@/data/finland-food-guides'
 import { housingGuides, housingReviewDate, housingUpdated } from '@/data/housing'
-import { beforeMoveGuide, beforeMoveReviewed } from '@/data/before-moving'
-import { budgetGuide, budgetReviewed } from '@/data/moving-budget'
-import { settlingGuides } from '@/data/settling'
+import { settlingGuides, settlingReviewed } from '@/data/settling'
 import { sportsListings } from '@/data/sports'
 import { studyGuides } from '@/data/study'
 import { jouluGuides, jouluReviewed } from '@/data/joulu'
@@ -37,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const updated14September = new Date('2026-09-14T05:43:45.000Z')
   const updated15September = new Date('2026-09-15T05:37:38.000Z')
   const updated14December = new Date('2026-12-14T00:00:00.000Z')
+  const updated15December = new Date('2026-12-15T00:00:00.000Z')
   const updated10December = new Date('2026-12-10T00:00:00.000Z')
   const updated24September = new Date('2026-09-24T00:00:00.000Z')
   const latestArticle = latestDate(articles.map((article) => new Date(article.updatedAt)), updated14September)
@@ -50,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://expats.fi/', lastModified: latestDate([updated14December, latestNewsStory, latestEvent], updated10December), priority: 1 },
     ...['cities','friday',...cities.map(c=>'cities/'+c.slug)].map(path=>({url:'https://expats.fi/'+path+'/',priority:.7})),
     { url: 'https://expats.fi/about/', lastModified: updated10December, priority: .7 },
-    { url: 'https://expats.fi/start-here/', lastModified: updated14December, priority: 1 },
+    { url: 'https://expats.fi/start-here/', lastModified: updated15December, priority: 1 },
     { url: 'https://expats.fi/culture/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/community/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/community/board/', lastModified: updated24September, priority: .8 },
@@ -58,8 +57,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://expats.fi/terms/', priority: .3 },
     { url: 'https://expats.fi/housing/', lastModified: new Date(housingUpdated), priority: .9 },
     { url: 'https://expats.fi/help/', lastModified: updated14September, priority: .9 },
-    { url: 'https://expats.fi/resources/', lastModified: latestDate([latestArticle, updated14December], updated14December), priority: .9 },
-    { url: 'https://expats.fi/family/', lastModified: updated15September, priority: .9 },
+    { url: 'https://expats.fi/resources/', lastModified: latestDate([latestArticle, updated15December], updated15December), priority: .9 },
+    { url: 'https://expats.fi/family/', lastModified: updated15December, priority: .9 },
     { url: 'https://expats.fi/family/things-to-do-with-kids/', lastModified: updated15September, priority: .85 },
     { url: 'https://expats.fi/learn-finnish/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/study/', lastModified: updated14September, priority: .9 },
@@ -86,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...familyGuides.map((guide) => ({ url: `https://expats.fi/family/${guide.slug}/`, lastModified: guide.slug === 'babies-and-neuvola' ? updated10December : reviewed25August, priority: .8 })),
     ...studyGuides.map((guide) => ({ url: `https://expats.fi/study/${guide.slug}/`, lastModified: reviewed28August, priority: .8 })),
     ...housingGuides.map((guide) => ({ url: `https://expats.fi/housing/${guide.slug}/`, lastModified: new Date(housingReviewDate(guide.slug)), priority: .8 })),
-    ...settlingGuides.map((guide) => ({ url: `https://expats.fi/start-here/${guide.slug}/`, lastModified: guide.slug === beforeMoveGuide.slug ? new Date(beforeMoveReviewed) : guide.slug === budgetGuide.slug ? new Date(budgetReviewed) : reviewed25August, priority: .9 })),
+    ...settlingGuides.map((guide) => ({ url: `https://expats.fi/start-here/${guide.slug}/`, lastModified: new Date(settlingReviewed(guide.slug)), priority: .9 })),
     ...cultureGuides.map((guide) => ({ url: `https://expats.fi/culture/${guide.slug}/`, lastModified: cultureGuideReviewDates[guide.slug] ? checkedDate(cultureGuideReviewDates[guide.slug]) : reviewed27August, priority: .8 })),
     { url: 'https://expats.fi/eats/finland-on-a-plate/', lastModified: updated24September, priority: .85 },
     ...finlandFoodGuides.map((guide) => ({ url: `https://expats.fi/eats/finland-on-a-plate/${guide.slug}/`, lastModified: reviewed27August, priority: .8 })),

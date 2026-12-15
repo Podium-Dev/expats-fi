@@ -23,7 +23,9 @@ export const metadata: Metadata = socialMetadata({
 
 const newcomerResources = [
   ['Planning the move', 'InfoFinland', 'See how housing, work and family fit together before you move.', 'https://infofinland.fi/en/moving-to-finland/moving-to-finland-checklist'],
-  ['Permits and registration', 'Migri', 'Choose your reason for coming to Finland and check the application steps.', 'https://migri.fi/en/i-want-to-come-to-finland'],
+  ['Permits and registration', 'Migri', 'Choose your reason for coming to Finland and check the application steps.', 'https://migri.fi/i-want-to-come-to-finland'],
+  ['Jobs in English', 'Work in Finland', 'Search by job title, company or location. Check the languages needed for the actual role.', 'https://www.workinfinland.com/en/wif/open-jobs/'],
+  ['Local help in Helsinki', 'Helsinki-info', 'Ask in English by phone or chat if you’re unsure which city service to contact.', 'https://www.hel.fi/en/decision-making/contact-the-city-of-helsinki/advisory-services/helsinki-info'],
   ['Looking for work', 'Job Market Finland', 'Browse vacancies and find employment services in your area.', 'https://tyomarkkinatori.fi/en'],
   ['Starting work', 'Vero', 'Check what to do about tax when you arrive from abroad.', 'https://www.vero.fi/en/individuals/tax-cards-and-tax-returns/arriving_in_finland/'],
   ['Benefits', 'Kela', 'Find out how to report your move and which benefits you can apply for.', 'https://www.kela.fi/moving-to-finland'],
@@ -122,7 +124,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
         {!hasFilters && (
           <section id="newcomer-resources" className="arrival-faq" aria-labelledby="newcomer-heading">
             <div className="section-heading">
-              <h2 id="newcomer-heading">Useful resources for <em>moving to Finland</em></h2>
+              <h2 id="newcomer-heading">English-language resources for <em>moving to Finland</em></h2>
               <a className="text-link" href="#all-guides">Skip to all guides ↓</a>
             </div>
             <div className="arrival-faq__grid">

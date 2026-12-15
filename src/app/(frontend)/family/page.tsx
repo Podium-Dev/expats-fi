@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import '../start-here/arrival-faq.css'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -51,6 +52,28 @@ export default function FamilyPage() {
         <div className="shell family-urgent__inner">
           <div><span>Need help now?</span><strong>112 for immediate danger · 116 117 for urgent medical advice · 116 016 for domestic violence support</strong></div>
           <Link href="/family/urgent-help-and-safety/">Open the calm, practical help page <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+
+      <section className="shell section arrival-faq" id="moving-with-children" aria-labelledby="moving-family-heading">
+        <h2 id="moving-family-heading">Moving to Finland with children: where do we start?</h2>
+        <p>Start with the date you need care, not the day your furniture arrives. These are Helsinki’s arrangements. Moving elsewhere? Check with your new municipality.</p>
+        <div className="arrival-faq__grid">
+          <article>
+            <h3>Still looking for a flat?</h3>
+            <p>Helsinki asks you to apply for municipal daycare at least four months before you need it, even while house hunting. If your plans changed unexpectedly, check the city’s instructions for an unforeseen need.</p>
+            <a className="text-link" href="https://www.hel.fi/en/childhood-and-education/early-childhood-education/applying-for-early-childhood-education">Apply for daycare in Helsinki ↗</a>
+          </article>
+          <article>
+            <h3>Starting school without Finnish or Swedish?</h3>
+            <p>Ask about preparatory education. It helps children learn the language of the classroom. That’s a different route from applying for an English-language school.</p>
+            <Link className="text-link" href="/family/schooling-in-helsinki/">Compare Helsinki school options →</Link>
+          </article>
+          <article>
+            <h3>Bringing a baby or expecting one?</h3>
+            <p>Look up neuvola, the maternity and child health clinic. Ask about appointment languages and which records to bring before you pack them in a shipping box.</p>
+            <Link className="text-link" href="/family/babies-and-neuvola/">How neuvola works →</Link>
+          </article>
         </div>
       </section>
 

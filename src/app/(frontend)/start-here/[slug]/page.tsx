@@ -2,12 +2,21 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import Link from 'next/link'
-import { beforeMoveGuide, beforeMoveReviewed } from '@/data/before-moving'
+import { beforeMoveGuide } from '@/data/before-moving'
+import { languageGuide } from '@/data/moving-language'
 import { MovingBudget } from '@/components/MovingBudget'
-import { budgetGuide, budgetReviewed } from '@/data/moving-budget'
+import { budgetGuide } from '@/data/moving-budget'
 import { EditorialGuideDetail } from '@/components/EditorialGuideDetail'
-import { getSettlingGuide, settlingGuides } from '@/data/settling'
+import { getSettlingGuide, settlingGuides, settlingReviewed } from '@/data/settling'
 import { socialMetadata } from '@/lib/seo'
+
+const heroImages: Record<string, string> = {
+  [languageGuide.slug]: '/images/heroes/community-language-cafe.jpg',
+  [beforeMoveGuide.slug]: '/images/heroes/moving-relocation.webp',
+  [budgetGuide.slug]: '/images/heroes/work-money-financial-planning.webp',
+  'digital-finland-survival-kit': '/images/heroes/start-here-digital-services.avif',
+  'first-90-days-in-finland': '/images/heroes/start-here-helsinki-station.webp',
+}
 
 export function generateStaticParams() {
   return settlingGuides.map((guide) => ({ slug: guide.slug }))
@@ -26,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: slug === budgetGuide.slug ? 'Moving to Finland costs: budget calculator and examples' : title,
     description: guide.summary,
     path: `/start-here/${guide.slug}/`,
-    image: slug === beforeMoveGuide.slug ? '/images/heroes/moving-relocation.webp' : slug === budgetGuide.slug ? '/images/heroes/work-money-financial-planning.webp' : guide.slug === 'digital-finland-survival-kit' ? '/images/heroes/start-here-digital-services.avif' : '/images/heroes/start-here-helsinki-station.webp',
+    image: heroImages[slug],
   })
 }
 
@@ -43,11 +52,15 @@ export default async function SettlingGuidePage({ params }: { params: Promise<{ 
       relatedHeading="Keep getting settled"
       beforeIntro={slug === budgetGuide.slug ? <MovingBudget /> : slug === beforeMoveGuide.slug ? (
         <p><Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Try the free moving budget calculator →</Link></p>
+      ) : slug === languageGuide.slug ? (
+        <p>
+          <Link className="text-link" href="/resources/guide-employment-finding-work/">Find work</Link> ·{' '}
+          <Link className="text-link" href="/family/#moving-with-children">Moving with children</Link> ·{' '}
+          <Link className="text-link" href="/learn-finnish/">Learn Finnish</Link>
+        </p>
       ) : undefined}
-      reviewedAt={slug === beforeMoveGuide.slug ? beforeMoveReviewed : slug === budgetGuide.slug ? budgetReviewed : '2026-08-25'}
-      heroImage={slug === beforeMoveGuide.slug ? { src: '/images/heroes/moving-relocation.webp' } : slug === budgetGuide.slug ? { src: '/images/heroes/work-money-financial-planning.webp' } : guide.slug === 'first-90-days-in-finland'
-        ? { src: '/images/heroes/start-here-helsinki-station.webp', position: 'center 58%' }
-        : { src: '/images/heroes/start-here-digital-services.avif', position: 'center 52%' }}
+      reviewedAt={settlingReviewed(slug)}
+      heroImage={{ src: heroImages[slug], position: slug === 'first-90-days-in-finland' ? 'center 58%' : 'center 52%' }}
     />
   )
 }

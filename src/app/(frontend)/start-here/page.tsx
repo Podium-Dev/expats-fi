@@ -103,7 +103,7 @@ export default function StartHerePage() {
           <article>
             <h3>Which route applies to me?</h3>
             <p>A citizen of Sweden, Norway, Denmark or Iceland? Start with DVV. Other EU citizens and citizens of Switzerland or Liechtenstein should <a href="https://migri.fi/en/eu-citizen">check EU registration</a> for stays over three continuous months. Otherwise, check Migri’s work, study or family routes before booking. Each person’s citizenship matters.</p>
-            <a className="text-link" href="https://migri.fi/en/i-want-to-come-to-finland">Find your route with Migri ↗</a>
+            <a className="text-link" href="https://migri.fi/i-want-to-come-to-finland">Find your route with Migri ↗</a>
           </article>
           <article>
             <h3>What should I bring?</h3>
@@ -115,6 +115,16 @@ export default function StartHerePage() {
             <p>Add the deposit, first rent payment, temporary accommodation, food and transport. Ask when you’ll actually get paid. A job starting on the 1st won’t necessarily cover a deposit due the week before.</p>
             <Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Calculate your moving budget →</Link>
             <br /><Link className="text-link" href="/housing/finding-a-rental-home-in-finland/">Plan your first rental →</Link>
+          </article>
+          <article>
+            <h3>Can I move without speaking Finnish?</h3>
+            <p>You can get started in English in some jobs. Ask what language you’ll use with customers, not just what the team speaks in meetings.</p>
+            <Link className="text-link" href="/start-here/moving-to-finland-without-speaking-finnish/">Getting by in English →</Link>
+          </article>
+          <article>
+            <h3>Moving with children?</h3>
+            <p>Start with the date you need childcare or a school place. You may need to apply while you’re still looking for a flat.</p>
+            <Link className="text-link" href="/family/#moving-with-children">Plan a family move to Helsinki →</Link>
           </article>
           <article>
             <h3>Where can I get help in English?</h3>

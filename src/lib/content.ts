@@ -73,6 +73,14 @@ function withRefreshedBusinessProfile(business: Business): Business {
   }
 }
 
+// The job-search page includes a dated editorial section outside the CMS.
+function withGuideUpdate(article: Article): Article {
+  const updatedAt = '2026-12-15T00:00:00.000Z'
+  return article.slug === 'guide-employment-finding-work' && Date.parse(article.updatedAt) < Date.parse(updatedAt)
+    ? { ...article, updatedAt }
+    : article
+}
+
 export async function getArticles({
   category,
   featured,
@@ -108,7 +116,7 @@ export async function getArticles({
     where: and.length ? { and } : undefined,
   })
 
-  return result.docs
+  return result.docs.map(withGuideUpdate)
 }
 
 export async function getArticle(slug: string): Promise<Article | null> {
@@ -120,7 +128,7 @@ export async function getArticle(slug: string): Promise<Article | null> {
     overrideAccess: false,
     where: { slug: { equals: slug } },
   })
-  return result.docs[0] || null
+  return result.docs[0] ? withGuideUpdate(result.docs[0]) : null
 }
 
 export async function getNewsStories({

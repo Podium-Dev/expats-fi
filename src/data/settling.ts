@@ -1,5 +1,6 @@
-import { beforeMoveGuide } from './before-moving'
-import { budgetGuide } from './moving-budget'
+import { beforeMoveGuide, beforeMoveReviewed } from './before-moving'
+import { budgetGuide, budgetReviewed } from './moving-budget'
+import { languageGuide, languageReviewed } from './moving-language'
 import type { EditorialGuide } from './editorial-guide'
 
 export const settlingGuides: EditorialGuide[] = [
@@ -209,7 +210,15 @@ export const settlingGuides: EditorialGuide[] = [
   },
   budgetGuide,
   beforeMoveGuide,
+  languageGuide,
 ]
+
+export function settlingReviewed(slug: string) {
+  if (slug === languageGuide.slug) return languageReviewed
+  if (slug === beforeMoveGuide.slug) return beforeMoveReviewed
+  if (slug === budgetGuide.slug) return budgetReviewed
+  return '2026-08-25'
+}
 
 export function getSettlingGuide(slug: string) {
   return settlingGuides.find((guide) => guide.slug === slug)

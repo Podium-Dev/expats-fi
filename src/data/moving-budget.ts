@@ -1,6 +1,6 @@
 import type { EditorialGuide } from './editorial-guide'
 
-export const budgetReviewed = '2026-12-14'
+export const budgetReviewed = '2026-12-15'
 export const budgetGuide: EditorialGuide = {
   slug: 'moving-to-finland-cost-calculator',
   number: '03',
@@ -25,6 +25,14 @@ export const budgetGuide: EditorialGuide = {
         'InfoFinland gives a broad rent range of €10 to €30 per square metre. For a 40 m² flat that works out to €400 to €1,200 a month. That’s quite a gap, and it won’t tell you what’s available near your new job. We’ve used €900 as an illustration, not a quote for a particular town.',
         'Find three places you’d actually live in. Check the move-in date, what’s included and the cost of the journey to work. A cheaper flat that’s available in three weeks might mean paying for another three weeks somewhere else.',
         'The Finnish Competition and Consumer Authority says a deposit of one to three months’ rent is common. Check your lease for the actual figure. Unpaid rent, damage or inadequate cleaning can affect what comes back. Take photos when you collect the keys and flag anything that’s already broken.',
+      ],
+    },
+    {
+      title: 'What could a month in Finland cost in 2027?',
+      paragraphs: [
+        'Planning a 2027 move? Here’s a sample monthly budget, not a forecast of Finnish prices. Say your rent is €900, local travel is €60 and recurring bills are €120. Groceries at €80 a week average about €347 a month (€80 × 52 ÷ 12). That’s roughly €1,427 a month for those four items.',
+        'Why €347 when the calculator above uses €320? That first example covers exactly four weeks. Budget €320 every month for a year and you’ll come up four grocery shops short.',
+        'Swap in a real rent quote and check what’s included. Add any childcare, insurance, medicine, phone and other costs you haven’t counted. Keep the deposit and one-off moving expenses on the arrival list, not in every month’s budget.',
       ],
     },
     {
