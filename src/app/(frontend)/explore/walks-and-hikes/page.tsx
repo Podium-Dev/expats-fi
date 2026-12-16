@@ -9,8 +9,8 @@ import { hikeGoogleMapsUrl, hikeGuides, hikeHslUrl } from '@/data/hikes'
 import { socialMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = socialMetadata({
-  title: 'Walks and hikes near Helsinki',
-  description: 'Plan nature walks and hiking days around Helsinki, Espoo, Vantaa and Sipoo with routes, transport, grill places, toilets, swimming and honest practical notes.',
+  title: 'Hiking near Helsinki: 9 walks with maps and HSL routes',
+  description: 'Compare 9 walks near Helsinki, from Uutela’s 2 km forest trail to Luukki’s 9 km Seven Ponds hike. Filter for car-free trips, swimming and grill spots.',
   path: '/explore/walks-and-hikes/',
   image: '/images/family-kids/nuuksio-lake.webp',
 })
@@ -25,9 +25,9 @@ export default function WalksAndHikesPage() {
         items={hikeGuides.map((hike) => ({ name: hike.name, path: `/explore/walks-and-hikes/#${hike.slug}` }))}
       />
       <SectionHero
-        eyebrow="Walks, hikes and nature days"
-        title="Find the trail. Pack the sausages. Get outside."
-        intro="Lakes, forest, sea cliffs and easy city escapes, with the starting point, transport, grill facilities and honest practical details sorted before you leave home."
+        eyebrow="Helsinki, Espoo, Vantaa and Sipoo"
+        title="9 walks and hikes near Helsinki."
+        intro="Got a couple of hours and no car? Try the boardwalk at Lammassaari. Got the whole afternoon and a thermos full of coffee? We’d head for the ponds at Luukki."
         noteLabel="The rule worth knowing"
         noteTitle="A fire is not part of everyman’s rights."
         noteBody="Use an official fire site, follow its instructions and check the wildfire warning every time. A disposable barbecue counts as an open fire."
@@ -40,7 +40,10 @@ export default function WalksAndHikesPage() {
       </nav>
 
       <section className="shell section" id="map">
-        <div className="section-heading hike-page-heading"><div><p className="eyebrow">Nine good starting points</p><h2>Choose by place, <em>time or facilities.</em></h2></div><p>This first collection stays close enough to Helsinki for a realistic day out. More Uusimaa routes will follow once their practical details have been checked properly.</p></div>
+        <div className="section-heading hike-page-heading">
+          <div><p className="eyebrow">Three walks to start with</p><h2>How far do you <em>feel like walking?</em></h2></div>
+          <p>Try <a href="#uutela">Uutela’s 2 km forest trail</a> in Vuosaari or the <a href="#lammassaari">2.4 km round trip to Lammassaari</a> through the reeds. For a longer hike, <a href="#luukki-seven-ponds">Luukki has a 6 km trail and a 9 km Seven Ponds route</a>. Those distances start at the trail, not the bus stop.</p>
+        </div>
         <HikesMap hikes={hikeGuides} />
       </section>
 

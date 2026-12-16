@@ -82,27 +82,31 @@ export function HikesMap({ hikes }: { hikes: readonly HikeGuide[] }) {
   const [duration, setDuration] = useState('')
   const [needGrill, setNeedGrill] = useState(false)
   const [needSwim, setNeedSwim] = useState(false)
+  const [carFree, setCarFree] = useState(false)
   const [selectedSlug, setSelectedSlug] = useState<string>()
   const filtered = useMemo(() => {
-    const search = query.trim().toLocaleLowerCase('en')
+    const normalise = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    const search = normalise(query.trim())
     return hikes.filter((hike) => {
       if (duration && hike.duration !== duration) return false
       if (needGrill && !hike.grillAvailable) return false
       if (needSwim && !hike.swimming) return false
-      return !search || `${hike.name} ${hike.area} ${hike.landscape} ${hike.summary}`.toLocaleLowerCase('en').includes(search)
+      if (carFree && hike.carFree !== 'Easy without a car') return false
+      return !search || normalise([hike.name, hike.area, hike.start, hike.route, hike.landscape, hike.summary].join(' ')).includes(search)
     })
-  }, [duration, hikes, needGrill, needSwim, query])
+  }, [carFree, duration, hikes, needGrill, needSwim, query])
   const activeSlug = filtered.some((item) => item.slug === selectedSlug) ? selectedSlug : filtered[0]?.slug
 
   return (
     <section className="hike-map" aria-labelledby="hike-map-heading">
       <div className="hike-map__intro">
         <div><p className="eyebrow">Start with the map</p><h2 id="hike-map-heading">Find a walk that fits the day.</h2></div>
-        <p>{filtered.length} of {hikes.length} places shown</p>
+        <p role="status">{filtered.length} of {hikes.length} places shown</p>
       </div>
       <div className="hike-map__filters">
         <label>Search<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Lake, forest, Vuosaari…" /></label>
         <label>Time<select value={duration} onChange={(event) => setDuration(event.target.value)}><option value="">Any length</option><option>Under 3 hours</option><option>Half day</option><option>Full day</option></select></label>
+        <label className="hike-map__check"><input type="checkbox" checked={carFree} onChange={(event) => setCarFree(event.target.checked)} />Easy without a car</label>
         <label className="hike-map__check"><input type="checkbox" checked={needGrill} onChange={(event) => setNeedGrill(event.target.checked)} />Official grill place</label>
         <label className="hike-map__check"><input type="checkbox" checked={needSwim} onChange={(event) => setNeedSwim(event.target.checked)} />Swimming option</label>
       </div>
