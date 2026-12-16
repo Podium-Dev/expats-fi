@@ -4,6 +4,10 @@ type NewsImage = {
 }
 
 const newsImages: Record<string, NewsImage> = {
+  'finland-rent-1000-euros-five-cities': {
+    src: '/images/heroes/housing-helsinki-apartments.webp',
+    alt: 'Apartment buildings in Helsinki',
+  },
   'kela-christmas-payment-dates-2026': {
     src: '/images/news/kela-benefit-index-changes-2027.webp',
     alt: 'Household paperwork, a calculator and euro coins on a kitchen table',

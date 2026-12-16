@@ -1,4 +1,5 @@
 import * as holidayDates from './20261215_125800_publish_holiday_dates';
+import * as rentComparison from './20261216_062400_publish_rent_comparison';
 import * as studentTimetable from './20261213_103000_student_timetable';
 import * as taxAndSchool from './20261213_100000_publish_tax_and_school_dates';
 import * as discoveryFields from './20261212_180000_discovery_fields';
@@ -386,4 +387,5 @@ export const migrations = [
   {...taxAndSchool, name: '20261213_100000_publish_tax_and_school_dates'},
   {...studentTimetable, name: '20261213_103000_student_timetable'},
   {...holidayDates, name: '20261215_125800_publish_holiday_dates'},
+  {...rentComparison, name: '20261216_062400_publish_rent_comparison'},
 ];
