@@ -4,7 +4,7 @@ import { JSDOM } from 'jsdom'
 const ORIGIN = 'https://expats.fi'
 const SITEMAP_URL = `${ORIGIN}/sitemap.xml`
 const OUTPUT_PATH = process.argv[2] || '/tmp/expats-fi-seo-audit.json'
-const CONCURRENCY = 8
+const CONCURRENCY = 4
 const TIMEOUT_MS = 20_000
 
 const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
@@ -118,6 +118,7 @@ async function inspectPage(url, index, total) {
     internalLinks: [],
     images: 0,
     imagesMissingAlt: 0,
+    imagesWithoutSizingHints: 0,
     editorialGuideHeaderImage: null,
     elapsedMs: 0,
     error: '',
@@ -128,7 +129,9 @@ async function inspectPage(url, index, total) {
     result.initialStatus = initial.status
     result.redirectLocation = initial.headers.get('location') || ''
 
-    const response = await request(url)
+    const response = result.redirectLocation && initial.status >= 300 && initial.status < 400
+      ? await request(url)
+      : initial
     result.status = response.status
     result.finalUrl = requestedUrl(response.url || url)
     result.contentType = response.headers.get('content-type') || ''
@@ -165,6 +168,11 @@ async function inspectPage(url, index, total) {
       const images = [...document.querySelectorAll('img')]
       result.images = images.length
       result.imagesMissingAlt = images.filter((image) => image.getAttribute('alt') === null).length
+      // Fill images reserve space on their parent. Check those visually, not as missing attributes.
+      result.imagesWithoutSizingHints = images.filter(image =>
+        image.getAttribute('data-nimg') !== 'fill' &&
+        !(Number(image.getAttribute('width')) > 0 && Number(image.getAttribute('height')) > 0)
+      ).length
       if (document.querySelector('main.family-detail')) {
         result.editorialGuideHeaderImage = Boolean(document.querySelector('.family-detail__header-media img'))
       }
@@ -291,6 +299,9 @@ const findings = {
     url: page.url,
     missing: page.imagesMissingAlt,
     total: page.images,
+  })),
+  reviewImageSizing: pages.filter(page => page.imagesWithoutSizingHints > 0).map(page => ({
+    url: page.url, count: page.imagesWithoutSizingHints,
   })),
   editorialGuidesMissingHeaderImage: pages.filter((page) => page.editorialGuideHeaderImage === false).map((page) => page.url),
   brokenInternalLinks: linkedChecks.filter((check) => check.error || check.status >= 400).map((check) => ({
