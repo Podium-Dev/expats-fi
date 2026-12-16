@@ -77,13 +77,28 @@ function HikesMapCanvas({ hikes, selectedSlug, onSelect }: {
   return <div className="event-map__canvas" ref={containerRef} role="region" aria-busy={!shouldLoad} aria-label="Interactive map of walks and hiking areas around Helsinki" />
 }
 
-export function HikesMap({ hikes }: { hikes: readonly HikeGuide[] }) {
+export function HikesMap({ hikes, routes }: {
+  hikes: readonly HikeGuide[]
+  routes: Record<string, { href: string; distance: string; title: string } | undefined>
+}) {
+  const [easy, setEasy] = useState(false)
+  const [planned, setPlanned] = useState(false)
   const [query, setQuery] = useState('')
   const [duration, setDuration] = useState('')
   const [needGrill, setNeedGrill] = useState(false)
   const [needSwim, setNeedSwim] = useState(false)
   const [carFree, setCarFree] = useState(false)
   const [selectedSlug, setSelectedSlug] = useState<string>()
+  function reset() {
+    setQuery('')
+    setDuration('')
+    setEasy(false)
+    setPlanned(false)
+    setCarFree(false)
+    setNeedSwim(false)
+    setNeedGrill(false)
+    setSelectedSlug(undefined)
+  }
   const filtered = useMemo(() => {
     const normalise = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     const search = normalise(query.trim())
@@ -92,9 +107,11 @@ export function HikesMap({ hikes }: { hikes: readonly HikeGuide[] }) {
       if (needGrill && !hike.grillAvailable) return false
       if (needSwim && !hike.swimming) return false
       if (carFree && hike.carFree !== 'Easy without a car') return false
-      return !search || normalise([hike.name, hike.area, hike.start, hike.route, hike.landscape, hike.summary].join(' ')).includes(search)
+      if (easy && hike.difficulty !== 'Easy') return false
+      if (planned && !routes[hike.slug]) return false
+      return !search || normalise([hike.name, hike.area, hike.start, hike.route, hike.landscape, hike.summary, routes[hike.slug]?.title].join(' ')).includes(search)
     })
-  }, [carFree, duration, hikes, needGrill, needSwim, query])
+  }, [carFree, duration, easy, hikes, needGrill, needSwim, planned, query, routes])
   const activeSlug = filtered.some((item) => item.slug === selectedSlug) ? selectedSlug : filtered[0]?.slug
 
   return (
@@ -109,6 +126,9 @@ export function HikesMap({ hikes }: { hikes: readonly HikeGuide[] }) {
         <label className="hike-map__check"><input type="checkbox" checked={carFree} onChange={(event) => setCarFree(event.target.checked)} />Easy without a car</label>
         <label className="hike-map__check"><input type="checkbox" checked={needGrill} onChange={(event) => setNeedGrill(event.target.checked)} />Official grill place</label>
         <label className="hike-map__check"><input type="checkbox" checked={needSwim} onChange={(event) => setNeedSwim(event.target.checked)} />Swimming option</label>
+        <label className="hike-map__check"><input type="checkbox" checked={easy} onChange={event => setEasy(event.target.checked)} />Easy terrain</label>
+        <label className="hike-map__check"><input type="checkbox" checked={planned} onChange={event => setPlanned(event.target.checked)} />Full route guide</label>
+        <button type="button" className="walk-reset" onClick={reset}>Clear filters</button>
       </div>
       {filtered.length ? (
         <div className="hike-map__layout">
@@ -118,18 +138,25 @@ export function HikesMap({ hikes }: { hikes: readonly HikeGuide[] }) {
               <li key={hike.slug} data-active={hike.slug === activeSlug || undefined}>
                 <button type="button" onClick={() => setSelectedSlug(hike.slug)} aria-pressed={hike.slug === activeSlug}>
                   <span>{index + 1}</span>
-                  <span><strong>{hike.name}</strong><small>{hike.area} · {hike.duration}</small></span>
+                  <span><strong>{hike.name}</strong><small>{hike.area} · {hike.duration}</small>
+                    <small>{hike.difficulty}{routes[hike.slug] && ' · ' + routes[hike.slug]?.distance}</small>
+                  </span>
                 </button>
                 <a href={`#${hike.slug}`} aria-label={`Read the ${hike.name} guide`}>↓</a>
               </li>
             ))}
           </ol>
         </div>
-      ) : <div className="empty-state"><h3>No exact match</h3><p>Remove one filter and the nearby options will return.</p></div>}
+      ) : <div className="empty-state"><h3>No exact match</h3><p>Try a shorter search or clear the filters to see all walks.</p></div>}
       {activeSlug && (() => {
         const hike = filtered.find((item) => item.slug === activeSlug)
         if (!hike) return null
-        return <div className="hike-map__actions"><strong>{hike.name}</strong><a href={hikeHslUrl(hike)} target="_blank" rel="noreferrer">Plan with HSL ↗</a><a href={hikeGoogleMapsUrl(hike)} target="_blank" rel="noreferrer">Driving directions ↗</a></div>
+        const route = routes[hike.slug]
+        return <div className="hike-map__actions"><strong>{hike.name}</strong>
+          <a href={route?.href ?? '#' + hike.slug}>{route ? 'Full route guide' : 'Place guide'} →</a>
+          <a href={hikeHslUrl(hike)} target="_blank" rel="noreferrer">Plan with HSL ↗</a>
+          <a href={hikeGoogleMapsUrl(hike)} target="_blank" rel="noreferrer">Driving directions ↗</a>
+        </div>
       })()}
     </section>
   )

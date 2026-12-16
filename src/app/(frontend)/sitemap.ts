@@ -4,6 +4,7 @@ import { areaGuides } from '@/data/areas'
 import { communityGuides } from '@/data/community'
 import { cultureGuideReviewDates, cultureGuides } from '@/data/culture'
 import { exploreListings } from '@/data/explore'
+import { walkPath, walkPlans, walksPath, walksUpdated } from '@/data/walk-plans'
 import { familyGuides } from '@/data/family'
 import { finlandFoodGuides } from '@/data/finland-food-guides'
 import { housingGuides, housingReviewDate, housingUpdated } from '@/data/housing'
@@ -67,7 +68,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://expats.fi/eats/', lastModified: updated14September, priority: .9 },
     { url: 'https://expats.fi/explore/', lastModified: latestExploreListing, priority: .9 },
     { url: 'https://expats.fi/explore/day-trips/', lastModified: updated24September, priority: .85 },
-    { url: 'https://expats.fi/explore/walks-and-hikes/', lastModified: new Date('2026-10-04T00:00:00.000Z'), priority: .9 },
+    { url: 'https://expats.fi' + walksPath, lastModified: new Date(walksUpdated), priority: .9 },
+    ...walkPlans.map(plan => ({ url: 'https://expats.fi' + walkPath(plan.slug), lastModified: new Date(walksUpdated), priority: .8 })),
     { url: 'https://expats.fi/events/', lastModified: latestEvent, priority: .9 },
     { url: 'https://expats.fi/joulu/', lastModified: checkedDate(jouluReviewed), priority: .9 },
     { url: 'https://expats.fi/finnish-year/', lastModified: checkedDate(finnishYearReviewed), priority: .9 },

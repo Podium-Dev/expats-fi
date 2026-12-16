@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { HikesMap } from '@/components/HikesMap'
+import { walkPath, walkPlans, walksPath } from '@/data/walk-plans'
 import { HubStructuredData } from '@/components/HubStructuredData'
 import { SectionHero } from '@/components/SectionHero'
 import { hikeGoogleMapsUrl, hikeGuides, hikeHslUrl } from '@/data/hikes'
@@ -16,13 +17,16 @@ export const metadata: Metadata = socialMetadata({
 })
 
 export default function WalksAndHikesPage() {
+  const routes = Object.fromEntries(walkPlans.map(plan => [plan.slug, {
+    href: walkPath(plan.slug), distance: plan.distance, title: plan.title,
+  }]))
   return (
     <main id="main" className="hikes-hub">
       <HubStructuredData
         name="Walks and hikes near Helsinki"
         description="Nature walks and hiking days around the capital region, with routes, public transport, grill places, toilets and swimming information."
         path="/explore/walks-and-hikes/"
-        items={hikeGuides.map((hike) => ({ name: hike.name, path: `/explore/walks-and-hikes/#${hike.slug}` }))}
+        items={hikeGuides.map(hike => ({ name: hike.name, path: routes[hike.slug]?.href ?? walksPath + '#' + hike.slug }))}
       />
       <SectionHero
         eyebrow="Helsinki, Espoo, Vantaa and Sipoo"
@@ -39,12 +43,21 @@ export default function WalksAndHikesPage() {
         <div className="shell"><strong>Jump to</strong><a href="#map">Map and filters</a><a href="#guides">Place guides</a><a href="#fire-safety">Fire rules</a><a href="#before-you-go">Before you go</a></div>
       </nav>
 
-      <section className="shell section" id="map">
+      <section className="shell section">
         <div className="section-heading hike-page-heading">
-          <div><p className="eyebrow">Three walks to start with</p><h2>How far do you <em>feel like walking?</em></h2></div>
-          <p>Try <a href="#uutela">Uutela’s 2 km forest trail</a> in Vuosaari or the <a href="#lammassaari">2.4 km round trip to Lammassaari</a> through the reeds. For a longer hike, <a href="#luukki-seven-ponds">Luukki has a 6 km trail and a 9 km Seven Ponds route</a>. Those distances start at the trail, not the bus stop.</p>
+          <div><p className="eyebrow">Four route guides</p><h2>How far do you <em>feel like walking?</em></h2></div>
+          <p>We’ve counted the trail itself. Getting there can be half the walk, especially in Nuuksio. Pick a guide for the starting point, the bits worth stopping for and what to check before you go.</p>
         </div>
-        <HikesMap hikes={hikeGuides} />
+        <nav className="walk-options" aria-label="Detailed walking routes">
+          {walkPlans.map(plan => (
+            <a key={plan.slug} href={walkPath(plan.slug)}>
+              <span className="eyebrow">{plan.distance}</span>
+              <strong>{plan.title} →</strong>
+              <span>{plan.access}</span>
+            </a>
+          ))}
+        </nav>
+        <div id="map" style={{ scrollMarginTop: '7rem' }}><HikesMap hikes={hikeGuides} routes={routes} /></div>
       </section>
 
       <section className="hike-guides" id="guides" aria-labelledby="hike-guides-heading">
@@ -73,6 +86,7 @@ export default function WalksAndHikesPage() {
                   </div>
                   <aside className="hike-guide__honest"><strong>Worth knowing</strong><p>{hike.honest}</p></aside>
                   <div className="hike-guide__links">
+                    {routes[hike.slug] && <a href={routes[hike.slug].href}>Full route guide: {routes[hike.slug].distance} →</a>}
                     <a href={hike.officialUrl} target="_blank" rel="noreferrer">{hike.officialLabel} ↗</a>
                     <a href={hikeHslUrl(hike)} target="_blank" rel="noreferrer">Plan with HSL ↗</a>
                     <a href={hikeGoogleMapsUrl(hike)} target="_blank" rel="noreferrer">Driving directions ↗</a>
