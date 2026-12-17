@@ -33,7 +33,7 @@ export default function FinlandOnAPlatePage() {
 
       <section className="shell family-stages" aria-labelledby="plate-start-heading">
         <div className="section-heading"><div><p className="eyebrow">Choose your way in</p><h2 id="plate-start-heading">Start with whatever is currently in <em>your basket.</em></h2></div><p>Try the classics, follow the food year, decode the supermarket or cook something properly Finnish tonight.</p></div>
-        <div className="family-stage-grid">{finlandFoodGuides.map((guide) => <Link href={`/eats/finland-on-a-plate/${guide.slug}/`} key={guide.slug}><span>{guide.number}</span><strong>{guide.label}</strong><small>{guide.title}</small><i aria-hidden="true">→</i></Link>)}</div>
+        <div className="family-stage-grid"><Link href="/eats/finland-on-a-plate/finnish-potato-guide/"><span>★</span><strong>Know your spuds!</strong><small>Interactive Finnish potato guide</small><i aria-hidden="true">→</i></Link>{finlandFoodGuides.map((guide) => <Link href={`/eats/finland-on-a-plate/${guide.slug}/`} key={guide.slug}><span>{guide.number}</span><strong>{guide.label}</strong><small>{guide.title}</small><i aria-hidden="true">→</i></Link>)}</div>
       </section>
 
       <section className="shell section family-guides" aria-labelledby="plate-guides-heading">

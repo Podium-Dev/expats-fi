@@ -141,6 +141,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
         href: '/eats/',
         children: [
           { label: 'Finland on a Plate', href: '/eats/finland-on-a-plate/' },
+          { label: 'Know your spuds', href: '/eats/finland-on-a-plate/finnish-potato-guide/' },
           { label: 'Finnish Christmas food', href: '/joulu/finnish-christmas-food/' },
           { label: 'Places to eat in Helsinki', href: '/eats/#helsinki-food' },
           { label: 'Food by neighbourhood', href: '/areas/' },
