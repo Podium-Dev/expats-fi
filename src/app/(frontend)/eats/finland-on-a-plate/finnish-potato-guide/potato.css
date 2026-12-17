@@ -21,7 +21,11 @@
 .pot-sky p {font-size:.93rem;margin-top:.3rem}
 .potato button {cursor:pointer;font:inherit;color:inherit;touch-action:manipulation}
 .pot-menu {position:relative;z-index:2;width:min(94%,68rem);margin:max(-4rem,-4.5vw) auto -3rem;text-align:center;padding:1rem;background:#fff9e9;border:2px solid #213b2d;border-radius:1.5rem;box-shadow:0 6px #35552d}
-.pot-menu strong {display:none}
+.pot-dot {display:inline-block;width:.82em;height:.82em;border:1px solid #152e4344;box-shadow:0 0 0 1px #fff;border-radius:50%;margin-right:.45em;vertical-align:baseline}
+.pot-menu .pot-hint,.pot-menu .pot-result {font-size:.9rem;line-height:1.4;margin:.65rem auto}
+.pot-menu .pot-result {border-top:1px solid #152e4333;padding-top:.7rem;margin-bottom:0}
+.pot-menu .pot-filters button {font-weight:800}
+.pot-menu button[aria-pressed=true] .pot-dot {border-color:white}
 .pot-menu>div,.pot-season>div:first-of-type,.pot-quiz>div {display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
 .potato :is(.pot-menu,.pot-season,.pot-quiz) button {background:transparent;min-height:42px;padding:.45rem .88rem;font-size:.84rem;font-weight:720;border:1px solid #152e4344;border-radius:2rem;transition:background .22s,transform .22s}
 .potato :is(.pot-menu,.pot-season) button[aria-pressed=true] {background:var(--blue);color:white}
@@ -59,7 +63,7 @@
 .pot-bio {font-size:.94rem}
 .pot-bio p,.pot-recipe p {margin:.3rem 0}
 .pot-bio a {font-weight:700;color:var(--blue)}
-.pot-recipe {margin-top:.65rem;background:var(--butter)}
+.pot-recipe {margin-top:.65rem;background:#fff8e4}
 .pot-wrap>section,.pot-sources {margin-block:clamp(3rem,6vw,6rem)}
 .pot-wrap h2 {margin:.55rem 0 1rem}
 .pot-wrap p {max-width:67ch;margin-bottom:1rem}

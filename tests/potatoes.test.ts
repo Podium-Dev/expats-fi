@@ -15,6 +15,19 @@ test('every dish recommends named potatoes and a label, every potato gets a turn
   assert.equal(bags[dishes.find(d=>d.label==='Mash')!.bag].word,'Jauhoinen')
 })
 
+test('each colour has a variety and the expected cooking recommendations', () => {
+  for (const [i,bag] of bags.entries()) {
+    assert.ok(potatoes.some(p=>p.bag===i))
+    assert.ok(dishes.some(d=>d.bag===i))
+    assert.ok(bag.ink)
+  }
+  for(const [label,colour] of Object.entries({
+    'Salmon soup':'Green', Salad:'Green', 'Beetroot salad':'Green',
+    Hash:'Yellow', Boiled:'Yellow', 'Creamy bake':'Yellow',
+    Mash:'Red', Roast:'Red', Flatbread:'Red',
+  })) assert.equal(bags[dishes.find(d=>d.label===label)!.bag].colour,colour)
+})
+
 test('potato quiz has five distinct questions with valid answers', () => {
   assert.equal(new Set(questions.map(q=>q[0])).size,5)
   for(const [,choices,index] of questions) assert.ok(choices[index])

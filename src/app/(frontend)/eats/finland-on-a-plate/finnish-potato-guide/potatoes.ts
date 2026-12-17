@@ -14,6 +14,10 @@ export const potatoes = [
 ]
 
 export const dishes = [
+  { label: 'Boiled', fi: 'Keitetyt perunat', bag: 1, picks: [1,4], tip: 'Choose similar sizes so they finish together. When a knife slips through the middle, drain and let them steam dry. Lovely with a knob of butter and chopped dill.' },
+  { label: 'Creamy bake', fi: 'Kermaperunat', bag: 1, picks: [4], tip: 'Slice thinly and evenly, layer with garlic and cream and bake until a knife slides through the centre. Yellow gives you tender slices and a creamy sauce. For firmer layers, try green.' },
+  { label: 'Beetroot salad', fi: 'Rosolli', bag: 0, picks: [3,0], tip: 'For the version with potatoes, cook and cool them before dicing. Add carrot, pickled cucumber and beetroot. Stir the beetroot in last unless you fancy the whole bowl pink.' },
+  { label: 'Flatbread', fi: 'Perunarieska', bag: 2, picks: [5,2], tip: 'Got mash left? Mix cold mash with egg, a pinch of salt and enough barley flour for a soft dough. Pat into thin rounds, prick with a fork and bake in a hot oven until speckled brown.' },
   { label: 'Roast', fi: 'Paahdetut perunat', bag: 2, picks: [2,4], tip: 'Parboil, drain and give the pot a shake. Those scruffy edges go wonderfully crispy.' },
   { label: 'Mash', fi: 'Perunamuusi', bag: 2, picks: [5,2], tip: 'Drain well, let the steam escape and mash by hand with warm milk and butter. Leave the blender in the cupboard.' },
   { label: 'Hash', fi: 'Pyttipannu', bag: 1, picks: [4,1], tip: 'Dice yesterday’s cold boiled potatoes. Brown in a wide pan with onion and leftover sausage, then top with a fried egg.' },

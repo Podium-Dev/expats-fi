@@ -2,7 +2,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { absoluteUrl, breadcrumbJsonLd, publisher, socialMetadata } from '@/lib/seo'
 import { Countryside, Spud } from './Garden'
 import { Patch, Quiz, Seasons } from './Patch'
-import { bags, potatoes } from './potatoes'
+import { bags, dishes, potatoes } from './potatoes'
 import './potato.css'
 
 const parent = '/eats/finland-on-a-plate/'
@@ -36,10 +36,26 @@ export default function PotatoGuide() {
           <div className="pot-sack" style={{ backgroundColor:bag.ink,color:i===1?'#432715':'white' }} aria-hidden="true">
             <Spud index={[3,1,2][i]}/><b>{bag.word}</b>
           </div>
-          <div><small>{bag.colour} · {bag.meaning}</small><h3>{bag.word}</h3><p>{bag.tip}</p></div>
+          <div><small>{bag.colour} · {bag.meaning}</small><h3>{bag.word}</h3><p>{bag.tip}</p>
+            <strong>Our picks</strong>
+            <p>{dishes.filter(d=>d.bag===i).map(d=>d.label).join(' · ')}</p>
+          </div>
         </article>)}</div>
       </section>
       <section className="pot-index">
+        <h2>What if there’s no colour?</h2>
+        <p>Standing over a crate of loose potatoes with a little sign saying <i>peruna</i>? Congratulations, you’ve established it’s a potato. Here’s the bit that actually helps.</p>
+        <details><summary>Read the shelf label</summary>
+          <p>Look for <b>käyttötarkoitus</b> (what it’s for) or <b>keittotyyppi</b> (how it cooks). <i>Keittoon</i> means for soup, <i>salaattiin</i> for salad, <i>muusiin</i> for mash and <i>uuniin</i> for the oven. <i>Lajike</i> is the variety.</p>
+          <p><i>Pesty</i> means washed and <i>multaperuna</i> still has soil on it. Neither tells you whether it’ll hold together in a stew.</p>
+        </details>
+        <details><summary>Ask someone in Finnish</summary>
+          <p><i>Mitkä perunat sopivat muusiin?</i> Which potatoes are good for mash? Swap <i>muusiin</i> for <i>lohikeittoon</i> if you’re making salmon soup.</p>
+        </details>
+        <details><summary>Already home with a mystery bag?</summary>
+          <p>Simmer a couple of cubes until tender. If they keep neat edges when you lift them out, think salad or a pan of hash. If the corners go fluffy and the cubes crumble under a fork, you’re halfway to mash.</p>
+          <p>If you bought red for soup, try a smooth leek and potato soup instead. Got green for mash? Boil them, squash them on a tray and roast with oil and salt. Crispy edges beat wrestling with a potato masher.</p>
+        </details>
         <h2>Got a name on the bag?</h2>
         <p>These are variety names, so we’ve given you the closest description in English. Origin means where the variety comes from, not where your dinner grew. If the bag and our guide disagree, go with the bag.</p>
         {potatoes.map(p=><details key={p.name}><summary>{p.name} <span>{p.english}</span></summary>

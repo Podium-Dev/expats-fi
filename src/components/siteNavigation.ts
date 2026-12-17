@@ -68,6 +68,15 @@ export const primaryNavigation: readonly NavigationItem[] = [
         ],
       },
       { label: 'Work & money', href: resourceCategory('Work & money') },
+      {
+        label: 'Everyday shopping',
+        href: '/resources/guide-shopping-in-finland-index/',
+        children: [
+          { label: 'Groceries & supermarkets', href: '/resources/guide-shopping-in-finland-groceries/' },
+          { label: 'Finnish supermarket starter pack', href: '/eats/finland-on-a-plate/finnish-supermarket-starter-pack/' },
+          { label: 'Know your spuds: potato colours', href: '/eats/finland-on-a-plate/finnish-potato-guide/' },
+        ],
+      },
       { label: 'When things go wrong', href: '/help/' },
       {
         label: 'Study in Finland',

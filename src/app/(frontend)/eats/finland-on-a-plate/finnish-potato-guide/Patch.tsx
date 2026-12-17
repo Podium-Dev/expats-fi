@@ -7,6 +7,7 @@ import { bags, dishes, potatoes, questions } from './potatoes'
 
 export function Patch() {
   const [dish,setDish] = useState(-1)
+  const [filter,setFilter] = useState<number | null>(null)
   const [chosen,setChosen] = useState(0)
   const [preview,setPreview] = useState<number>()
   const meal = dishes[dish]
@@ -22,9 +23,29 @@ export function Patch() {
 
   return <>
     <div className="pot-menu" role="group" aria-label="What are you making?">
-      <strong>What’s cooking?</strong>
+      <div role="group" aria-label="Filter dishes by bag colour" className="pot-filters">
+        {bags.map((item,i)=><button type="button" key={item.word} aria-pressed={filter===i}
+          onClick={()=>{
+            const next = filter===i ? null : i
+            setFilter(next)
+            cook(-1)
+            if(next!==null) setChosen(potatoes.findIndex(x=>x.bag===next))
+          }}>
+          <span className="pot-dot" style={{background:item.ink}}/>{item.colour} · {item.word}
+        </button>)}
+      </div>
+      <p className="pot-hint" aria-live="polite">{filter===null ? 'Pick a dish below or filter by bag colour above.' : bags[filter].meaning+' · '+bags[filter].tip}</p>
       <div>{['All spuds', ...dishes.map(d=>d.label)].map((label,i)=>
-        <button key={label} type="button" aria-pressed={dish===i-1} onClick={()=>cook(i-1)}>{label}</button>)}</div>
+        i===0 || filter===null || dishes[i-1].bag===filter ?
+        <button key={label} type="button" aria-pressed={i===0 ? filter===null && !meal : dish===i-1}
+          onClick={()=>{if(!i)setFilter(null);cook(i-1)}}>
+          {i>0 && <span className="pot-dot" style={{background:bags[dishes[i-1].bag].ink}}/>}
+          {label}
+        </button> : null)}</div>
+      <div role="status">{meal && <p className="pot-result">
+        <span className="pot-dot" style={{background:bags[meal.bag].ink}}/>
+        <b>{bags[meal.bag].colour} · {bags[meal.bag].word}</b> for {meal.fi.toLowerCase()}. Try {meal.picks.map(i=>potatoes[i].name).join(' or ')}.
+      </p>}</div>
     </div>
     <div className="pot-field">
       <svg className="pot-worm" viewBox="0 0 80 50" aria-hidden="true">
@@ -38,7 +59,7 @@ export function Patch() {
       </svg>
       <div className="pot-row" role="group" aria-label="Pick a potato">
         {potatoes.map((item,i)=>{
-          const match = meal?.picks.includes(i)
+          const match = meal ? meal.picks.includes(i) : filter!==null && item.bag===filter
           return <button type="button" key={item.name} aria-pressed={i===chosen} aria-controls="pot-card"
             className={(active===i?'dug ':'')+(match?'pick':'')}
             onPointerEnter={e=>{if(e.pointerType==='mouse')setPreview(i)}} onPointerLeave={()=>setPreview(undefined)}
@@ -57,9 +78,9 @@ export function Patch() {
           <div><small>Variety 0{active+1} / 06 · {p.origin}</small><h2>{p.name}</h2><strong>{p.english}</strong></div>
         </div>
         <div className="pot-bio"><strong>Lovely for {p.uses.toLowerCase()}</strong><p>{p.note}</p>
-          <a href="#bag-guide">Look for {bag.word.toLowerCase()} · {bag.colour} label ↓</a></div>
+          <a href="#bag-guide"><span className="pot-dot" style={{background:bag.ink}}/>{bag.colour} · {bag.word} · {bag.meaning} ↓</a></div>
       </div>
-      {meal && <aside className="pot-recipe" aria-live="polite"><strong>{meal.fi} · {bags[meal.bag].word}</strong>
+      {meal && <aside className="pot-recipe" style={{borderLeft:'8px solid '+bags[meal.bag].ink}} aria-live="polite"><strong>{meal.fi} · {bags[meal.bag].colour} · {bags[meal.bag].word}</strong>
         <p>Try {meal.picks.map(i=>potatoes[i].name).join(' or ')}. {meal.tip}</p>
         {meal.fi==='Lohikeitto' && <Link href="/eats/finland-on-a-plate/three-finnish-recipes-to-start-with/">Get the salmon soup recipe →</Link>}</aside>}
     </div>
