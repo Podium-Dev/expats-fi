@@ -29,7 +29,7 @@
 @keyframes la-rattle{to{transform:translateY(-3px)}}
 .la-stalls,.la-cooler{width:min(92%,76rem);margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
 .la-stalls>a{display:block;text-decoration:none;border:2px solid;border-radius:1.8rem;overflow:hidden;background:#ffe9ac;box-shadow:0 6px var(--ink);transition:transform .35s}
-.la-stalls>a:last-child{background:#d6ecf4}
+.la-stalls>a:nth-child(2){background:#d6ecf4}
 .la-stalls>a:hover{transform:translateY(-5px)}
 .la-stalls>a>div+div{padding:clamp(1.3rem,3vw,2.4rem)}
 .la-stalls h2{margin:.5rem 0 1rem}
@@ -88,3 +88,13 @@
 .la-case>div:nth-child(2) svg{margin-top:-15%}
 }
 @media(prefers-reduced-motion:reduce){.la *{animation:none!important;transition:none!important}}
+.la-stalls .fp-sign{background:#ffdfcd}
+.fp-sign .la-art{background:#efac80}
+.fp-sign .la-art .fp-bowl{inset:0;width:100%;height:100%;transform:none}
+.fp-sign .la-art .fp-bowl svg{position:static;width:100%;transform:none;translate:none}
+@media(min-width:851px){.la-stalls{grid-template-columns:repeat(3,minmax(0,1fr))}.la-stalls h2{font-size:clamp(1.9rem,3vw,3rem)}}
+.fp-whisk{transform-origin:255px 135px;animation:fp-mix 1.65s ease-in-out infinite alternate}
+@keyframes fp-mix{from{transform:rotate(12deg)}to{transform:rotate(43deg) translateX(14px)}}
+.fp-puff{animation:fp-rise 2s infinite ease-out}
+@keyframes fp-rise{to{transform:translateY(-76px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.la .fp-whisk,.la .fp-puff{animation:none}}

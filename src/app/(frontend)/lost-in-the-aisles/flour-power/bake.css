@@ -1,0 +1,26 @@
+.fp{background:linear-gradient(#ffebce 0,#ffdeb9 46rem,var(--paper) 46rem)}
+.fp header{padding-bottom:0}
+.fp-bowl{display:block;width:min(100%,390px);margin:.7rem auto -4px}
+.fp-shelf,.fp-measure{width:min(94%,68rem);margin:auto;border-radius:1.55rem;border:2px solid var(--ink);box-shadow:0 6px var(--ink);scroll-margin-top:7rem}
+.fp-shelf{background:#fffaf0;overflow:hidden}
+.fp-shelf .la-tags{padding:1rem;background:#fff2d6}
+.fp-shelf button[aria-pressed=true]{color:white;background:var(--ink)}
+.fp-stock{background:repeating-linear-gradient(90deg,transparent 0 58px,#75451c18 58px 60px),linear-gradient(#edb77b,#f9d99d);display:flex;justify-content:center;flex-wrap:wrap;padding:1.3rem .5rem .75rem;gap:.45rem;border-bottom:12px solid #985333;box-shadow:inset 0 -7px #be7746,inset 0 5px #90593833}
+.fp-stock button{display:flex;flex-direction:column;align-items:center;width:13%;max-width:145px;padding:0 0 .4rem;border-radius:.7rem;font-weight:750;font-size:clamp(.8rem,1.1vw,1rem);line-height:1.1}
+.fp-stock svg{width:93%;max-width:120px;transition:transform .35s cubic-bezier(.15,1.6,.45,1);animation:fp-set .33s ease-out}
+.fp-stock button:is(:hover,:focus-visible,[aria-pressed=true]) svg{transform:translateY(-9%) rotate(-6deg);filter:drop-shadow(3px 4px 3px #44250f55)}
+@keyframes fp-set{from{transform:translateY(-12%);opacity:.2}}
+.fp-label,.fp-measure{padding:clamp(1.25rem,3vw,2.4rem)}
+.fp-label{text-align:center}
+.fp-label h2,.fp-measure h2{margin:.5rem 0;overflow-wrap:anywhere;font-size:clamp(1.7rem,4vw,3rem)}
+.fp-label p{max-width:60ch;margin:.8rem auto 1.2rem}
+.fp-measure{margin-top:3rem;background:#cbe9df}
+.fp-measure div{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.4rem auto}
+.fp-measure label{flex:1 1 13rem;min-width:0;font-weight:700}
+.fp-measure label:first-child{flex-basis:18rem}
+.fp-measure :is(input,select){display:block;width:100%;margin-top:.4rem;font:inherit;font-weight:500;color:var(--ink);border:1px solid;border-radius:.6rem;padding:.75rem .45rem;background:white}
+.fp-measure output{display:block;font-weight:800;font-size:clamp(1.25rem,2.3vw,1.7rem);background:#fffaf0;border-radius:.75rem;padding:1rem}
+.fp-measure p{margin-top:.75rem}
+@media(max-width:850px){.fp-stock button{width:23%}.fp-stock svg{max-width:78px}.fp-shelf .la-tags{padding:.75rem .25rem}.fp-shelf .la-tags button{font-size:.82rem;padding:.6rem}.fp-stock button{font-size:.76rem;overflow-wrap:anywhere}}
+@media(max-width:390px){.fp-stock button{width:30%}.fp-stock:has(>button:nth-child(4):last-child) button{width:45%}}
+@media(prefers-reduced-motion:reduce){.fp-stock svg{animation:none;transition:none}}

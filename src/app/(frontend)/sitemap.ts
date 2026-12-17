@@ -93,6 +93,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://expats.fi/eats/finland-on-a-plate/finnish-potato-guide/', lastModified: new Date('2026-12-17'), priority: .8 },
     { url: 'https://expats.fi/lost-in-the-aisles/', lastModified: new Date('2026-12-17'), priority: .8 },
     { url: 'https://expats.fi/lost-in-the-aisles/dairy/', lastModified: new Date('2026-12-17'), priority: .8 },
+    { url: 'https://expats.fi/lost-in-the-aisles/flour-power/', lastModified: new Date('2026-12-17'), priority: .8 },
     ...finlandFoodGuides.map((guide) => ({ url: `https://expats.fi/eats/finland-on-a-plate/${guide.slug}/`, lastModified: reviewed27August, priority: .8 })),
     ...communityGuides.map((guide) => ({ url: `https://expats.fi/community/${guide.slug}/`, lastModified: reviewed25August, priority: .8 })),
     ...businesses.map((business) => ({ url: `https://expats.fi/businesses/${business.slug}/`, lastModified: new Date(business.updatedAt), priority: .7 })),
