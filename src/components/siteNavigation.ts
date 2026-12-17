@@ -74,7 +74,9 @@ export const primaryNavigation: readonly NavigationItem[] = [
         children: [
           { label: 'Groceries & supermarkets', href: '/resources/guide-shopping-in-finland-groceries/' },
           { label: 'Finnish supermarket starter pack', href: '/eats/finland-on-a-plate/finnish-supermarket-starter-pack/' },
+          { label: 'Lost in the Aisles', href: '/lost-in-the-aisles/' },
           { label: 'Know your spuds: potato colours', href: '/eats/finland-on-a-plate/finnish-potato-guide/' },
+          { label: 'Know your dairy', href: '/lost-in-the-aisles/dairy/' },
         ],
       },
       { label: 'When things go wrong', href: '/help/' },
@@ -150,6 +152,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
         href: '/eats/',
         children: [
           { label: 'Finland on a Plate', href: '/eats/finland-on-a-plate/' },
+          { label: 'Lost in the Aisles', href: '/lost-in-the-aisles/' },
           { label: 'Know your spuds', href: '/eats/finland-on-a-plate/finnish-potato-guide/' },
           { label: 'Finnish Christmas food', href: '/joulu/finnish-christmas-food/' },
           { label: 'Places to eat in Helsinki', href: '/eats/#helsinki-food' },

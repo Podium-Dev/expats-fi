@@ -1,0 +1,30 @@
+import Link from 'next/link'
+import {socialMetadata} from '@/lib/seo'
+import {Cart,Market} from './Art'
+import {Finder} from './Shop'
+import {home,spuds,dairy} from './stock'
+import './shop.css'
+
+export const metadata=socialMetadata({title:'Lost in the Aisles: Finnish supermarket guide in English',description:'Find Finnish names for familiar ingredients. Explore dairy substitutes, potato bag colours and everyday Finnish grocery labels.',path:home,image:'/images/heroes/food-supermarket-cart.webp'})
+
+export default function Aisles(){
+  return <main className="la" id="main">
+    <div className="la-stripe"/>
+    <header>
+      <small>Expats.fi · The Finnish supermarket guide</small>
+      <h1>Lost in the <em>Aisles?</em></h1>
+      <p>You popped in for milk. You’re now standing in front of forty cartons wondering what a “milk drink” is. We’ve been there.</p>
+      <Finder/>
+    </header>
+    <div className="la-track"><Cart/></div>
+    <section className="la-stalls" aria-label="Explore the aisles">
+      <a href={spuds}><Market/><div><small>Aisle 01 · Fruit & veg</small><h2>Know your spuds!</h2><p>Roast, mash, hash or smash? Dig up six varieties and match the bag to dinner.</p><b>Dig in →</b></div></a>
+      <a href={dairy}><Market milk/><div><small>Aisle 02 · The dairy fridge</small><h2>Know your dairy</h2><p>Buttermilk, sour cream and the great maitojuoma mystery. Pick a carton to find out what’s inside.</p><b>Open the fridge →</b></div></a>
+    </section>
+    <section className="la-story"><small>One more thing before the checkout</small>
+      <h2>Where’s the rest of the shop?</h2>
+      <p>For bread, flour and handy words on the packaging, start with the <Link href="/eats/finland-on-a-plate/finnish-supermarket-starter-pack/">Finnish supermarket starter pack</Link>. Still deciding where to do the big shop? <Link href="/resources/guide-shopping-in-finland-groceries/">Compare grocery stores and prices</Link>.</p>
+      <p>What’s the one ingredient from home you still can’t find? <a href="mailto:moi@expats.fi?subject=Lost%20in%20the%20Aisles">Tell us what you’re hunting for.</a></p>
+    </section>
+  </main>
+}

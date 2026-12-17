@@ -16,7 +16,7 @@ export default function PotatoGuide() {
     <JsonLd data={[breadcrumbJsonLd([{name:'Home',path:'/'},{name:'Eats',path:'/eats/'},{name:'Finland on a Plate',path:parent},{name:'Finnish potato guide',path}]),
       {'@context':'https://schema.org','@type':'Article',headline:title,description,mainEntityOfPage:absoluteUrl(path),author:publisher,publisher,datePublished:'2026-12-17',dateModified:'2026-12-17'}]}/>
     <header className="pot-intro">
-      <a href={parent}>← Finland on a Plate</a>
+      <a href="/lost-in-the-aisles/">← Lost in the Aisles</a>
       <h1>Know your <em>spuds!</em></h1>
       <p>Finland. The land of a thousand lakes and apparently just as many potatoes.</p>
       <nav><a href="#patch">Dig in ↓</a><a href="#bag-guide">I’m at the shops</a><a href="#quiz">Quiz me</a></nav>
@@ -60,6 +60,26 @@ export default function PotatoGuide() {
         <p>These are variety names, so we’ve given you the closest description in English. Origin means where the variety comes from, not where your dinner grew. If the bag and our guide disagree, go with the bag.</p>
         {potatoes.map(p=><details key={p.name}><summary>{p.name} <span>{p.english}</span></summary>
           <p><strong>{p.origin} · {p.uses}</strong></p><p>{p.note}</p></details>)}
+      </section>
+      <section className="pot-index">
+        <small>From the trolley to the table</small>
+        <h2>Back home we’d use…</h2>
+        <p>Think of these as cooking matches, not identical varieties. If your recipe names a potato you can’t find, work backwards from the texture you want.</p>
+        <details><summary>Maris Piper or King Edward for roasties</summary>
+          <p>Look for a red <b>jauhoinen</b> label. Rosamunda or a floury batch of Van Gogh gives you those soft edges that catch the oil. If the Van Gogh bag is yellow, save it for a creamy potato bake instead.</p>
+        </details>
+        <details><summary>A big American russet for baking</summary>
+          <p>Look for <b>uuniperuna</b>. That’s a baking potato, not a variety. Choose a large floury one, then head to <a href="/lost-in-the-aisles/dairy/#sour">the dairy aisle for your sour cream fix</a>.</p>
+        </details>
+        <details><summary>Charlotte or baby potatoes for a salad</summary>
+          <p>Choose green <b>kiinteä</b>. Nicola or firm Siikli will keep those neat little slices. Small doesn’t always mean waxy, especially if you’re eyeing up a wee Puikula.</p>
+        </details>
+        <details><summary>How long do I boil new potatoes?</summary>
+          <p>Scrub similar-sized spuds, lower them into gently boiling salted water and start checking at eight minutes. <a href="https://www.valio.fi/raaka-aineet/uudet-perunat/">Valio suggests about 8 to 15 minutes</a>. A knife should slide into the middle easily. Drain, then add butter and dill.</p>
+        </details>
+        <details><summary>Where do I keep the rest of the bag?</summary>
+          <p>Somewhere dark, cool and ventilated, ideally around 5°C. A paper bag helps keep the light out. Green label? Great for salad. Green skin? Don’t eat that potato. <a href="https://www.martat.fi/wp-content/uploads/2017/05/Martat_peruna2017_lores-Parasta-perunasta-arkeen-ja-juhlaan-vihkonen.pdf#page=18">Martat’s storage guide (PDF)</a>.</p>
+        </details>
       </section>
       <Seasons/>
       <section className="pot-history">
