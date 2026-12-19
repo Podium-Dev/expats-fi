@@ -1,0 +1,58 @@
+.mc{--ink:#163e37;--red:#a43525;background:linear-gradient(#f9efcf,#fff9e9 74rem)}
+.mc header{padding-bottom:.5rem}
+.mc-finder{margin:1rem auto 1.8rem;text-align:center;width:min(94%,56rem)}
+.mc-finder label{display:block;font-weight:800}
+.mc-finder input{display:block;width:min(100%,34rem);margin:.55rem auto 1.25rem;border:2px solid;border-radius:4rem;padding:.85rem 1rem;font:inherit;color:inherit;background:#fffdf6;box-shadow:0 4px var(--ink)}
+.mc-finder .la-tags{margin-top:.55rem}
+.mc .la-tags button[aria-pressed=true],.mc-key button[aria-pressed=true]{color:white;background:var(--red)}
+.mc-options{background:white;border-radius:1rem;padding:1rem;margin-top:1rem}
+.mc-options button{display:flex;justify-content:space-between;gap:.5rem;text-align:left;border-top:1px dashed #163e3755;padding:.75rem;width:100%}
+.mc-options button:hover{background:#ffefd1}
+#mc-board{width:min(95%,78rem);margin:auto;scroll-margin-top:7rem}
+#mc-board>.la-tags{background:var(--ink);border-radius:1.6rem 1.6rem 0 0;padding:1rem}
+#mc-board>.la-tags button{color:white;border-color:#fff8;min-width:16%;font-size:1.1rem}
+#mc-board>.la-tags button[aria-pressed=true]{background:#ffe5a6;color:var(--ink)}
+.mc-grid{display:grid;grid-template-columns:1.45fr 1fr;border:2px solid;border-radius:0 0 1.6rem 1.6rem;box-shadow:0 6px var(--ink);overflow:hidden;background:#fffdf4}
+.mc-plate{text-align:center;background:repeating-linear-gradient(45deg,#f9ebc8 0 5px,#f6e5bb 5px 6px);padding:1.4rem 1rem}
+.mc-plate small{border-block:3px double;padding:.25rem .7rem}
+.mc-map{display:block;width:100%;margin:auto}
+.mc-plate .mc-map{max-height:380px;animation:mc-enter .45s ease-out}
+.mc-part{cursor:pointer;touch-action:manipulation}
+.mc-part path:not(:last-child){transition:fill .26s,transform .28s}
+.mc-hot path:not(:last-child){transform:translateY(-5px)}
+.mc-hot path:first-of-type{filter:drop-shadow(0 5px 2px #32180b44)}
+.mc-jump{display:none}
+#mc-details{scroll-margin-top:9rem}
+.mc-hot path:first-of-type{fill:#e2a330;stroke:#153832;stroke-width:4}
+.mc-hot circle{fill:#163e37;animation:mc-ping .45s ease-out;transform-origin:center;transform-box:fill-box}
+.mc-hot text{fill:white}
+.mc-hot path:nth-of-type(2){animation:mc-carve 1.1s ease-out;stroke:#fff4cd;stroke-width:2;stroke-dasharray:6 6}
+.mc-caption{display:block;font:italic 600 clamp(1.3rem,2.4vw,2rem) var(--font-serif);margin:.3rem auto .9rem}
+.mc-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+.mc-key button{display:flex;align-items:center;text-align:left;gap:.5rem;font-size:.95rem;font-weight:650;border:1px solid #163e3755;min-height:44px;background:#fff9e9;padding:.35rem .6rem;border-radius:.65rem}
+.mc-key button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.mc-key b{flex:none;background:var(--ink);border-radius:50%;width:1.7em;line-height:1.7;color:white;text-align:center}
+.mc-plate p{font-size:.85rem;margin:.9rem auto 0;max-width:52ch}
+.mc-paper{padding:clamp(1.25rem,3vw,2.5rem);border-left:2px dashed #b69e6c;overflow-wrap:anywhere}
+.mc-paper h2{margin:.65rem 0;font-size:clamp(2rem,3vw,3rem);animation:mc-enter .35s ease-out}
+.mc-paper dl{margin:1.15rem 0}
+.mc-paper dl div{display:flex;justify-content:space-between;gap:.8rem;border-top:1px solid #163e3733;padding:.65rem 0}
+.mc-paper dt{font-weight:bold;flex:none}
+.mc-paper dd{margin:0;text-align:right}
+.mc-paper p,.mc details{margin:1rem auto}
+.mc summary{cursor:pointer;font-weight:bold}
+@keyframes mc-carve{from{stroke-dashoffset:95}}
+@keyframes mc-ping{50%{transform:scale(1.24)}}
+@keyframes mc-enter{from{opacity:.3;transform:translateY(8px) rotate(-1deg)}}
+@media(max-width:850px){
+.mc-jump{display:inline-block;margin-bottom:1rem;text-decoration:underline}
+.mc-grid{grid-template-columns:1fr}
+.mc-paper{border-left:0;border-top:2px dashed #b69e6c}
+.mc-plate{padding:1.2rem .5rem .85rem}
+.mc-key button{font-size:.82rem;padding:.25rem .4rem;gap:.25rem}
+#mc-board>.la-tags{padding:.75rem .4rem;gap:.22rem}
+#mc-board>.la-tags button{font-size:.9rem;padding:.55rem .65rem}
+.mc-options button{display:block}
+.mc-options b{display:block}
+}
+@media(prefers-reduced-motion:reduce){.mc .mc-map,.mc .mc-hot circle,.mc .mc-hot path,.mc .mc-paper h2{animation:none}.mc .mc-part path{transition:none}}

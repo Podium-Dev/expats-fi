@@ -1,3 +1,5 @@
+import {Carving} from './Carving'
+import {butcher} from './cuts'
 import {Bowl} from './OvenArt'
 import {flour} from './baking'
 import Link from 'next/link'
@@ -7,7 +9,7 @@ import {Finder} from './Shop'
 import {home,spuds,dairy} from './stock'
 import './shop.css'
 
-export const metadata=socialMetadata({title:'Lost in the Aisles: Finnish supermarket guide in English',description:'Find Finnish names for familiar ingredients. Explore dairy substitutes, potato bag colours and everyday Finnish grocery labels.',path:home,image:'/images/heroes/food-supermarket-cart.webp'})
+export const metadata=socialMetadata({title:'Lost in the Aisles: Finnish supermarket guide in English',description:'Find Finnish names for familiar ingredients. Explore dairy substitutes, potato bag colours, baking equivalents and Finnish meat cuts.',path:home,image:'/images/heroes/food-supermarket-cart.webp'})
 
 export default function Aisles(){
   return <main className="la" id="main">
@@ -23,6 +25,7 @@ export default function Aisles(){
       <a href={spuds}><Market/><div><small>Aisle 01 · Fruit & veg</small><h2>Know your spuds!</h2><p>Roast, mash, hash or smash? Dig up six varieties and match the bag to dinner.</p><b>Dig in →</b></div></a>
       <a href={dairy}><Market milk/><div><small>Aisle 02 · The dairy fridge</small><h2>Know your dairy</h2><p>Buttermilk, sour cream and the great maitojuoma mystery. Pick a carton to find out what’s inside.</p><b>Open the fridge →</b></div></a>
       <a href={flour} className="fp-sign"><div className="la-art"><Bowl/></div><div><small>Aisle 03 · Baking</small><h2>Flour Power</h2><p>No self-raising flour? Grab a whisk. Find Finnish baking equivalents and convert the recipe from home.</p><b>Get baking →</b></div></a>
+      <a href={butcher} className="mc-sign"><div className="la-art"><Carving animal="Beef" active="ribeye"/></div><div><small>Aisle 04 · The butcher’s counter</small><h2>A Cut Above</h2><p>What’s kassler? Where’s the brisket? Explore four butcher’s diagrams and find the Finnish cut for dinner.</p><b>Meet the butcher →</b></div></a>
     </section>
     <section className="la-story"><small>One more thing before the checkout</small>
       <h2>Where’s the rest of the shop?</h2>

@@ -34,3 +34,23 @@ test('each carton and tub can be found by its own name',()=>{
   assert.equal(new Set(stock.map(x=>x.name)).size,stock.length)
   for (const product of fridge) assert.ok(matches(product.name).includes(product))
 })
+
+import {animals,cuts,meals} from '../src/app/(frontend)/lost-in-the-aisles/cuts'
+import {zones} from '../src/app/(frontend)/lost-in-the-aisles/Carving'
+
+test('each illustrated cut has four international names and a dinner suggestion',()=>{
+  assert.equal(new Set(cuts.map(c=>c.id)).size,cuts.length)
+  for(const a of animals)assert.deepEqual(zones[a].map(z=>z[0]).sort(),cuts.filter(c=>c.animal===a).map(c=>c.id).sort())
+  for(const c of cuts){
+    assert.equal(c.labels.length,4)
+    assert.ok(c.labels.every(label=>label.trim()))
+    assert.ok(c.uses.length)
+    assert.ok(matches(c.name).includes(c))
+  }
+  for(const m of meals)assert.ok(cuts.some(c=>c.uses.some(u=>u===m)))
+})
+
+test('meat search finds local packs and regional recipe terms',()=>{
+  for(const [term,id] of [['kassler','collar'],['chicken thighs','thigh'],['pork shoulder','blade'],['scotch fillet','ribeye'],['porterhouse','strip']])
+    assert.ok(matches(term).some(c=>'id' in c && c.id===id),term)
+})

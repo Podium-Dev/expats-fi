@@ -78,6 +78,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
           { label: 'Know your spuds: potato colours', href: '/eats/finland-on-a-plate/finnish-potato-guide/' },
           { label: 'Know your dairy', href: '/lost-in-the-aisles/dairy/' },
           { label: 'Flour Power: baking equivalents', href: '/lost-in-the-aisles/flour-power/' },
+          { label: 'A Cut Above: meat cuts', href: '/lost-in-the-aisles/a-cut-above/' },
         ],
       },
       { label: 'When things go wrong', href: '/help/' },

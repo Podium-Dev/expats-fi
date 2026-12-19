@@ -1,3 +1,4 @@
+import {cuts} from './cuts'
 import {pantry} from './baking'
 export const home = '/lost-in-the-aisles/'
 export const dairy = home+'dairy/'
@@ -25,8 +26,8 @@ export const produce = [
   ['Jauhoinen','Floury potatoes','red mash roast jackets baking starchy Rosamunda Puikula'],
 ].map(([name,en,terms])=>({name,en,terms}))
 
-export const stock = [...fridge,...produce,...pantry]
-const plain = (s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[- ]+/g,' ').trim()
+export const stock = [...fridge,...produce,...pantry,...cuts]
+const plain = (s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-’' ]+/g,' ').trim()
 export function matches(query:string){
   const q = plain(query)
   return stock.filter(item=>{
