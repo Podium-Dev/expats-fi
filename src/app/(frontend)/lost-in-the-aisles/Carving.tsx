@@ -83,7 +83,11 @@ export function Carving({animal,active,onPick,onPreview}:{animal:Animal;active:s
     <ellipse cx="303" cy="300" rx="208" ry="7" fill="#48291318"/>
     <g fill={dark} stroke={dark} strokeWidth="3" strokeLinejoin="round"><Details animal={animal}/></g>
     {rows.map(([id,x,y,d],i)=><g key={id} className={'mc-part'+(id===active?' mc-hot':'')}
-      onPointerEnter={e=>{if(e.pointerType==='mouse')onPreview?.(id)}} onPointerLeave={()=>onPreview?.('')} onClick={()=>onPick?.(id)}>
+      {...(onPreview && {
+        onPointerEnter:(e:React.PointerEvent<SVGGElement>)=>{if(e.pointerType==='mouse')onPreview(id)},
+        onPointerLeave:()=>onPreview(''),
+      })}
+      {...(onPick && {onClick:()=>onPick(id)})}>
       <title>{cuts.find(c=>c.id===id)?.name}</title>
       <path d={d} fill={palette[i%6]} stroke={cream} strokeWidth="3" strokeLinejoin="round"/>
       <path d={d} fill={'url(#'+stamp+')'}/>
