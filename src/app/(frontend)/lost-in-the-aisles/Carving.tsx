@@ -5,7 +5,7 @@ type Animal=typeof animals[number]
 type Zone=[string,number,number,string]
 export const zones:Record<Animal,Zone[]>={
   Beef:[
-    ['chuck',152,111,'M95 90Q118 39 205 53L216 147L116 152Z'],
+    ['chuck',137,99,'M95 90Q118 39 205 53L216 147L116 152Z'],
     ['ribeye',251,86,'M205 53L292 57L292 122L213 121Z'],
     ['strip',343,80,'M292 57L392 49L390 101L292 106Z'],
     ['fillet',348,123,'M292 106L390 101L391 138L292 144Z'],
@@ -15,6 +15,7 @@ export const zones:Record<Animal,Zone[]>={
     ['brisket',222,177,'M116 152L216 147L213 121L292 122L292 212L195 220Q127 221 116 152Z'],
     ['flank',343,174,'M292 144L391 138L392 205L292 212Z'],
     ['shin',167,236,'M140 205L195 220L186 258L149 258Z'],
+    ['petite-tender',185,122,'M163 145Q156 115 203 89Q219 136 163 145Z'],
   ],
   Pork:[
     ['collar',154,101,'M95 119Q127 60 207 64L215 132L116 148Z'],

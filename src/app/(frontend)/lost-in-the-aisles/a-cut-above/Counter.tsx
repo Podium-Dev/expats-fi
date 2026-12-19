@@ -52,7 +52,7 @@ export function Counter(){
           <b className="mc-caption">{selected.name} · {selected.en}</b>
           <a className="mc-jump" href="#mc-details">Compare UK, AU, NZ &amp; US names ↓</a>
           <div className="mc-key">{rows.map(([id],i)=><button key={id} aria-pressed={id===picked} onClick={()=>choose(id)}>
-            <b>{i+1}</b> {cuts.find(c=>c.id===id)?.en}
+            <b>{i+1}</b> {id==='petite-tender' && 'Secret cut · '}{cuts.find(c=>c.id===id)?.en}
           </button>)}</div>
           <p>Tap a number to choose. The drawings show approximate areas, including cuts that sit underneath others.</p>
         </div>

@@ -54,3 +54,10 @@ test('meat search finds local packs and regional recipe terms',()=>{
   for(const [term,id] of [['kassler','collar'],['chicken thighs','thigh'],['pork shoulder','blade'],['scotch fillet','ribeye'],['porterhouse','strip']])
     assert.ok(matches(term).some(c=>'id' in c && c.id===id),term)
 })
+
+test('the secret cut is beef, not tenderloin or hanger steak',()=>{
+  for(const term of ['petite tender','butchers cut','butcher’s cut','teres major','shoulder tender']){
+    assert.deepEqual(matches(term).map(c=>c.name),['Naudan petite tender'])
+  }
+  assert.ok(zones.Beef.some(([id])=>id==='petite-tender'))
+})
