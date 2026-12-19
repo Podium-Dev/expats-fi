@@ -79,6 +79,7 @@ export const primaryNavigation: readonly NavigationItem[] = [
           { label: 'Know your dairy', href: '/lost-in-the-aisles/dairy/' },
           { label: 'Flour Power: baking equivalents', href: '/lost-in-the-aisles/flour-power/' },
           { label: 'A Cut Above: meat cuts', href: '/lost-in-the-aisles/a-cut-above/' },
+          { label: 'A Reel Catch: fish counter', href: '/lost-in-the-aisles/a-reel-catch/' },
         ],
       },
       { label: 'When things go wrong', href: '/help/' },

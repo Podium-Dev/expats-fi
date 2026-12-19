@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react'
 import {fridge, dairy, matches, spuds, stock} from './stock'
 import {flour,pantry} from './baking'
+import {counter} from './fish'
 import {butcher} from './cuts'
 import {Pack} from './Art'
 
@@ -11,13 +12,13 @@ export function Finder(){
   return <section className="la-find">
     <label htmlFor="la-lookup">What are you looking for?</label>
     <input id="la-lookup" type="search" autoComplete="off" placeholder="Try sour cream, mash or piimä…" value={query} onChange={e=>setQuery(e.target.value)}/>
-    <div className="la-tags">{['Sour cream','Buttermilk','Kassler','Roast','Self-raising flour'].map(q=><button type="button" key={q} onClick={()=>setQuery(q)}>{q}</button>)}</div>
+    <div className="la-tags">{['Sour cream','Buttermilk','Kassler','Snapper','Roast','Self-raising flour'].map(q=><button type="button" key={q} onClick={()=>setQuery(q)}>{q}</button>)}</div>
     {query.trim() && <div className="la-results">
       <small role="status">{results.length ? results.length+' shelf matches' : 'No match yet. Try milk, potatoes or baking powder.'}</small>
       {results.map(item=>{
         const i=stock.indexOf(item)
         const shelf=pantry.findIndex(p=>p.name===item.name)
-        return <a key={item.name} href={'id' in item ? butcher+'#cut-'+item.id : shelf>=0 ? flour+'#bake-'+shelf : i<fridge.length ? dairy+'#product-'+i : spuds+'#bag-guide'}><b>{item.name}</b> · {item.en} →</a>
+        return <a key={item.name} href={'slug' in item ? counter+'#fish-'+item.slug : 'id' in item ? butcher+'#cut-'+item.id : shelf>=0 ? flour+'#bake-'+shelf : i<fridge.length ? dairy+'#product-'+i : spuds+'#bag-guide'}><b>{item.name}</b> · {item.en} →</a>
       })}
     </div>}
   </section>

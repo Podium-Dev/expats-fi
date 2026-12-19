@@ -103,3 +103,16 @@
 .mc-sign .la-art .mc-map{width:100%;height:100%;inset:0;transform:none}
 .mc-sign:hover .mc-hot{translate:0 -6px}
 .mc-hot{transition:translate .28s}
+.la-stalls>a.rc-sign{background:#ace0cf;grid-column:1/-1}
+.rc-shoal{position:relative;background:#104461;overflow:hidden;aspect-ratio:2}
+.rc-shoal svg{position:absolute;width:100%;left:0;top:0}
+.rc-shoal .rc-fin{width:48%;top:5%;left:25%;rotate:-9deg;animation:rc-drift 4s ease-in-out infinite alternate;filter:drop-shadow(0 8px 0 #092e4855)}
+.rc-shoal .rc-fin:nth-child(3){width:30%;top:53%;left:7%;rotate:12deg;animation-delay:-2s;scale:-1 1}
+.rc-shoal .rc-fin:nth-child(4){width:26%;top:54%;left:48%;animation-delay:-1s}
+.rc-bob{animation:rc-bob 2s ease-in-out infinite alternate}
+.rc-shoal .rc-tail,.rc-ice button:hover .rc-tail{transform-origin:240px 78px;animation:rc-flick 1s ease-in-out infinite alternate}
+@keyframes rc-drift{to{translate:-9% 9%}}
+@keyframes rc-bob{to{translate:0 -10px}}
+@keyframes rc-flick{to{transform:rotate(9deg) scaleX(.87)}}
+@media(min-width:761px){.la-stalls>a.rc-sign{display:grid;grid-template-columns:1fr 1fr;align-items:center}.rc-sign .rc-shoal{height:100%;width:100%;aspect-ratio:auto;min-height:17rem}}
+@media(prefers-reduced-motion:reduce){.la .rc-shoal *,.la .rc-ice button:hover .rc-tail{animation:none}}

@@ -61,3 +61,12 @@ test('the secret cut is beef, not tenderloin or hanger steak',()=>{
   }
   assert.ok(zones.Beef.some(([id])=>id==='petite-tender'))
 })
+
+import {fish,swaps,dishes} from '../src/app/(frontend)/lost-in-the-aisles/fish'
+test('the fish counter links regional searches to real species and covers every dish and month',()=>{
+  assert.equal(new Set(fish.map(x=>x.slug)).size,12)
+  for(const x of fish)assert.ok(matches(x.name).includes(x))
+  for(const [name,,i] of swaps)for(const alias of name.split(' / '))assert.ok(matches(alias).includes(fish[i]),alias)
+  for(const month of '123456789ABC')assert.ok(fish.some(x=>x.season.includes(month)))
+  for(const dish of dishes)assert.ok(fish.some(x=>x.meals.includes(dish)))
+})
