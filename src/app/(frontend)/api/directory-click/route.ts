@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const payload = await getPayload({ config })
   const column = data.kind === 'website' ? sql`website_clicks` : sql`contact_clicks`
   await payload.db.drizzle.execute(
-    sql`UPDATE businesses SET ${column}=COALESCE(${column},0)+1 WHERE slug=${data.slug} AND status='published' AND source_submission_id IS NOT NULL`,
+    sql`UPDATE businesses SET ${column}=COALESCE(${column},0)+1 WHERE slug=${data.slug} AND status='published'`,
   )
   return new Response(null, { status: 204 })
 }

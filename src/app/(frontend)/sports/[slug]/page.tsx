@@ -1,3 +1,4 @@
+import { hslJourneyPlanner } from '@/lib/helsinki-transport'
 import { datesInText } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -96,7 +97,7 @@ export default async function SportsListingPage({ params }: { params: Promise<{ 
             <section className="event-detail__transport">
               <p className="eyebrow">Getting there</p><h2>Choose your route</h2>
               <div>{listing.transport.map((option) => <section key={option.mode}><strong>{option.mode}</strong><p>{option.advice}</p></section>)}</div>
-              <a className="text-link" href="https://www.hsl.fi/en/journey-planner" target="_blank" rel="noreferrer">Open the HSL Journey Planner <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={hslJourneyPlanner} target="_blank" rel="noreferrer">Open the HSL Journey Planner <span aria-hidden="true">↗</span></a>
             </section>
           </article>
 

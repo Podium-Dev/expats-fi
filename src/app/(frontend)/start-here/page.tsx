@@ -23,7 +23,7 @@ const arrivalStages = [
 ] as const
 
 const systems = [
-  { label: 'Permission to stay', name: 'Migri', description: 'Residence permits, EU registration and immigration applications.', url: 'https://migri.fi/en/permits-and-citizenship' },
+  { label: 'Permission to stay', name: 'Migri', description: 'Residence permits, EU registration and immigration applications.', url: 'https://migri.fi/en/i-want-to-come-to-finland' },
   { label: 'Your official details', name: 'DVV', description: 'Personal data, identity code, address and municipality of residence.', url: 'https://dvv.fi/en/foreigner-registration' },
   { label: 'Tax and tax cards', name: 'Vero', description: 'Tax cards, tax residency, MyTax and working in Finland.', url: 'https://www.vero.fi/en/individuals/tax-cards-and-tax-returns/arriving_in_finland/' },
   { label: 'Benefits', name: 'Kela', description: 'Benefit eligibility, Kela cards and notifying Kela of your move.', url: 'https://www.kela.fi/moving-to-finland' },

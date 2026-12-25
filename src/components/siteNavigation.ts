@@ -49,7 +49,15 @@ export const primaryNavigation: readonly NavigationItem[] = [
           { label: 'Digital Finland survival kit', href: '/start-here/digital-finland-survival-kit/' },
         ],
       },
-      { label: 'Moving & relocation', href: resourceSearch('relocation') },
+      {
+        label: 'Moving & relocation',
+        href: resourceSearch('relocation'),
+        children: [
+          { label: 'Compare international movers', href: '/resources/guide-moving-to-finland-international-movers/' },
+          { label: 'Furnished stays in Helsinki', href: '/resources/guide-housing-furnished-apartments-in-finland/' },
+          { label: 'Moving cost calculator', href: '/start-here/moving-to-finland-cost-calculator/' },
+        ],
+      },
       { label: 'Registration & getting established', href: resourceSearch('registration') },
       { label: 'Embassies & consulates', href: '/embassies/' },
     ],

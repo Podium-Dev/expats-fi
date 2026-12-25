@@ -71,6 +71,7 @@ export interface Config {
     users: User;
     members: Member;
     articles: Article;
+    'guide-providers': GuideProvider;
     'news-stories': NewsStory;
     businesses: Business;
     'business-submissions': BusinessSubmission;
@@ -95,6 +96,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    'guide-providers': GuideProvidersSelect<false> | GuideProvidersSelect<true>;
     'news-stories': NewsStoriesSelect<false> | NewsStoriesSelect<true>;
     businesses: BusinessesSelect<false> | BusinessesSelect<true>;
     'business-submissions': BusinessSubmissionsSelect<false> | BusinessSubmissionsSelect<true>;
@@ -331,6 +333,9 @@ export interface Article {
   publishedAt: string;
   readingMinutes: number;
   featured?: boolean | null;
+  /**
+   * For comparison guides this is the introduction, including the opening heading.
+   */
   content: {
     root: {
       type: string;
@@ -347,12 +352,85 @@ export interface Article {
     [k: string]: unknown;
   };
   /**
+   * Edit the opening copy in Content above. Manage individual listings, placement dates and paid visibility in Content → Guide providers.
+   */
+  arrival?: {
+    /**
+     * Leave blank to keep the original photograph.
+     */
+    hero?: (number | null) | Media;
+    glossaryLabel: string;
+    glossaryTitle: string;
+    words: {
+      finnish: string;
+      english: string;
+      id?: string | null;
+    }[];
+    providersTitle: string;
+    /**
+     * Unpaid and sponsored labels appear automatically.
+     */
+    providersIntro: string;
+    checkedAt?: string | null;
+    calculatorTitle: string;
+    requestTitle: string;
+    /**
+     * Appears after the details supplied by the visitor. Separate paragraphs with a blank line.
+     */
+    requestText: string;
+    checksTitle: string;
+    questions: {
+      question: string;
+      answer: {
+        root: {
+          type: string;
+          children: {
+            type: any;
+            version: number;
+            [k: string]: unknown;
+          }[];
+          direction: ('ltr' | 'rtl') | null;
+          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+          indent: number;
+          version: number;
+        };
+        [k: string]: unknown;
+      };
+      id?: string | null;
+    }[];
+    nextTitle: string;
+    links: {
+      label: string;
+      href: string;
+      id?: string | null;
+    }[];
+  };
+  /**
    * Original URL retained for migration provenance.
    */
   sourceUrl?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -455,23 +533,49 @@ export interface BusinessSubmission {
   createdAt: string;
 }
 /**
+ * One listing per provider and guide. Save a draft and choose Preview to check a date before publishing. Sponsored listings appear separately, only during their booked dates. Draft changes leave the last published version in place.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "guide-providers".
  */
-export interface Media {
+export interface GuideProvider {
   id: number;
-  alt: string;
+  guide: number | Article;
+  name: string;
+  focus: string;
+  description: string;
+  ask: string;
+  url: string;
+  buttonLabel: string;
+  detailsUrl?: string | null;
+  /**
+   * Only choose sponsored for agreed paid placements. Expired listings stay hidden.
+   */
+  placement: 'editorial' | 'sponsored';
+  /**
+   * Helsinki time, inclusive.
+   */
+  startsOn?: string | null;
+  /**
+   * Visible through this day in Helsinki.
+   */
+  endsOn?: string | null;
+  /**
+   * Lower numbers come first within each section. Ties use alphabetical order.
+   */
+  position: number;
+  /**
+   * Tick and publish to hide this listing without losing the booking.
+   */
+  paused?: boolean | null;
+  displayState?: string | null;
+  /**
+   * For the editorial team only. Record the booking reference or renewal reminder here.
+   */
+  internalNotes?: string | null;
   updatedAt: string;
   createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Original Expats.fi reporting and explainers. Keep the source list and checked date current.
@@ -946,6 +1050,10 @@ export interface PayloadLockedDocument {
         value: number | Article;
       } | null)
     | ({
+        relationTo: 'guide-providers';
+        value: number | GuideProvider;
+      } | null)
+    | ({
         relationTo: 'news-stories';
         value: number | NewsStory;
       } | null)
@@ -1133,7 +1241,67 @@ export interface ArticlesSelect<T extends boolean = true> {
   readingMinutes?: T;
   featured?: T;
   content?: T;
+  arrival?:
+    | T
+    | {
+        hero?: T;
+        glossaryLabel?: T;
+        glossaryTitle?: T;
+        words?:
+          | T
+          | {
+              finnish?: T;
+              english?: T;
+              id?: T;
+            };
+        providersTitle?: T;
+        providersIntro?: T;
+        checkedAt?: T;
+        calculatorTitle?: T;
+        requestTitle?: T;
+        requestText?: T;
+        checksTitle?: T;
+        questions?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
+        nextTitle?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+      };
   sourceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guide-providers_select".
+ */
+export interface GuideProvidersSelect<T extends boolean = true> {
+  guide?: T;
+  name?: T;
+  focus?: T;
+  description?: T;
+  ask?: T;
+  url?: T;
+  buttonLabel?: T;
+  detailsUrl?: T;
+  placement?: T;
+  startsOn?: T;
+  endsOn?: T;
+  position?: T;
+  paused?: T;
+  displayState?: T;
+  internalNotes?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

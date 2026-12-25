@@ -1,4 +1,5 @@
-import { datesInText } from '@/lib/display-date'
+import { newsArchive } from '@/lib/news-archive'
+import { datesInText, displayDate } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -24,8 +25,7 @@ const categories = ['Helsinki', 'Finland', 'Work & money', 'Life admin', 'Cultur
 export default async function NewsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category = '' } = await searchParams
   const stories = await getNewsStories({ category: category || undefined })
-  const featured = stories.find((story) => story.featured) || stories[0]
-  const latest = stories.filter((story) => story.id !== featured?.id)
+  const { featured, latest, months } = newsArchive(stories)
   const featuredImage = featured ? getNewsImage(featured.slug) : null
 
   return (
@@ -64,7 +64,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
           <article className="news-lead">
             {featuredImage && <Link className="news-lead__image" href={`/news/${featured.slug}/`} aria-label={`Read ${featured.title}`}><Image src={featuredImage.src} alt={featuredImage.alt} width={1600} height={900} sizes="(max-width: 760px) 100vw, 42vw" /><span aria-hidden="true">FI News</span></Link>}
             <div className="news-lead__copy">
-              <div className="news-lead__meta"><span>{featured.category}</span><span>{featured.readingMinutes} min read</span></div>
+              <div className="news-lead__meta"><span>{featured.category}</span><time dateTime={featured.publishedAt}>{displayDate(featured.publishedAt)}</time><span>{featured.readingMinutes} min read</span></div>
               <h2><Link href={`/news/${featured.slug}/`}>{datesInText(featured.title)}</Link></h2>
               <p>{datesInText(featured.standfirst)}</p>
               <Link className="news-lead__link" href={`/news/${featured.slug}/`}>Get the full story <span aria-hidden="true">→</span></Link>
@@ -77,8 +77,29 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
 
       {latest.length > 0 && (
         <section className="shell news-latest section" aria-labelledby="latest-news-heading">
-          <div className="section-heading"><div><p className="eyebrow">The latest</p><h2 id="latest-news-heading">Worth knowing about</h2></div><p>Not every headline needs a panic. These are the ones worth a proper read.</p></div>
+          <div className="section-heading"><div><p className="eyebrow">The latest</p><h2 id="latest-news-heading">Worth knowing about</h2></div>{months.length > 0 && <p><a className="text-link" href="#earlier-news">Browse earlier stories by month ↓</a></p>}</div>
           <div className="news-grid">{latest.map((story) => <NewsCard key={story.id} story={story} />)}</div>
+        </section>
+      )}
+
+      {months.length > 0 && (
+        <section className="shell news-archive" id="earlier-news" aria-labelledby="archive-title">
+          <h2 id="archive-title">Earlier stories by month</h2>
+          <p>These reports reflect what was known on the publication date. Check the linked sources for current deadlines and prices.</p>
+          {months.map(([month, group], i) => (
+            <details key={month} open={i === 0}>
+              <summary>{month} <span>{group.length} {group.length === 1 ? 'story' : 'stories'}</span></summary>
+              <ul>
+                {group.map(story => (
+                  <li key={story.id}>
+                    <time dateTime={story.publishedAt}>{displayDate(story.publishedAt)}</time>
+                    <Link prefetch={false} href={`/news/${story.slug}/`}>{datesInText(story.title)}</Link>
+                    <span>{story.category}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
         </section>
       )}
 

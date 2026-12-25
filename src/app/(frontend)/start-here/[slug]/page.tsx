@@ -60,6 +60,7 @@ export default async function SettlingGuidePage({ params }: { params: Promise<{ 
       ) : slug === budgetGuide.slug ? (
         <>
           <MovingBudget />
+          <p>Get figures for the calculator. <Link className="text-link" href="/resources/guide-moving-to-finland-international-movers/">Compare moving quotes</Link> · <Link className="text-link" href="/resources/guide-housing-furnished-apartments-in-finland/">Price your first month in Helsinki</Link></p>
           <p><Link className="text-link" href="/start-here/cost-of-living-in-finland/#calculator">Compare monthly living costs with your take-home pay →</Link></p>
         </>
       ) : slug === beforeMoveGuide.slug ? (

@@ -41,4 +41,14 @@ Do not add names, email addresses, phone numbers, search terms, free-text fields
 - checklist_started, checklist_resumed and checklist_completed describe progress. The browser stores task selections locally.
 - official_source_clicked identifies the resource guide slug for its primary source action.
 - web_vital records LCP and INP in milliseconds and CLS multiplied by 1,000. Compare distributions by section after sufficient real traffic.
-- With analytics consent the directory counts contact and website clicks for published listings linked to a submission. The submitting member can see the totals. Counts can include repeat clicks and exclude visitors using essential storage only. Do not use them to calculate charges or claim confirmed leads.
+- With analytics consent the directory counts contact and website clicks for all published listings. Members can see totals for their own submissions. The browser ignores repeated clicks on the same listing, action and position within 1.5 seconds. Totals can still include repeat visits and exclude visitors using essential storage only. Keep map actions separate.
+
+## Moving and furnished accommodation guides
+
+With analytics consent, `provider_opened` records the public provider name, guide type and placement (editorial or sponsored) when a reader follows a provider link. Compare these clicks with visits to the corresponding guide. The separate `quote_request_copy_clicked` and `quote_request_download` events record button clicks by guide type. They do not measure successful delivery. The tools process quote values and message contents in the browser and omit them from event parameters.
+
+Use these counts to assess interest. A click does not establish a booking, a confirmed lead or a basis for billing.
+
+The local provider report groups clicks by Helsinki calendar day, guide ID, provider ID, placement and link type. No visitor identifier, link URL, contact field or quote amount is stored in this table. It counts only active published listings on their assigned published guide and ignores rapid repeat clicks on the same link. Exports require an authenticated editorial account. A deleted listing or article loses its totals. Use pause for campaigns that may be renewed.
+
+Development builds leave external analytics scripts disabled. The same-origin aggregate endpoints are available locally for consent testing.

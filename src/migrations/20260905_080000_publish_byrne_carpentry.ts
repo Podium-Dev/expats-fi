@@ -5,12 +5,19 @@ import { businessDrafts } from '../data/business-drafts'
 
 const slug = 'byrne-carpentry'
 
-export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+export async function up(args: MigrateUpArgs): Promise<void> {
+  await createByrneFields(args)
+  await importByrne(args)
+}
+
+export async function createByrneFields({ db }: MigrateUpArgs) {
   await db.execute(sql`
     ALTER TABLE "businesses" ALTER COLUMN "website" DROP NOT NULL;
     ALTER TABLE "businesses" ADD COLUMN IF NOT EXISTS "email" varchar;
   `)
+}
 
+export async function importByrne({ payload, req }: MigrateUpArgs) {
   const business = businessDrafts.find((candidate) => candidate.slug === slug)
   if (!business) throw new Error('Byrne Carpentry business profile is missing')
 

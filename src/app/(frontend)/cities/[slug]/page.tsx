@@ -44,7 +44,10 @@ export default async function City(props: Props) {
       <div className="quick-links">
         <Link href="/start-here/first-90-days-in-finland/#checklist">Arrival checklist</Link>
         <Link href="/housing/">Renting a home</Link>
+        {c.slug === 'helsinki' && <Link href="/resources/guide-housing-furnished-apartments-in-finland/">Furnished stays</Link>}
+        <Link href="/resources/guide-moving-to-finland-international-movers/">Compare movers</Link>
         {c.slug === 'helsinki' && <Link href="/areas/">Neighbourhoods</Link>}
+        {c.slug === 'helsinki' && <Link href="/family/schooling-in-helsinki/">English-language schools</Link>}
         <Link href="/learn-finnish/">Learn Finnish</Link>
       </div>
     </main>

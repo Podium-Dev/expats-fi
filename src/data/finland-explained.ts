@@ -73,7 +73,7 @@ export const finlandExplainedGuides: EditorialGuide[] = [
     ],
     resources: [
       { title: 'Main outlines of Finnish history', description: 'A broad chronological account from the Swedish period through independence and the modern republic.', url: 'https://finland.fi/life-society/main-outlines-of-finnish-history/', source: 'ThisisFINLAND' },
-      { title: 'How Finland became Finland', description: 'An illustrated overview of the institutions, reforms and social changes behind modern Finland.', url: 'https://toolbox.finland.fi/life-society/how-finland-became-finland-the-development-story-of-a-nordic-country/attachment/howfinbecamefin_digital/', source: 'Finland Toolbox' },
+      { title: 'How Finland became Finland', description: 'An illustrated overview of the institutions, reforms and social changes behind modern Finland.', url: 'https://toolbox.finland.fi/wp-content/uploads/sites/2/2022/10/howfinbecamefin_digital.pdf', source: 'Finland Toolbox' },
       { title: 'The S\u00e1mi Parliament', description: 'The official representative body explains S\u00e1mi self-government, languages, culture and rights in Finland.', url: 'https://samediggi.fi/en/the-sami-parliament/', source: 'S\u00e1mi Parliament of Finland' },
       { title: 'Nationally significant archaeological sites', description: 'The Finnish Heritage Agency\u2019s introduction to important archaeological heritage across mainland Finland.', url: 'https://www.museovirasto.fi/en/cultural-environment/archaeological-cultural-heritage/nationally-significant-archaeological-sites-vark', source: 'Finnish Heritage Agency' },
     ],

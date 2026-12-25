@@ -30,8 +30,9 @@ export default function PrivacyPage() {
 
           <section>
             <h2>What we collect</h2>
-            <p>An optional contributor introduction appears on your non-anonymous discussion posts until you remove it. The optional arrival checklist stores your selected route and progress in this browser. Use Clear progress to remove it. Friday briefing and monthly email preferences are separate and can be changed in your account.</p>
-            <p>When you open the business map, your browser requests map tiles from OpenStreetMap. With analytics enabled, we count contact and website clicks for listings. Owners see aggregate counts only.</p>
+            <p>An optional contributor introduction appears on your non-anonymous discussion posts until you remove it. The optional arrival checklist stores your selected route and progress in this browser. Use Clear progress to remove it. Lost in the Aisles stores the ingredients you add to your shopping list in this browser. Use Clear list to remove them. Friday briefing and monthly email preferences are separate and can be changed in your account.</p>
+            <p>Interactive maps request tiles from OpenStreetMap. City guides and activity lists load their maps as you scroll near them. The business directory, embassy directory and individual event pages wait until you open the map. With analytics enabled, we count contact and website clicks for listings. Owners see aggregate counts only.</p>
+              <p>With analytics enabled, the comparison guides also count clicks on provider links. We group these by day, guide, provider, link type and paid or unpaid placement. These totals do not include your contact details, quote values, inventory or enquiry text. The comparison and enquiry tools work without analytics.</p>
             <ul>
               <li><strong>Account information:</strong> your name, email address, sign-in provider and securely hashed password information or Google account identifier.</li>
               <li><strong>Optional profile choices:</strong> city, languages, arrival stage, interests, email preferences and saved guides or businesses.</li>

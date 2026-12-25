@@ -1,6 +1,7 @@
 import { datesInText, eventDates } from '@/lib/display-date'
 import { cities } from '@/data/cities'
 import { normalizeSearch, relevance, shortcutFor, shortcuts } from '@/lib/discovery'
+import { familyGuides } from '@/data/family'
 import { housingGuides } from '@/data/housing'
 import { settlingGuides } from '@/data/settling'
 import { SearchMetrics } from '@/components/SearchMetrics'
@@ -44,6 +45,9 @@ type ResultGroup = {
 }
 
 const hubs = [
+  { title: 'Compare services in Finland', description: 'Compare prices for moving, a furnished stay, employer relocation and bookkeeping.', href: '/compare/', keywords: 'quotes providers comparisons' },
+  { title: 'Sponsor a guide', description: 'See how a paid placement works and what we report.', href: '/partners/', keywords: 'sponsorship advertising sponsored listings' },
+  { title: 'Lost in the Aisles', description: 'Look up Finnish labels and make a bilingual shopping list.', href: '/lost-in-the-aisles/', keywords: 'ingredients supermarket groceries fish meat potatoes flour dairy' },
   {
     title: 'Start here',
     description: 'Your first 90 days, registrations and what to sort in what order.',
@@ -221,9 +225,9 @@ function ResultSection({ group }: { group: ResultGroup }) {
   )
 }
 
-export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const { q = '' } = await searchParams
-  const query = q.trim().slice(0, 100)
+  const query = (Array.isArray(q) ? q[0] || '' : q).trim().slice(0, 100)
   const phrase = normalizeSearch(query)
   const encodedQuery = encodeURIComponent(query)
 
@@ -283,7 +287,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   const [articles, newsStories, businesses, events, embassies, communityPosts] = await Promise.all([
     getArticles({ limit: 250 }),
-    getNewsStories({ limit: 100 }),
+    getNewsStories(),
     getBusinesses({ limit: 100 }),
     getEvents({ upcoming: true }),
     getEmbassies(),
@@ -355,7 +359,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     }))
   const businessResults: SearchResult[] = businesses
     .filter((business) =>
-      matches(query, business.name, business.summary, ...labels(business.categories), ...labels(business.locations)),
+      matches(query, business.name, business.summary, ...labels(business.categories), ...labels(business.locations)) ||
+      (phrase === 'mover' && labels(business.categories).includes('Moving & delivery')),
     )
     .map((business) => ({
       href: `/businesses/${business.slug}/`,
@@ -438,10 +443,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   for (const [base, guides] of [
     ['housing', housingGuides],
+    ['family', familyGuides],
     ['start-here', settlingGuides],
   ] as const) {
     for (const guide of guides) {
-      if (matches(query, guide.title, guide.summary, ...guide.keyFacts, ...(guide.tags || []))) {
+      if (matches(query, guide.title, guide.summary, ...guide.keyFacts, ...('tags' in guide ? guide.tags || [] : []))) {
         guideResults.push({
           title: guide.title,
           description: guide.summary,
@@ -493,7 +499,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   ]
   const score = (r: SearchResult) => relevance(query, r.title, r.description + ' ' + r.label)
   for (const group of groups) group.results.sort((a, b) => score(b) - score(a))
-  const shortcut = shortcutFor(query)
+  const shortcut = shortcutFor(query, new Set(articles.map((a) => a.slug)))
   const best = shortcut
     ? { title: shortcut[1], href: shortcut[2] }
     : groups.flatMap((g) => g.results).sort((a, b) => score(b) - score(a))[0]
@@ -510,7 +516,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <h1>Results for “{query}”</h1>
             <p>
               {totalResults
-                ? `${totalResults} useful matches from across the site.`
+                ? `${totalResults} useful ${totalResults === 1 ? 'match' : 'matches'} from across the site.`
                 : 'No exact match yet. Try a broader word or use one of the routes below.'}
             </p>
           </div>
@@ -536,6 +542,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <h2>
               <Link href={best.href}>{datesInText(best.title)} →</Link>
             </h2>
+            {best.href.includes('international-movers') && phrase === 'mover' && (
+              <p>Moving within Finland? <Link href="/businesses/?category=Moving%20%26%20delivery#business-directory">Find local moving and delivery services →</Link></p>
+            )}
             {best.href.includes('teeth-cleaning') && (
               <p>This guide covers dental costs. Ask providers directly about appointments in English.</p>
             )}

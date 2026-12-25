@@ -1,3 +1,4 @@
+import { hslJourneyPlanner } from '@/lib/helsinki-transport'
 import { datesInText, eventDates } from '@/lib/display-date'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -52,7 +53,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           <h2>Why it’s worth going</h2>
           {event.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {event.programmeLinks?.map(({ title, url }) => <p key={url}><a className="text-link" href={url}>{title} ↗</a></p>)}
-          <div className="event-detail__transport"><p className="eyebrow">Getting there</p><h2>Choose your route</h2><div>{event.transport.map((option) => <section key={option.mode}><strong>{option.mode}</strong><p>{option.advice}</p></section>)}</div><a className="text-link" href="https://www.hsl.fi/en/journey-planner" target="_blank" rel="noreferrer">Open the HSL Journey Planner <span aria-hidden="true">↗</span></a></div>
+          <div className="event-detail__transport"><p className="eyebrow">Getting there</p><h2>Choose your route</h2><div>{event.transport.map((option) => <section key={option.mode}><strong>{option.mode}</strong><p>{option.advice}</p></section>)}</div><a className="text-link" href={hslJourneyPlanner} target="_blank" rel="noreferrer">Open the HSL Journey Planner <span aria-hidden="true">↗</span></a></div>
         </article>
         <aside className="event-detail__aside">
           <EventLocationMap event={event} />

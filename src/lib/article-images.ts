@@ -1,6 +1,18 @@
 export type ArticleImage = { src: string; alt: string; credit?: string; creditUrl?: string }
 
 export const articleImages: Record<string, ArticleImage> = {
+  'guide-moving-to-finland-relocation-services': {
+    src: '/images/heroes/moving-relocation.webp', alt: '',
+  },
+  'english-speaking-accountants-finland': {
+    src: '/images/heroes/work-money-financial-planning.webp', alt: 'Reviewing a report beside a laptop and a cup of coffee',
+  },
+  'guide-moving-to-finland-international-movers': {
+    src: '/images/heroes/housing-running-home.jpg', alt: 'Two people checking a tablet among packed moving boxes',
+  },
+  'guide-housing-furnished-apartments-in-finland': {
+    src: '/images/heroes/housing-helsinki-apartments.webp', alt: 'A Helsinki apartment building with glazed balconies and a green courtyard',
+  },
   'fishing-licence-finland': {
     src: '/images/heroes/fishing-licence-finland.avif',
     alt: 'A fishing rod held above a calm lake beneath a cloudy sky',

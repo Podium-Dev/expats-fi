@@ -1,3 +1,5 @@
+import { activeListings,guideSlugs } from './guide-listings'
+import type { NewsSummary } from './news-archive'
 import { displayDate } from './display-date'
 import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
@@ -61,6 +63,7 @@ function withRefreshedBusinessProfile(business: Business): Business {
     featured: 'featured' in refreshed ? Boolean(refreshed.featured) : Boolean(business.featured),
     imageAlt: refreshed.imageAlt,
     imagePath: refreshed.imagePath,
+    languages: business.languages || ('languages' in refreshed ? refreshed.languages : undefined),
     instagram: refreshed.instagram ?? business.instagram,
     instagramHandle: refreshed.instagramHandle ?? business.instagramHandle,
     locations: refreshed.locations.map((label) => ({ label })),
@@ -73,10 +76,10 @@ function withRefreshedBusinessProfile(business: Business): Business {
   }
 }
 
-// The job-search page includes a dated editorial section outside the CMS.
+// Include dated editorial additions outside the CMS in metadata and sitemaps.
 function withGuideUpdate(article: Article): Article {
-  const updatedAt = '2026-12-15T00:00:00.000Z'
-  return article.slug === 'guide-employment-finding-work' && Date.parse(article.updatedAt) < Date.parse(updatedAt)
+  const updatedAt = article.slug === 'guide-employment-finding-work' ? '2026-12-15T00:00:00.000Z' : null
+  return updatedAt && Date.parse(article.updatedAt) < Date.parse(updatedAt)
     ? { ...article, updatedAt }
     : article
 }
@@ -119,6 +122,32 @@ export async function getArticles({
   return result.docs.map(withGuideUpdate)
 }
 
+export async function getComparisonGuides() {
+  const payload = await getPayload({ config })
+  const slugs = Object.values(guideSlugs)
+  const { docs } = await payload.find({
+    collection: 'articles', depth: 1, draft: false, overrideAccess: false, pagination: false,
+    where: { slug: { in: slugs } },
+    select: { title: true, description: true, slug: true, arrival: { hero: true, checkedAt: true } },
+  })
+  return docs.sort((a,b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug))
+}
+
+// The collection is private. Read published rows server-side and never load commercial notes.
+export async function getGuideProviders(articleId: number) {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'guide-providers',
+    depth: 0,
+    draft: false,
+    pagination: false,
+    overrideAccess: true,
+    select: { internalNotes: false },
+    where: { and: [{ guide: { equals: articleId } }, { _status: { equals: 'published' } }] },
+  })
+  return activeListings(docs)
+}
+
 export async function getArticle(slug: string): Promise<Article | null> {
   const payload = await getPayload({ config })
   const result = await payload.find({
@@ -134,12 +163,12 @@ export async function getArticle(slug: string): Promise<Article | null> {
 export async function getNewsStories({
   category,
   featured,
-  limit = 100,
+  limit = 0,
 }: {
   category?: string
   featured?: boolean
   limit?: number
-} = {}): Promise<NewsStory[]> {
+} = {}): Promise<NewsSummary[]> {
   const payload = await getPayload({ config })
   const and: Where[] = [{ status: { equals: 'published' } }]
   if (category) and.push({ category: { equals: category } })
@@ -147,11 +176,15 @@ export async function getNewsStories({
 
   const result = await payload.find({
     collection: 'news-stories',
-    depth: 1,
+    depth: 0,
+    select: {
+      title: true, slug: true, standfirst: true, category: true, practicalSummary: true,
+      publishedAt: true, readingMinutes: true, featured: true, updatedAt: true,
+    },
     limit,
     overrideAccess: false,
     pagination: false,
-    sort: '-publishedAt',
+    sort: ['-publishedAt', '-id'],
     where: { and },
   })
   return result.docs

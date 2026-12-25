@@ -3,73 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { embassyLocations } from '@/data/embassy-locations'
-import { representationLabels } from '@/lib/embassies'
+import { addMapTiles, MapUnavailable } from './MapAvailability'
+import { embassyBase, representationLabels } from '@/lib/embassies'
 import type { Embassy } from '@/payload-types'
 
 import { EmbassyCard } from './EmbassyCard'
 
 type DirectoryView = 'list' | 'map'
-
-type MapInstance = {
-  addControl: (control: unknown, position?: string) => void
-  fitBounds: (bounds: BoundsInstance, options?: Record<string, unknown>) => void
-  jumpTo: (options: Record<string, unknown>) => void
-  remove: () => void
-}
-
-type BoundsInstance = { extend: (coordinates: [number, number]) => BoundsInstance }
-
-type MapLibreRuntime = {
-  Map: new (options: Record<string, unknown>) => MapInstance
-  NavigationControl: new (options?: Record<string, unknown>) => unknown
-  LngLatBounds: new () => BoundsInstance
-  Marker: new (options?: Record<string, unknown>) => {
-    setLngLat: (coordinates: [number, number]) => {
-      setPopup: (popup: unknown) => { addTo: (map: MapInstance) => void }
-    }
-  }
-  Popup: new (options?: Record<string, unknown>) => {
-    setDOMContent: (content: HTMLElement) => unknown
-  }
-}
-
-declare global {
-  interface Window { maplibregl?: MapLibreRuntime }
-}
-
-const mapLibreVersion = '5.12.0'
-
-async function loadMapLibre(): Promise<MapLibreRuntime> {
-  if (window.maplibregl) return window.maplibregl
-
-  if (!document.querySelector('link[data-maplibre]')) {
-    const styles = document.createElement('link')
-    styles.rel = 'stylesheet'
-    styles.href = `https://cdn.jsdelivr.net/npm/maplibre-gl@${mapLibreVersion}/dist/maplibre-gl.css`
-    styles.dataset.maplibre = 'true'
-    document.head.append(styles)
-  }
-
-  await new Promise<void>((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>('script[data-maplibre]')
-    if (existing) {
-      existing.addEventListener('load', () => resolve(), { once: true })
-      existing.addEventListener('error', () => reject(new Error('Map runtime failed to load')), { once: true })
-      return
-    }
-
-    const script = document.createElement('script')
-    script.src = `https://cdn.jsdelivr.net/npm/maplibre-gl@${mapLibreVersion}/dist/maplibre-gl.js`
-    script.defer = true
-    script.dataset.maplibre = 'true'
-    script.addEventListener('load', () => resolve(), { once: true })
-    script.addEventListener('error', () => reject(new Error('Map runtime failed to load')), { once: true })
-    document.head.append(script)
-  })
-
-  if (!window.maplibregl) throw new Error('Map runtime is unavailable')
-  return window.maplibregl
-}
 
 export function EmbassyDirectoryView({
   embassies,
@@ -78,9 +18,9 @@ export function EmbassyDirectoryView({
   embassies: Embassy[]
   initialView: DirectoryView
 }) {
-  const [page,setPage]=useState(0)
-  const [letter,setLetter]=useState('')
-  const filtered=embassies.filter(e=>e.country.startsWith(letter))
+  const [page, setPage] = useState(0)
+  const [letter, setLetter] = useState('')
+  const filtered = embassies.filter((e) => e.country.startsWith(letter))
   const [view, setView] = useState<DirectoryView>(initialView)
   const mappedEmbassies = useMemo(
     () => embassies.filter((embassy) => embassyLocations[embassy.countryCode]),
@@ -98,14 +38,26 @@ export function EmbassyDirectoryView({
     window.history.replaceState({}, '', url)
   }
 
+  const viewField =
+    view === 'map' ? <input form="mission-filters" type="hidden" name="view" value="map" /> : null
   if (!embassies.length) {
-    return <div className="empty-state"><h2>No countries match those filters</h2><p>Try a country name, capital, or remove one of the filters.</p></div>
+    return (
+      <div className="empty-state">
+        {viewField}
+        <h2>No countries match those filters</h2>
+        <p>Try a country name, capital, or remove one of the filters.</p>
+      </div>
+    )
   }
 
   return (
     <>
+      {viewField}
       <div className="directory-toolbar">
-        <p role="status" className="results-note">{view==="list"?filtered.length:embassies.length} {(view==='list'?filtered.length:embassies.length) === 1 ? 'country' : 'countries'} found</p>
+        <p role="status" className="results-note">
+          {view === 'list' ? filtered.length : embassies.length}{' '}
+          {(view === 'list' ? filtered.length : embassies.length) === 1 ? 'country' : 'countries'} found
+        </p>
         <div className="view-toggle" role="group" aria-label="Directory view">
           <button type="button" aria-pressed={view === 'list'} onClick={() => changeView('list')}>
             <ListIcon /> List
@@ -117,12 +69,56 @@ export function EmbassyDirectoryView({
       </div>
       {view === 'list' ? (
         <>
-        {embassies.length>18 && <nav className="quick-links" aria-label="Countries by initial">{['',...new Set(embassies.map(e=>e.country[0]))].map(l=><button type="button" aria-pressed={l===letter} key={l} onClick={()=>{setLetter(l);setPage(0)}}>{l||'All'}</button>)}</nav>}
-        <div className="embassy-grid">
-          {filtered.slice(page*18,page*18+18).map((embassy) => <EmbassyCard embassy={embassy} key={embassy.id} />)}
-        </div>
-        {filtered.length>18 && <nav className="quick-links" aria-label="Directory pages">{Array.from({length:Math.ceil(filtered.length/18)},(_,i)=><button key={i} aria-current={page===i?'page':undefined} onClick={()=>{setPage(i);document.getElementById('missions')?.scrollIntoView()}}>{i+1}</button>)}</nav>}
-        {embassies.length>18 && <details className="action-panel"><summary>All country links</summary><div className="quick-links">{embassies.map(e=><a href={'/embassies/'+e.slug+'/'} key={e.slug}>{e.country}</a>)}</div></details>}
+          {embassies.length > 18 && (
+            <nav className="quick-links" aria-label="Countries by initial">
+              {['', ...new Set(embassies.map((e) => e.country[0]))].map((l) => (
+                <button
+                  type="button"
+                  aria-pressed={l === letter}
+                  key={l}
+                  onClick={() => {
+                    setLetter(l)
+                    setPage(0)
+                  }}
+                >
+                  {l || 'All'}
+                </button>
+              ))}
+            </nav>
+          )}
+          <div className="embassy-grid">
+            {filtered.slice(page * 18, page * 18 + 18).map((embassy) => (
+              <EmbassyCard embassy={embassy} key={embassy.id} />
+            ))}
+          </div>
+          {filtered.length > 18 && (
+            <nav className="quick-links" aria-label="Directory pages">
+              {Array.from({ length: Math.ceil(filtered.length / 18) }, (_, i) => (
+                <button
+                  key={i}
+                  aria-current={page === i ? 'page' : undefined}
+                  onClick={() => {
+                    setPage(i)
+                    document.getElementById('missions')?.scrollIntoView()
+                  }}
+                >
+                  {i + 1}
+                </button>
+              ))}
+            </nav>
+          )}
+          {embassies.length > 18 && (
+            <details className="action-panel">
+              <summary>All country links</summary>
+              <div className="quick-links">
+                {embassies.map((e) => (
+                  <a href={'/embassies/' + e.slug + '/'} key={e.slug}>
+                    {e.country}
+                  </a>
+                ))}
+              </div>
+            </details>
+          )}
         </>
       ) : (
         <EmbassyMap embassies={mappedEmbassies} approximateCount={approximateCount} />
@@ -131,163 +127,152 @@ export function EmbassyDirectoryView({
   )
 }
 
-function EmbassyMap({
-  embassies,
-  approximateCount,
-}: {
-  embassies: Embassy[]
-  approximateCount: number
-}) {
+function EmbassyMap({ embassies, approximateCount }: { embassies: Embassy[]; approximateCount: number }) {
   const mapContainerRef = useRef<HTMLDivElement>(null)
   const [mapError, setMapError] = useState(false)
 
   useEffect(() => {
-    if (!mapContainerRef.current || !embassies.length) return
-
+    if (mapError || !mapContainerRef.current || !embassies.length) return
     let disposed = false
-    let mapInstance: MapInstance | undefined
+    let map: import('leaflet').Map | undefined
+    const fail = () => {
+      if (!disposed) setMapError(true)
+    }
 
     async function initialiseMap() {
-      try {
-        const maplibre = await loadMapLibre()
-        if (disposed || !mapContainerRef.current) return
+      const L = await import('leaflet')
+      if (disposed || !mapContainerRef.current) return
+      const canvas = L.map(mapContainerRef.current, { scrollWheelZoom: false })
+      map = canvas
+      addMapTiles(L, canvas, fail)
+      const bounds = L.latLngBounds([])
+      const groups = new Map<string, Embassy[]>()
+      for (const embassy of embassies) {
+        const { lat, lng } = embassyLocations[embassy.countryCode]
+        const key = lat.toFixed(5) + ',' + lng.toFixed(5)
+        const group = groups.get(key) || []
+        group.push(embassy)
+        groups.set(key, group)
+      }
 
-        mapInstance = new maplibre.Map({
-          container: mapContainerRef.current,
-          style: {
-            version: 8,
-            sources: {
-              openStreetMap: {
-                type: 'raster',
-                tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-                tileSize: 256,
-                attribution: '© OpenStreetMap contributors',
-              },
-            },
-            layers: [{ id: 'openStreetMap', type: 'raster', source: 'openStreetMap' }],
-          },
-          center: [18, 56],
-          zoom: 2.1,
-          maxZoom: 18,
-          cooperativeGestures: true,
-        })
-        mapInstance.addControl(new maplibre.NavigationControl({ showCompass: false }), 'top-right')
-
-        const bounds = new maplibre.LngLatBounds()
-        const coordinateGroups = new Map<string, number>()
-
-        embassies.forEach((embassy) => {
-          const location = embassyLocations[embassy.countryCode]
-          const key = `${location.lat.toFixed(5)}:${location.lng.toFixed(5)}`
-          const offsetIndex = coordinateGroups.get(key) || 0
-          coordinateGroups.set(key, offsetIndex + 1)
-
-          const markerButton = document.createElement('button')
-          markerButton.type = 'button'
-          markerButton.className = `embassy-map-marker${location.precision === 'city' ? ' embassy-map-marker--approximate' : ''}`
-          markerButton.setAttribute('aria-label', `Open ${embassy.country} representation details`)
-          markerButton.title = `${embassy.country}, ${embassy.city}, ${embassy.hostCountry}`
-
+      for (const group of groups.values()) {
+        const first = group[0]
+        const { lat, lng, precision } = embassyLocations[first.countryCode]
+        const pin = document.createElement('span')
+        pin.className =
+          'embassy-map-marker' + (precision === 'city' ? ' embassy-map-marker--approximate' : '')
+        pin.setAttribute('aria-hidden', 'true')
+        if (group.length > 1) {
+          pin.textContent = String(group.length)
+        } else {
           const flag = document.createElement('span')
-          flag.className = `fi fi-${embassy.countryCode.toLowerCase()}`
-          flag.setAttribute('aria-hidden', 'true')
-          markerButton.append(flag)
-
-          const popupContent = document.createElement('article')
-          popupContent.className = 'embassy-map-popup'
-
+          flag.className = 'fi fi-' + first.countryCode.toLowerCase()
+          pin.append(flag)
+        }
+        const title = group.map((e) => e.country).join(', ') + ' in ' + embassyBase(first)
+        const marker = L.marker([lat, lng], {
+          title,
+          riseOnHover: true,
+          icon: L.divIcon({
+            html: pin,
+            className: 'embassy-pin',
+            iconSize: [44, 34],
+            iconAnchor: [22, 34],
+            popupAnchor: [0, -34],
+          }),
+        })
+        const popup = document.createElement('div')
+        for (const embassy of group) {
+          const item = document.createElement('article')
+          item.className = 'embassy-map-popup'
           const heading = document.createElement('strong')
           heading.textContent = embassy.country
-          popupContent.append(heading)
-
           const type = document.createElement('span')
           type.textContent = representationLabels[embassy.representationType]
-          popupContent.append(type)
-
+          item.append(heading, type)
           if (embassy.address) {
             const address = document.createElement('p')
             address.textContent = embassy.address
-            popupContent.append(address)
+            item.append(address)
           }
-
-          if (location.precision === 'city') {
+          if (embassyLocations[embassy.countryCode].precision === 'city') {
             const accuracy = document.createElement('small')
-            accuracy.textContent = 'Approximate location. The published address could not be placed precisely.'
-            popupContent.append(accuracy)
+            accuracy.textContent = 'Approximate location. Check the address before visiting.'
+            item.append(accuracy)
           }
-
           const link = document.createElement('a')
-          link.href = `/embassies/${embassy.slug}/`
-          link.textContent = 'View representation →'
-          popupContent.append(link)
-
-          const angle = offsetIndex * 1.7
-          const radius = offsetIndex ? 13 + Math.floor(offsetIndex / 5) * 5 : 0
-          new maplibre.Marker({
-            element: markerButton,
-            anchor: 'bottom',
-            offset: [Math.cos(angle) * radius, Math.sin(angle) * radius],
-          })
-            .setLngLat([location.lng, location.lat])
-            .setPopup(new maplibre.Popup({ offset: 22, closeButton: true, maxWidth: '19rem' }).setDOMContent(popupContent))
-            .addTo(mapInstance!)
-
-          bounds.extend([location.lng, location.lat])
-        })
-
-        if (embassies.length === 1) {
-          const location = embassyLocations[embassies[0].countryCode]
-          mapInstance.jumpTo({ center: [location.lng, location.lat], zoom: location.precision === 'address' ? 13 : 9 })
-        } else {
-          mapInstance.fitBounds(bounds, { padding: 55, maxZoom: 11, duration: 0 })
+          link.href = '/embassies/' + embassy.slug + '/'
+          link.textContent = 'View ' + embassy.country + ' details →'
+          item.append(link)
+          popup.append(item)
         }
-      } catch {
-        if (!disposed) setMapError(true)
+        marker
+          .on('add', () => marker.getElement()?.setAttribute('aria-label', title))
+          .bindPopup(popup, { maxWidth: 215, maxHeight: 295 })
+          .addTo(canvas)
+        bounds.extend([lat, lng])
+      }
+      if (groups.size === 1) {
+        const { lat, lng, precision } = embassyLocations[embassies[0].countryCode]
+        canvas.setView([lat, lng], precision === 'city' ? 9 : 13)
+      } else {
+        canvas.fitBounds(bounds, { maxZoom: 12, padding: [32, 44], animate: false })
       }
     }
 
-    void initialiseMap()
+    void initialiseMap().catch(fail)
     return () => {
       disposed = true
-      mapInstance?.remove()
+      map?.remove()
     }
-  }, [embassies])
-
+  }, [embassies, mapError])
   if (!embassies.length) {
     return (
       <div className="map-empty-state">
         <MapIcon />
         <h2>No mappable offices match these filters</h2>
-        <p>These results are official fallback contacts without a published embassy address. Switch to list view for their details.</p>
+        <p>
+          Switch to list view for the contact details. We have no confirmed map location for these results.
+        </p>
       </div>
     )
   }
 
-  if (mapError) {
-    return (
-      <div className="map-empty-state" role="status">
-        <MapIcon />
-        <h2>The map could not load</h2>
-        <p>The full directory is still available in list view.</p>
-      </div>
-    )
-  }
+  if (mapError) return <MapUnavailable retry={() => setMapError(false)} />
 
   return (
     <div className="embassy-map-shell">
       <div className="embassy-map-meta">
-        <strong>{embassies.length} offices on the map</strong>
-        <span>Flags mark published office addresses{approximateCount ? `; ${approximateCount} ${approximateCount === 1 ? 'location is' : 'locations are'} approximate` : ''}.</span>
+        <strong>
+          {embassies.length} {embassies.length === 1 ? 'office' : 'offices'} on the map
+        </strong>
+        <span>
+          Numbers group offices at the same point.
+          {approximateCount ? ` Dashed markers show approximate locations (${approximateCount}).` : ''}
+        </span>
       </div>
-      <div className="embassy-map" ref={mapContainerRef} aria-label="Map of embassies and official representations" />
+      <div
+        className="embassy-map"
+        role="region"
+        ref={mapContainerRef}
+        aria-label="Map of embassies and official representations"
+      />
     </div>
   )
 }
 
 function ListIcon() {
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h2M8 5h9M3 10h2M8 10h9M3 15h2M8 15h9" /></svg>
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M3 5h2M8 5h9M3 10h2M8 10h9M3 15h2M8 15h9" />
+    </svg>
+  )
 }
 
 function MapIcon() {
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2.5 5 5-2 5 2 5-2v12l-5 2-5-2-5 2V5Zm5-2v12m5-10v12" /></svg>
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="m2.5 5 5-2 5 2 5-2v12l-5 2-5-2-5 2V5Zm5-2v12m5-10v12" />
+    </svg>
+  )
 }

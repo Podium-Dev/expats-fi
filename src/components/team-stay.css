@@ -1,0 +1,115 @@
+.team-stay {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--blue-pale);
+  border-radius: var(--radius-sm);
+  margin-block: 2rem;
+  color: var(--ink);
+  scroll-margin-top: 8rem;
+}
+.team-stay h2 {
+  margin-block: 0 1rem;
+}
+.team-stay p {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0.6rem 0;
+}
+.team-stay fieldset {
+  margin-block: 0.75rem;
+  min-width: 0;
+  border: 0;
+  border-block-start: 1px solid var(--line-strong);
+  padding: 0.5rem 0 0;
+}
+.team-stay legend {
+  font-weight: 730;
+  font-size: 1rem;
+  padding: 0 0.6rem 0 0;
+}
+.team-stay label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.team-stay input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  font-size: 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--muted);
+  padding: 0.5rem;
+}
+.team-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  gap: 0 1rem;
+}
+.team-stay .text-link {
+  padding: 0;
+  min-height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--blue-dark);
+  font-size: 0.94rem;
+}
+.team-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.team-result {
+  color: var(--ink);
+  background: var(--snow);
+  padding: 0.85rem 1rem;
+  margin-block: 1rem;
+  border-radius: 0.6rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.team-result > strong {
+  color: var(--blue-dark);
+  font-size: 1.2rem;
+}
+.team-stay summary {
+  font-weight: 700;
+  color: var(--blue-dark);
+  cursor: pointer;
+  padding-block: 0.75rem;
+}
+.team-stay details {
+  margin-bottom: 1.2rem;
+}
+.team-stay .button {
+  height: auto;
+  white-space: normal;
+  line-height: 1.35;
+  padding: 0.8rem 1.15rem;
+  max-width: 100%;
+  text-align: center;
+}
+.team-stay .button:disabled {
+  background: var(--line-strong);
+  color: var(--ink);
+  cursor: not-allowed;
+}
+.team-stay .button + p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+@media print {
+  .team-stay button {
+    display: none;
+  }
+}

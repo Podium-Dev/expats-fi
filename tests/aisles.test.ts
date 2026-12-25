@@ -70,3 +70,14 @@ test('the fish counter links regional searches to real species and covers every 
   for(const month of '123456789ABC')assert.ok(fish.some(x=>x.season.includes(month)))
   for(const dish of dishes)assert.ok(fish.some(x=>x.meals.includes(dish)))
 })
+
+import {listItems,shoppingText} from '../src/app/(frontend)/lost-in-the-aisles/shopping-list'
+
+test('shopping exports use trusted bilingual names and keep existing browser lists',()=>{
+ const old=['Kevytmaito','Jauhoinen','Kevytmaito','made up',false]
+ assert.deepEqual(listItems(old).map(i=>i.name),['Kevytmaito','Jauhoinen'])
+ assert.deepEqual(listItems(null),[])
+ assert.match(shoppingText(['Jauhoinen']),/Jauhoinen peruna — Floury potatoes/)
+ assert.match(shoppingText(['Kevytmaito']),/Kevytmaito — Semi-skimmed milk/)
+ assert.equal(listItems(stock.map(i=>i.name)).length,stock.length)
+})

@@ -1,3 +1,4 @@
+import { hslJourneyPlanner } from '@/lib/helsinki-transport'
 import type { EditorialGuide } from './editorial-guide'
 import { additionalAreaGuides } from './additional-areas'
 
@@ -75,7 +76,7 @@ const coreAreaGuides: EditorialGuide[] = [
       { title: 'Hakaniemi Market Hall', description: 'Current traders, opening information and market hall news.', url: 'https://hakaniemenkauppahalli.fi/en/', source: 'Hakaniemi Market Hall' },
       { title: 'Way Bakery Kallio', description: 'Official address and current opening hours for the bakery, café and wine bar.', url: 'https://www.waybakery.fi/kallio', source: 'Way Bakery' },
       { title: 'Lazy Fox', description: 'Current details for the Kallio and Kamppi all-day breakfast locations.', url: 'https://lazyfox.fi/', source: 'Lazy Fox' },
-      { title: 'HSL Journey Planner', description: 'Live metro, tram, bus, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live metro, tram, bus, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -153,7 +154,7 @@ const coreAreaGuides: EditorialGuide[] = [
       { title: 'Mimosa Galleria', description: 'Current exhibitions, workshops, classes and community events on Uudenmaankatu.', url: 'https://mimosagalleria.fi/', source: 'Mimosa Galleria' },
       { title: 'Lazy Fox', description: 'Current menu, hours and details for the Albertinkatu breakfast and bar location.', url: 'https://lazyfox.fi/', source: 'Lazy Fox' },
       { title: 'Onigiri Musubi', description: 'Official menu and current details for the Pursimiehenkatu shop.', url: 'https://www.onigirimusubi.fi/', source: 'Onigiri Musubi' },
-      { title: 'HSL Journey Planner', description: 'Live tram, bus, walking and cycling routes around southern Helsinki.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live tram, bus, walking and cycling routes around southern Helsinki.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -231,7 +232,7 @@ const coreAreaGuides: EditorialGuide[] = [
       { title: 'Café Regatta', description: 'Official hours and practical information for the year-round seaside café.', url: 'https://www.caferegatta.fi/in-english', source: 'Café Regatta' },
       { title: 'Arkadia International Bookshop', description: 'Books, opening information and the current programme of events on Nervanderinkatu.', url: 'https://arkadiabookshop.fi/', source: 'Arkadia International Bookshop' },
       { title: 'Rolling Cheese Töölö', description: 'Current shop, wine bar, menu, tasting and accessibility information.', url: 'https://rollingcheese.shop/en/pages/viinibaari-helsinki', source: 'Rolling Cheese' },
-      { title: 'HSL Journey Planner', description: 'Live tram, bus, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live tram, bus, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -307,7 +308,7 @@ const coreAreaGuides: EditorialGuide[] = [
       { title: 'Helsinki market halls and squares', description: 'Current city information covering Market Square and Helsinki’s indoor market halls.', url: 'https://www.hel.fi/en/decision-making/information-on-helsinki/trending/feast-helsinki/market-halls-and-squares', source: 'City of Helsinki' },
       { title: 'Johan & Nyström Helsinki', description: 'Current café details for the harbour-side Katajanokka location.', url: 'https://johanochnystrom.com/pages/our-coffee-bars', source: 'Johan & Nyström' },
       { title: 'Allas Pool', description: 'Current pool, sauna, ticket and booking information.', url: 'https://www.allaspool.fi/en/pools-and-saunas/', source: 'Allas Pool' },
-      { title: 'HSL Journey Planner', description: 'Live tram, ferry, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live tram, ferry, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -384,7 +385,7 @@ const coreAreaGuides: EditorialGuide[] = [
       { title: 'Treffi Pub & Bistro', description: 'Official menu, booking and current details for the Herttoniemi location.', url: 'https://treffipub.com/', source: 'Treffi Pub & Bistro' },
       { title: 'Roihuvuoren Rio', description: 'Current hours, café information and neighbourhood events.', url: 'https://roihuvuorenrio.fi/', source: 'Roihuvuoren Rio' },
       { title: 'Roihuvuori Cherry Park and Japan-inspired garden', description: 'Official arrival details, park guidance and current visitor information.', url: 'https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/roihuvuori-cherry-park-and-japan-inspired-garden', source: 'City of Helsinki' },
-      { title: 'HSL Journey Planner', description: 'Live metro, bus, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live metro, bus, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
 ]

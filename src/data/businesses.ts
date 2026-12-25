@@ -66,7 +66,7 @@ export const businesses: Business[] = [
     name: 'ALstudio Barbershop',
     summary: 'A welcoming Helsinki barbershop for sharp fades, classic cuts, beard work and the full tidy-up, with appointments and walk-ins both welcome.',
     description: "Finding a new barber after moving countries can feel strangely high stakes, especially when you are still learning the words for exactly what you want. ALstudio keeps the whole thing straightforward. The team works across modern haircuts, skin fades, clipper cuts, beard shaping, traditional American-style shaves, hair washing and threading, with a full-service option when everything needs a proper reset. You can book online when you like having a time locked in, or walk in when the moment takes you. The atmosphere is friendly and the focus is on the details, so you leave looking properly finished rather than simply a bit shorter. It is a useful local option in Kalasatama for anyone after regular barbering without a load of fuss.",
-    categories: ['Personal services', 'Trades'],
+    categories: ['Personal services', 'Beauty & personal care'],
     locations: ['Helsinki'],
     address: 'Vanha Talvitie 29, 00580 Helsinki',
     website: 'https://alstudio.fi',

@@ -350,3 +350,30 @@ main .plate-guide-card > div span {
     font-size: 2rem;
   }
 }
+
+/* Keep long Finnish names inside the profile heading on small screens. */
+.sports-profile__header > div:first-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.potato .pot-quiz > h2,
+.rc-house > div[aria-live] > h3 {
+  color: inherit;
+}
+
+.venue-map-prompt, .map-unavailable {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: .75rem;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  background: var(--blue-soft);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.venue-map-prompt small, .map-unavailable p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.map-unavailable[data-compact] { min-height: 14rem; }

@@ -47,13 +47,13 @@ export default async function Briefing() {
         {!weekend.length && <Link href="/explore/">Choose a day out in Helsinki →</Link>}
       </section>
       <section className="action-panel">
-        <h2>From the newsroom</h2>
-        {!news.length && <Link href="/news/">Browse the latest stories →</Link>}
-        {news.map((n) => (
+        <h2>{news.length ? 'From the newsroom' : 'Latest from the archive'}</h2>
+        {(news.length ? news : stories.slice(0, 2)).map((n) => (
           <p key={n.slug}>
             <Link href={'/news/' + n.slug + '/'}>{datesInText(n.title)}</Link>
           </p>
         ))}
+        <Link href="/news/">Browse the latest stories →</Link>
       </section>
       {guide && (
         <section className="action-panel">

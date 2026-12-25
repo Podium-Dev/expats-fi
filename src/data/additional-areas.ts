@@ -1,3 +1,4 @@
+import { hslJourneyPlanner } from '@/lib/helsinki-transport'
 import type { EditorialGuide } from './editorial-guide'
 
 export const additionalAreaGuides: EditorialGuide[] = [
@@ -78,7 +79,7 @@ export const additionalAreaGuides: EditorialGuide[] = [
       { title: 'Purna Yoga Helsinki', description: 'English-language class timetable, booking and beginner information for the Fredrikinkatu studio.', url: 'https://www.purnayoga.fi/', source: 'Purna Yoga Helsinki' },
       { title: 'Lazy Fox', description: 'Current hours and menu for its Kamppi and Kallio locations.', url: 'https://lazyfox.fi/', source: 'Lazy Fox' },
       { title: 'Aussie Bar', description: 'Current opening hours, food, live sport and music information.', url: 'https://aussiebar.net/', source: 'Aussie Bar' },
-      { title: 'HSL Journey Planner', description: 'Live routes for metro, trains, trams, buses, walking and cycling.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live routes for metro, trains, trams, buses, walking and cycling.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -154,7 +155,7 @@ export const additionalAreaGuides: EditorialGuide[] = [
       { title: 'Café Carusel', description: 'Current opening hours, menu and practical information for the seaside café.', url: 'https://www.carusel.fi/', source: 'Café Carusel' },
       { title: 'Restaurant Sea Horse', description: 'Current menu, bookings and opening information.', url: 'https://www.seahorse.fi/en/', source: 'Sea Horse' },
       { title: 'Löyly', description: 'Sauna bookings, restaurant details and current visitor guidance.', url: 'https://www.loylyhelsinki.fi/en', source: 'Löyly' },
-      { title: 'HSL Journey Planner', description: 'Live tram, bus, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live tram, bus, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -230,7 +231,7 @@ export const additionalAreaGuides: EditorialGuide[] = [
       { title: 'Roots Vallila', description: 'Current café hours, menus and yoga information.', url: 'https://www.rootshki.fi/kahvila/vallila/', source: 'Roots Helsinki' },
       { title: 'Kahvila Päijänne', description: 'Current weekly hours and café details.', url: 'https://www.kahvilapaijanne.fi/', source: 'Kahvila Päijänne' },
       { title: 'Albina', description: 'Current breakfast, brunch, lunch and dinner information in Konepaja.', url: 'https://restaurantalbina.fi/en/home', source: 'Albina' },
-      { title: 'HSL Journey Planner', description: 'Live tram, bus, train, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live tram, bus, train, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -306,7 +307,7 @@ export const additionalAreaGuides: EditorialGuide[] = [
       { title: 'Museum of Technology', description: 'Current exhibitions, family activities, tickets and opening hours.', url: 'https://www.tekniikanmuseo.fi/en/', source: 'Museum of Technology' },
       { title: 'Pornaistenniemi and Lammassaari', description: 'Official trails, nature-reserve rules, services and accessibility information.', url: 'https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/outdoor-recreation-areas/pornaistenniemi-and-lammassaari', source: 'City of Helsinki' },
       { title: 'Lammassaari accessible boardwalk', description: 'Route length, arrival, viewing platforms and detailed accessibility guidance.', url: 'https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/outdoor-recreation-areas/pornaistenniemi-and-lammassaari/lammassaari-accessible-boardwalk-24-km', source: 'City of Helsinki' },
-      { title: 'HSL Journey Planner', description: 'Live tram, bus, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live tram, bus, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -382,7 +383,7 @@ export const additionalAreaGuides: EditorialGuide[] = [
       { title: 'Lauttasaari local history route', description: 'Neighbourhood history and a route beginning at Mutteri.', url: 'https://www.lauttasaari.fi/kohteet/1-mutteri-kahvila/', source: 'Lauttasaari Society' },
       { title: 'Paseo', description: 'Current café, grill, sauna, menu and opening information.', url: 'https://www.paseo.fi/', source: 'Paseo' },
       { title: 'Kasinonranta pavilion', description: 'Current seasonal opening details and beach café information.', url: 'https://www.lauttasaarenpaviljonki.com/', source: 'Lauttasaari Pavilion' },
-      { title: 'HSL Journey Planner', description: 'Live metro, bus, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live metro, bus, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
   {
@@ -458,7 +459,7 @@ export const additionalAreaGuides: EditorialGuide[] = [
       { title: 'Uutela outdoor recreation area', description: 'Official routes, cooking sites, facilities, accessibility and nature-reserve rules.', url: 'https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/outdoor-recreation-areas/uutela-outdoor-recreation-area', source: 'City of Helsinki' },
       { title: 'Café & Bar Pokkari', description: 'Current opening hours, lunch and café information inside Vuotalo.', url: 'https://www.vuotalo.fi/en/cafe', source: 'Vuotalo' },
       { title: 'Vilamo', description: 'Current hours, menu and booking information near Aurinkolahti.', url: 'https://vilamoravintola.fi/', source: 'Vilamo' },
-      { title: 'HSL Journey Planner', description: 'Live metro, bus, walking and cycling routes.', url: 'https://www.hsl.fi/en/journey-planner', source: 'HSL' },
+      { title: 'HSL Journey Planner', description: 'Live metro, bus, walking and cycling routes.', url: hslJourneyPlanner, source: 'HSL' },
     ],
   },
 ]

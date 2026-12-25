@@ -1,10 +1,42 @@
 import { writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { JSDOM } from 'jsdom'
 
 const ORIGIN = 'https://expats.fi'
 const SITEMAP_URL = `${ORIGIN}/sitemap.xml`
-const OUTPUT_PATH = process.argv[2] || '/tmp/expats-fi-seo-audit.json'
-const CONCURRENCY = 4
+const args = process.argv.slice(2)
+const localMode = args[0]?.match(/^--local(?:=([1-9]\d{0,4}))?$/)
+if (localMode) args.shift()
+if (args.length > 1 || args[0]?.startsWith('-') || Number(localMode?.[1]) > 65535) {
+  throw new Error('Usage: npm run audit:seo -- [--local[=PORT]] [output.json]')
+}
+const LOCAL = localMode ? new URL('http://127.0.0.1:' + (localMode[1] || 3000)).origin : ''
+const OUTPUT_PATH = args[0] || join(tmpdir(), LOCAL ? 'expats-fi-local-audit.json' : 'expats-fi-seo-audit.json')
+const CONCURRENCY = LOCAL ? 2 : 4
+
+// Keep canonical and report URLs comparable across runs. Only transport
+// changes locally, and every redirect is checked before issuing a request.
+function logicalUrl(value) {
+  const url = new URL(value, ORIGIN)
+  if (LOCAL && url.origin === LOCAL) return new URL(ORIGIN + url.pathname + url.search + url.hash)
+  return url
+}
+
+async function fetchPage(value, options) {
+  if (!LOCAL) return fetch(value, options)
+  let url = logicalUrl(value)
+  for (let hop = 0; hop <= 8; hop++) {
+    if (url.origin !== ORIGIN || url.username || url.password) throw new Error('Refused off-site URL in local audit')
+    const requestUrl = LOCAL + url.pathname + url.search
+    const response = await fetch(requestUrl, { ...options, redirect: 'manual' })
+    const location = response.headers.get('location')
+    if (options.redirect === 'manual' || !location || ![301, 302, 303, 307, 308].includes(response.status)) return response
+    await response.body?.cancel()
+    url = logicalUrl(new URL(location, requestUrl))
+  }
+  throw new Error('Local redirect limit reached')
+}
 const TIMEOUT_MS = 20_000
 
 const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
@@ -24,7 +56,7 @@ function requestedUrl(value) {
 
 async function request(url, options = {}, attempt = 0) {
   try {
-    const response = await fetch(url, {
+    const response = await fetchPage(url, {
       ...options,
       headers: {
         'user-agent': 'Expats.fi internal SEO audit',
@@ -34,13 +66,14 @@ async function request(url, options = {}, attempt = 0) {
     })
 
     if (response.status >= 500 && attempt < 1) {
+      await response.body?.cancel()
       await sleep(750)
       return request(url, options, attempt + 1)
     }
 
     return response
   } catch (error) {
-    if (attempt < 1) {
+    if (attempt < 1 && !error.message?.startsWith('Refused off-site')) {
       await sleep(750)
       return request(url, options, attempt + 1)
     }
@@ -129,11 +162,13 @@ async function inspectPage(url, index, total) {
     result.initialStatus = initial.status
     result.redirectLocation = initial.headers.get('location') || ''
 
-    const response = result.redirectLocation && initial.status >= 300 && initial.status < 400
-      ? await request(url)
-      : initial
+    let response = initial
+    if (result.redirectLocation && initial.status >= 300 && initial.status < 400) {
+      await initial.body?.cancel()
+      response = await request(url)
+    }
     result.status = response.status
-    result.finalUrl = requestedUrl(response.url || url)
+    result.finalUrl = requestedUrl(logicalUrl(response.url || url))
     result.contentType = response.headers.get('content-type') || ''
 
     if (result.contentType.includes('text/html')) {
@@ -154,12 +189,18 @@ async function inspectPage(url, index, total) {
       const content = document.querySelector('main') || document.body
       result.wordCount = textContent(content).split(/\s+/).filter(Boolean).length
 
+      ids.set(normalizeUrl(url), new Set([...document.querySelectorAll('[id]')].map((node) => node.id)))
       const links = new Set()
       for (const anchor of document.querySelectorAll('a[href]')) {
         try {
-          const target = new URL(anchor.getAttribute('href'), result.finalUrl)
+          const target = logicalUrl(new URL(anchor.getAttribute('href'), result.finalUrl))
           if (target.origin === ORIGIN && ['http:', 'https:'].includes(target.protocol)) {
             links.add(normalizeUrl(target))
+            if (target.hash && !target.search && !target.hash.startsWith('#:~:text=')) {
+              let fragment = target.hash.slice(1)
+              try { fragment = decodeURIComponent(fragment) } catch { /* Exact ID comparison below. */ }
+              anchors.push({ source: url, target: normalizeUrl(target), fragment })
+            }
           }
         } catch {}
       }
@@ -201,12 +242,15 @@ function duplicates(pages, field) {
     .map(([value, urls]) => ({ value, urls }))
 }
 
+const ids = new Map()
+const anchors = []
 const sitemapResponse = await request(SITEMAP_URL)
 if (!sitemapResponse.ok) throw new Error(`Sitemap returned ${sitemapResponse.status}`)
 const sitemapXml = await sitemapResponse.text()
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)]
   .map((match) => requestedUrl(match[1]))
-  .filter((url) => url.startsWith(ORIGIN))
+  .filter((url) => new URL(url).origin === ORIGIN)
+if (!sitemapUrls.length) throw new Error('Empty sitemap or unexpected origin')
 
 console.log(`Found ${sitemapUrls.length} URLs in the sitemap`)
 const pages = await mapLimit(sitemapUrls, CONCURRENCY, (url, index) =>
@@ -224,7 +268,8 @@ const linkedChecks = await mapLimit(nonSitemapInternalUrls, CONCURRENCY, async (
   try {
     const response = await request(url)
     check.status = response.status
-    check.finalUrl = normalizeUrl(response.url || url)
+    check.finalUrl = normalizeUrl(logicalUrl(response.url || url))
+    await response.body?.cancel()
   } catch (error) {
     check.error = error instanceof Error ? error.message : String(error)
   }
@@ -253,6 +298,9 @@ for (const page of pages) {
 }
 
 const findings = {
+  brokenFragments: anchors.filter(({ target, fragment }) =>
+    ids.has(target) && !ids.get(target).has(fragment) && fragment.toLowerCase() !== 'top'
+  ),
   sitemapNon200: pages.filter((page) => page.status !== 200 || page.error).map((page) => ({
     url: page.url,
     status: page.status,
@@ -313,6 +361,7 @@ const findings = {
 const report = {
   generatedAt: new Date().toISOString(),
   origin: ORIGIN,
+  fetchedFrom: LOCAL || ORIGIN,
   sitemapUrl: SITEMAP_URL,
   totals: {
     sitemapUrls: sitemapUrls.length,

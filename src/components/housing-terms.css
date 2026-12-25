@@ -1,0 +1,74 @@
+.housing-terms {
+  scroll-margin-block-start: 7rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 2rem 0;
+  background: var(--snow);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+.prose .housing-terms h2 {
+  margin-top: 0;
+}
+.housing-terms__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block: 1.2rem;
+}
+.housing-terms__actions button {
+  font-size: 0.94rem;
+  font-weight: 650;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.95rem;
+}
+.housing-terms__actions button:hover {
+  border-color: currentColor;
+}
+.housing-terms label,
+.housing-terms dt {
+  font-weight: 700;
+}
+.housing-terms textarea {
+  display: block;
+  font: inherit;
+  font-size: 1rem;
+  margin-top: 0.4rem;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--muted);
+  border-radius: 0.35rem;
+  padding: 0.75rem;
+  color: var(--ink);
+  resize: vertical;
+}
+.prose .housing-terms p[role='status'] {
+  font-size: 0.93rem;
+  margin: 0.75rem 0;
+  color: var(--muted);
+}
+.housing-terms dl {
+  margin: 0;
+}
+.housing-terms dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 0.25rem 1rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.housing-terms dt {
+  color: var(--blue-dark);
+}
+.housing-terms dd {
+  margin: 0;
+}
+@media (max-width: 42rem) {
+  .housing-terms dl > div {
+    grid-template-columns: 1fr;
+  }
+}

@@ -3,9 +3,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 import { getNewsImage } from '@/lib/news-images'
-import type { NewsStory } from '@/payload-types'
+import type { NewsSummary } from '@/lib/news-archive'
 
-export function NewsCard({ story, compact = false }: { story: NewsStory; compact?: boolean }) {
+export function NewsCard({ story, compact = false }: { story: NewsSummary; compact?: boolean }) {
   const image = getNewsImage(story.slug)
 
   return (

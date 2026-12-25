@@ -6,7 +6,12 @@ import { seedBusinessDrafts } from '../data/seed-business-drafts'
 
 const businessSlugs = businessDrafts.map((business) => business.slug)
 
-export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+export async function up(args: MigrateUpArgs): Promise<void> {
+  await createDirectoryFields(args)
+  await importDirectory(args)
+}
+
+export async function createDirectoryFields({ db }: MigrateUpArgs) {
   await db.execute(sql`
     ALTER TABLE "businesses" ADD COLUMN "instagram_handle" varchar;
     ALTER TABLE "businesses" ADD COLUMN "newsletter_url" varchar;
@@ -23,7 +28,9 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
     ALTER TABLE "businesses" ADD COLUMN "logo_path" varchar;
     ALTER TABLE "businesses" ADD COLUMN "logo_alt" varchar;
   `)
+}
 
+export async function importDirectory({ payload, req }: MigrateUpArgs) {
   await seedBusinessDrafts(payload, req)
 }
 

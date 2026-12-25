@@ -117,17 +117,17 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           <div><strong>Locations</strong><span>{locations.join(', ')}</span></div>
           {business.languages && <div><strong>Languages</strong><span>{business.languages}</span></div>}
           {business.openingHours && <div><strong>Hours</strong><span>{business.openingHours}</span></div>}
-          <div><strong>Address or service area</strong><span>{business.address}</span>{mapUrl && <a href={mapUrl} target="_blank" rel="noreferrer" data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="map">Open in Google Maps ↗</a>}</div>
+          <div><strong>Address or service area</strong><span>{business.address}</span>{mapUrl && <a href={mapUrl} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"} data-analytics-event="business_map_opened" data-analytics-label={business.slug} data-analytics-position="map">Open in Google Maps ↗</a>}</div>
           {business.phone && <div><strong>Phone</strong><a href={`tel:${business.phone.replace(/\s/g, '')}`} data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="phone">{business.phone}</a></div>}
-          {business.website && <div><strong>Website</strong><a href={business.website} target="_blank" rel="noreferrer" data-analytics-event="business_website_clicked" data-analytics-label={business.slug}>Visit {business.name} ↗</a></div>}
+          {business.website && <div><strong>Website</strong><a href={business.website} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"} data-analytics-event="business_website_clicked" data-analytics-label={business.slug}>Visit {business.name} ↗</a></div>}
           {business.email && <div><strong>Email</strong><a href={`mailto:${business.email}`} data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="email">{business.email}</a></div>}
-          {business.newsletterUrl && <div><strong>Newsletter</strong><a href={business.newsletterUrl} target="_blank" rel="noreferrer" data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="newsletter">Keep up with events ↗</a></div>}
-          {business.bookingUrl && <div><strong>Booking</strong><a href={business.bookingUrl} target="_blank" rel="noreferrer" data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="booking">Book an appointment ↗</a></div>}
-          {business.whatsapp && <div><strong>WhatsApp</strong><a href={business.whatsapp} target="_blank" rel="noreferrer" data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="whatsapp">Send a message ↗</a></div>}
-          {business.instagram && <div><strong>Instagram</strong><a href={business.instagram} target="_blank" rel="noreferrer">{business.instagramHandle || 'Instagram'} ↗</a></div>}
-          {business.facebook && <div><strong>Facebook</strong><a href={business.facebook} target="_blank" rel="noreferrer">Facebook ↗</a></div>}
-          {business.tiktok && <div><strong>TikTok</strong><a href={business.tiktok} target="_blank" rel="noreferrer">TikTok ↗</a></div>}
-          {business.youtube && <div><strong>YouTube</strong><a href={business.youtube} target="_blank" rel="noreferrer">YouTube ↗</a></div>}
+          {business.newsletterUrl && <div><strong>Newsletter</strong><a href={business.newsletterUrl} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"} data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="newsletter">Keep up with events ↗</a></div>}
+          {business.bookingUrl && <div><strong>Booking</strong><a href={business.bookingUrl} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"} data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="booking">Book an appointment ↗</a></div>}
+          {business.whatsapp && <div><strong>WhatsApp</strong><a href={business.whatsapp} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"} data-analytics-event="business_contact_clicked" data-analytics-label={business.slug} data-analytics-position="whatsapp">Send a message ↗</a></div>}
+          {business.instagram && <div><strong>Instagram</strong><a href={business.instagram} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"}>{business.instagramHandle || 'Instagram'} ↗</a></div>}
+          {business.facebook && <div><strong>Facebook</strong><a href={business.facebook} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"}>Facebook ↗</a></div>}
+          {business.tiktok && <div><strong>TikTok</strong><a href={business.tiktok} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"}>TikTok ↗</a></div>}
+          {business.youtube && <div><strong>YouTube</strong><a href={business.youtube} target="_blank" rel={business.sponsored ? "sponsored noreferrer" : "noreferrer"}>YouTube ↗</a></div>}
         </aside>
       </div>
       {neighbourhoods.length > 0 && (

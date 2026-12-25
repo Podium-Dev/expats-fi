@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { Users } from '../src/collections/Users'
 
 import { canManageContent, canManageMembers, canManageUsers, isSuperAdmin, isSuperAdminEmail } from '../src/lib/admin-access'
 
@@ -36,4 +37,17 @@ test('only the two approved owner emails can be super admins', () => {
   assert.equal(canManageUsers(unapprovedSuperAdmin), false)
   assert.equal(canManageMembers(unapprovedSuperAdmin), false)
   assert.equal(canManageContent(unapprovedSuperAdmin), false)
+})
+
+test('Payload can refresh the editing user without opening the team list or other profiles', async () => {
+  const read = Users.access!.read!
+  const check = (user: unknown, id?: number | string) =>
+    read({ id, req: { user } } as Parameters<typeof read>[0])
+  const current = { ...editor, id: 17 }
+  assert.equal(await check(current, '17'), true)
+  assert.equal(await check(current, 18), false)
+  assert.equal(await check(current), false)
+  assert.equal(await check({ ...current, collection: 'members' }, 17), false)
+  assert.equal(await check(null, 17), false)
+  assert.equal(await check(superAdmin), true)
 })

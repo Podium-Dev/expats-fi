@@ -8,7 +8,12 @@ import { seedNewsStories } from '../data/news-stories'
 const newStorySlug = 'english-language-upper-secondary-finland-2026'
 const storySlugs = [newStorySlug, 'finland-economy-wages-jobs-august-2026']
 
-export async function up({ payload, req, db }: MigrateUpArgs): Promise<void> {
+export async function up(args: MigrateUpArgs): Promise<void> {
+  await ensureCommunityLocks(args)
+  await publishStories(args)
+}
+
+export async function ensureCommunityLocks({ db }: MigrateUpArgs) {
   // The community-board migration created dashed relation columns in one
   // production database. Payload expects the underscore form when checking
   // document locks, so repair those columns before touching any documents.
@@ -20,7 +25,9 @@ export async function up({ payload, req, db }: MigrateUpArgs): Promise<void> {
     ALTER TABLE "payload_locked_documents_rels"
       ADD COLUMN IF NOT EXISTS "community_reports_id" integer;
   `)
+}
 
+export async function publishStories({ payload, req }: MigrateUpArgs) {
   const editorConfig = await editorConfigFactory.default({ config: payload.config })
 
   for (const story of seedNewsStories.filter(({ slug }) => storySlugs.includes(slug))) {

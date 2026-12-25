@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { representationLabels, representationSummary } from '@/lib/embassies'
+import { embassyBase, representationLabels, representationSummary } from '@/lib/embassies'
 import type { Embassy } from '@/payload-types'
 
 export function EmbassyCard({ embassy }: { embassy: Embassy }) {
@@ -13,7 +13,7 @@ export function EmbassyCard({ embassy }: { embassy: Embassy }) {
       <p className="embassy-card__region">{embassy.region}</p>
       <h2><Link href={`/embassies/${embassy.slug}/`}>{embassy.country}</Link></h2>
       <p>{representationSummary(embassy)}</p>
-      <div className="embassy-card__location"><span aria-hidden="true">⌖</span><span>{embassy.city}, {embassy.hostCountry}</span></div>
+      <div className="embassy-card__location"><span aria-hidden="true">⌖</span><span>{embassyBase(embassy)}</span></div>
       <Link className="text-link" href={`/embassies/${embassy.slug}/`}>View representation <span aria-hidden="true">→</span></Link>
     </article>
   )

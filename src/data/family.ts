@@ -82,7 +82,7 @@ export const familyGuides: FamilyGuide[] = [
     ],
     resources: [
       { title: 'Acting for a child or adult in Maisa', description: 'Helsinki’s step-by-step explanation of proxy access and the limits between services.', url: 'https://www.hel.fi/en/health-and-social-services/health-care/health-stations/acting-on-behalf-of-a-child-or-an-adult-relative-at-health-stations', source: 'City of Helsinki' },
-      { title: 'Welcome Helsinki health services', description: 'A clear English overview of appointments, fees, Maisa, health stations and dental care.', url: 'https://www.hel.fi/en/health-and-social-services/welcome-helsinki-tips-for-health-and-social-services/welcome-helsinki-health-services', source: 'City of Helsinki' },
+      { title: 'Helsinki health and social services', description: 'A clear English overview of appointments, fees, Maisa, health stations and dental care.', url: 'https://www.hel.fi/en/health-and-social-services', source: 'City of Helsinki' },
       { title: 'Acting for another adult in MyKanta', description: 'How national Suomi.fi authorisation works for records and prescriptions.', url: 'https://www.kanta.fi/en/on-behalf-of-an-adult', source: 'Kanta Services' },
       { title: 'Children and young people’s dental care', description: 'Age-based checks, booking and contact details for Helsinki.', url: 'https://www.hel.fi/en/health-and-social-services/health-care/dental-care/children-and-young-peoples-dental-care', source: 'City of Helsinki' },
     ],
@@ -212,25 +212,22 @@ export const familyGuides: FamilyGuide[] = [
     slug: 'schooling-in-helsinki',
     number: '04',
     label: 'School years',
-    title: 'School in Finland, from local school to Wilma messages',
-    summary: 'The school path, preparatory teaching, language choices, free meals, support and the mysterious world of Wilma.',
+    title: 'Schools in Helsinki for English-speaking families',
+    summary: 'Compare local, English-language, bilingual and international schools. Find the right application for an August start or a mid-year move.',
     goodFor: 'Parents of children aged 6 to 16, especially families arriving mid-year or without Finnish.',
     intro: [
-      'Finnish school has an excellent international reputation, but that does not make the first week any less confusing. Children usually start pre-primary education at six and comprehensive school at seven. The nine years of comprehensive school are free, and the local school is normally based on your home address.',
-      'A child does not need to speak Finnish before being accepted. Helsinki has preparatory education for newcomers, support for learning Finnish or Swedish and several English or bilingual options. The right route depends on the child’s age, previous schooling and language background.',
+      'If your move is already booked, ask Helsinki’s education advisers about a local school place straight away. You can explore English-language places at the same time. Start with your child’s year of birth, current grade, language of instruction and the date you expect to arrive.',
     ],
     keyFacts: [
-      'Comprehensive school covers grades 1 to 9 and usually ages 7 to 16.',
-      'Teaching, learning materials, a daily meal and school health services are free.',
-      'Newcomers who need Finnish or Swedish can receive preparatory education for up to one calendar year.',
-      'Wilma is the everyday channel for absences, messages, schedules and school information.',
+      'Comprehensive school usually runs from age 7 to 16, across grades 1 to 9.',
+      'A local school place does not depend on passing an English test. Ask about preparatory teaching if your child needs Finnish or Swedish.',
+      'At a municipal comprehensive school, teaching, learning materials and a daily meal are free.',
     ],
     sections: [
       {
-        title: 'Your local school and other options',
+        title: 'Compare school options in Helsinki',
         paragraphs: [
-          'The City assigns a local school according to the child’s address. It is the simplest route and often means classmates live nearby. Families can also apply to language-focused, bilingual or English education, but admissions and tests differ. Continuous admission to English basic education is mainly for children whose previous education has been fully in English and includes a language assessment.',
-          'Private and international schools set their own admissions and may charge fees. Check the actual school rules rather than assuming “international” means the same thing everywhere.',
+          'Think about how your child learns now. Studying English as a subject is different from studying maths and history in English. A short letter from the current school explaining which subjects are taught in each language can help.',
         ],
       },
       {
@@ -578,6 +575,12 @@ export const familySystems = [
   { name: 'Wilma', label: 'School life', description: 'School messages, absences, schedules and contact with teachers.', url: 'https://www.hel.fi/en/childhood-and-education/comprehensive-education/comprehensive-school-studies/school-day-and-practical-matters' },
   { name: 'Edlevo', label: 'Daycare life', description: 'Applications, decisions, income details, absences and growing day-to-day communication.', url: 'https://www.hel.fi/en/childhood-and-education/early-childhood-education/e-service-and-contact-information/e-service' },
 ] as const
+
+export function familyReviewDate(slug: string) {
+  if (slug === 'schooling-in-helsinki') return '2026-12-25'
+  if (slug === 'babies-and-neuvola') return '2026-12-10'
+  return '2026-08-25'
+}
 
 export function getFamilyGuide(slug: string) {
   return familyGuides.find((guide) => guide.slug === slug)

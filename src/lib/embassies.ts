@@ -8,6 +8,10 @@ export const representationLabels: Record<Embassy['representationType'], string>
   'foreign-ministry': 'Foreign ministry fallback',
 }
 
+export function embassyBase({ city, hostCountry }: Pick<Embassy, 'city' | 'hostCountry'>) {
+  return city === hostCountry ? city : `${city}, ${hostCountry}`
+}
+
 export function representationSummary(embassy: Embassy) {
   if (embassy.representationType === 'resident-embassy') {
     return `${embassy.country} has a resident embassy in Helsinki. Find its official website, location and Finnish directory listing before you visit or send documents.`
@@ -19,7 +23,7 @@ export function representationSummary(embassy: Embassy) {
     return `${embassy.country}'s best listed local contact is an honorary consulate in Finland. Check what it can handle before arranging a visit.`
   }
   if (embassy.representationType === 'non-resident-embassy') {
-    return `${embassy.country}'s accredited embassy for Finland is based in ${embassy.city}, ${embassy.hostCountry}. Find its official contact and verification details.`
+    return `${embassy.country}'s accredited embassy for Finland is based in ${embassyBase(embassy)}. Find its official contact and verification details.`
   }
   return `${embassy.country} had no mission accredited to Finland when checked. Start with its foreign ministry in ${embassy.city} and confirm the nearest consular service.`
 }

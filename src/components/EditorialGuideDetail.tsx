@@ -17,6 +17,7 @@ type EditorialGuideDetailProps = {
   hubLabel: string
   relatedHeading: string
   reviewedAt: string
+  sectionExtras?: Record<number, ReactNode>
   beforeIntro?: ReactNode
   extraSection?: ReactNode
   heroImage?: {
@@ -30,7 +31,7 @@ type EditorialGuideDetailProps = {
   tone?: 'blue' | 'warm'
 }
 
-export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, relatedHeading, reviewedAt, beforeIntro, extraSection, heroImage, tone = 'blue' }: EditorialGuideDetailProps) {
+export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, relatedHeading, reviewedAt, sectionExtras, beforeIntro, extraSection, heroImage, tone = 'blue' }: EditorialGuideDetailProps) {
   const reviewedLabel = displayDate(reviewedAt)
   const related = guides
     .filter((item) => item.slug !== guide.slug)
@@ -105,6 +106,7 @@ export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, related
                   ))}
                 </ol>}
                 {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+                {sectionExtras?.[index]}
               </section>
             ))}
             <section className="family-insider" aria-labelledby="insider-heading">

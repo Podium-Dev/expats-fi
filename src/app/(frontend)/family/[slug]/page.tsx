@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { HelsinkiSchoolRoutes } from '@/components/HelsinkiSchoolRoutes'
 import { EditorialGuideDetail } from '@/components/EditorialGuideDetail'
-import { familyGuides, getFamilyGuide } from '@/data/family'
+import { familyGuides, familyReviewDate, getFamilyGuide } from '@/data/family'
 import { socialMetadata } from '@/lib/seo'
 
 const guideImages: Record<string, { src: string; position: string }> = {
@@ -76,5 +77,6 @@ export default async function FamilyGuidePage({ params }: { params: Promise<{ sl
   const { slug } = await params
   const guide = getFamilyGuide(slug)
   if (!guide) notFound()
-  return <EditorialGuideDetail guide={guide} guides={familyGuides} hubHref="/family/" hubLabel="The Family hub" relatedHeading="More family life, made clearer" reviewedAt="2026-08-25" tone="warm" heroImage={guideImages[guide.slug]} />
+  const schools = guide.slug === 'schooling-in-helsinki'
+  return <EditorialGuideDetail sectionExtras={schools ? {0: <HelsinkiSchoolRoutes />} : undefined} guide={guide} guides={familyGuides} hubHref="/family/" hubLabel="The Family hub" relatedHeading="More family life, made clearer" reviewedAt={familyReviewDate(guide.slug)} tone="warm" heroImage={guideImages[guide.slug]} />
 }

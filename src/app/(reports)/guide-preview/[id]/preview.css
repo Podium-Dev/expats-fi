@@ -1,0 +1,31 @@
+.guide-preview {
+  padding-block: 1.5rem 4rem;
+  overflow-wrap: anywhere;
+}
+.guide-preview__status {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  border-bottom: var(--rule);
+  padding-block-end: 1rem;
+}
+.guide-preview__status .eyebrow {
+  margin: 0 auto 0 0;
+}
+.guide-preview__status a {
+  color: var(--blue);
+  font-weight: 680;
+  text-underline-offset: 0.22em;
+}
+.guide-preview__note {
+  margin: 1.2rem 0 0;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  padding: 0.8rem 1rem;
+  border-left: 0.3rem solid var(--blue);
+  font-size: 0.95rem;
+}
+.guide-preview .arrival-provider a:not([href]) {
+  cursor: default;
+}

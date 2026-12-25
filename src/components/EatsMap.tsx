@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Map as LeafletMap, Marker as LeafletMarker } from 'leaflet'
 
 import type { EatSpot } from '@/data/eats'
+import { addMapTiles, MapUnavailable } from './MapAvailability'
 import { useNearViewport } from '@/hooks/useNearViewport'
 
 function googleMapsUrl(spot: EatSpot) {
@@ -17,6 +18,7 @@ function EatsMapCanvas({ spots, selectedSlug, onSelect, compact }: {
   onSelect: (slug: string) => void
   compact: boolean
 }) {
+  const [failed, setFailed] = useState(false)
   const [containerRef, shouldLoad] = useNearViewport<HTMLDivElement>()
   const mapRef = useRef<LeafletMap | null>(null)
   const markersRef = useRef(new Map<string, LeafletMarker>())
@@ -27,7 +29,7 @@ function EatsMapCanvas({ spots, selectedSlug, onSelect, compact }: {
   }, [onSelect])
 
   useEffect(() => {
-    if (!shouldLoad || !containerRef.current || !spots.length) return
+    if (failed || !shouldLoad || !containerRef.current || !spots.length) return
 
     let cancelled = false
     const markers = markersRef.current
@@ -38,10 +40,7 @@ function EatsMapCanvas({ spots, selectedSlug, onSelect, compact }: {
 
       const map = L.map(containerRef.current, { scrollWheelZoom: false, zoomControl: true })
       mapRef.current = map
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19,
-      }).addTo(map)
+      addMapTiles(L, map, () => { if (!cancelled) setFailed(true) })
 
       const bounds = L.latLngBounds([])
       spots.forEach((spot, index) => {
@@ -79,14 +78,14 @@ function EatsMapCanvas({ spots, selectedSlug, onSelect, compact }: {
       else map.fitBounds(bounds, { padding: compact ? [28, 28] : [44, 44], maxZoom: compact ? 14 : 13 })
     }
 
-    createMap()
+    createMap().catch(() => { if (!cancelled) setFailed(true) })
     return () => {
       cancelled = true
       markers.clear()
       mapRef.current?.remove()
       mapRef.current = null
     }
-  }, [compact, containerRef, shouldLoad, spots])
+  }, [failed, compact, containerRef, shouldLoad, spots])
 
   useEffect(() => {
     if (!selectedSlug) return
@@ -100,6 +99,7 @@ function EatsMapCanvas({ spots, selectedSlug, onSelect, compact }: {
     marker.openPopup()
   }, [selectedSlug, spots])
 
+  if (failed) return <MapUnavailable retry={() => setFailed(false)} />
   return <div className="event-map__canvas" data-compact={compact || undefined} ref={containerRef} role="region" aria-busy={!shouldLoad} aria-label="Interactive map of Helsinki places to eat" />
 }
 

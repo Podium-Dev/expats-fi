@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Map as LeafletMap, Marker as LeafletMarker } from 'leaflet'
 
 import type { SportsListing } from '@/data/sports'
+import { addMapTiles, MapUnavailable } from './MapAvailability'
 import { useNearViewport } from '@/hooks/useNearViewport'
 
 type MappedSportsListing = SportsListing & { coordinates: NonNullable<SportsListing['coordinates']> }
@@ -18,6 +19,7 @@ function SportsMapCanvas({ listings, selectedSlug, onSelect }: {
   selectedSlug?: string
   onSelect?: (slug: string) => void
 }) {
+  const [failed, setFailed] = useState(false)
   const [containerRef, shouldLoad] = useNearViewport<HTMLDivElement>()
   const mapRef = useRef<LeafletMap | null>(null)
   const markersRef = useRef(new Map<string, LeafletMarker>())
@@ -28,7 +30,7 @@ function SportsMapCanvas({ listings, selectedSlug, onSelect }: {
   }, [onSelect])
 
   useEffect(() => {
-    if (!shouldLoad || !containerRef.current || !listings.length) return
+    if (failed || !shouldLoad || !containerRef.current || !listings.length) return
 
     let cancelled = false
     const markers = markersRef.current
@@ -43,10 +45,7 @@ function SportsMapCanvas({ listings, selectedSlug, onSelect }: {
       })
       mapRef.current = map
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19,
-      }).addTo(map)
+      addMapTiles(L, map, () => { if (!cancelled) setFailed(true) })
 
       const bounds = L.latLngBounds([])
 
@@ -83,7 +82,7 @@ function SportsMapCanvas({ listings, selectedSlug, onSelect }: {
       else map.fitBounds(bounds, { padding: [44, 44], maxZoom: 13 })
     }
 
-    createMap()
+    createMap().catch(() => { if (!cancelled) setFailed(true) })
 
     return () => {
       cancelled = true
@@ -91,7 +90,7 @@ function SportsMapCanvas({ listings, selectedSlug, onSelect }: {
       mapRef.current?.remove()
       mapRef.current = null
     }
-  }, [containerRef, listings, shouldLoad])
+  }, [failed, containerRef, listings, shouldLoad])
 
   useEffect(() => {
     if (!selectedSlug) return
@@ -105,6 +104,7 @@ function SportsMapCanvas({ listings, selectedSlug, onSelect }: {
     marker.openPopup()
   }, [listings, selectedSlug])
 
+  if (failed) return <MapUnavailable retry={() => setFailed(false)} />
   return <div className="event-map__canvas" ref={containerRef} role="region" aria-busy={!shouldLoad} aria-label="Interactive map of Helsinki sports and activity locations" />
 }
 

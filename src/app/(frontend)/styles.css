@@ -33,7 +33,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif; font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-main { min-block-size: 60vh; }
+/* Long Finnish names and compounds must still fit with larger text. */
+main { min-block-size: 60vh; overflow-wrap: anywhere; }
+/* Leave room for the sticky navigation when jumping to content or tabbing back. */
+main#main, :where(main) :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { scroll-margin-block-start: 6rem; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
@@ -814,6 +817,10 @@ h1 em { color: var(--blue); }
 .source-notice p { margin: 0; color: var(--ink-soft); font-size: .86rem; }
 .source-notice a { color: var(--blue); font-size: .84rem; font-weight: 680; text-decoration: none; }
 .embassy-filter { grid-template-columns: minmax(14rem, 1.4fr) repeat(2, minmax(12rem, .8fr)) auto; }
+@media (min-width: 721px) and (max-width: 960px) {
+  .filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-form label, .filter-form select { min-inline-size: 0; }
+}
 .directory-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block: 0 1rem; }
 .directory-toolbar .results-note { margin: 0; }
 .view-toggle { display: inline-flex; padding: .2rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--blue-pale); }
@@ -833,8 +840,10 @@ h1 em { color: var(--blue); }
 .embassy-map-marker:hover, .embassy-map-marker:focus-visible { z-index: 2; transform: translateY(-3px) scale(1.12); box-shadow: 0 4px 8px oklch(22% .035 255 / .38); }
 .embassy-map-marker:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .embassy-map-marker--approximate { border-color: var(--snow); outline: 2px dashed var(--blue); outline-offset: 2px; }
-.maplibregl-popup-content { padding: 1rem; border-radius: .8rem; box-shadow: 0 4px 8px oklch(22% .035 255 / .2); }
-.maplibregl-popup-close-button { inline-size: 2rem; block-size: 2rem; color: var(--muted); font-size: 1.2rem; }
+.embassy-map { isolation: isolate; }
+.embassy-pin .embassy-map-marker { color: var(--ink); text-align: center; font-size: 1rem; line-height: 1.8; font-weight: 750; }
+.embassy-pin:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.embassy-map-popup + .embassy-map-popup { padding-block-start: .7rem; border-block-start: 1px solid var(--line); margin-block-start: .7rem; }
 .embassy-map-popup { display: grid; gap: .35rem; padding-inline-end: 1rem; }
 .embassy-map-popup strong { color: var(--ink); font-size: 1rem; }
 .embassy-map-popup > span { color: var(--blue-dark); font-size: .72rem; font-weight: 680; }
@@ -909,7 +918,10 @@ h1 em { color: var(--blue); }
 .status-page--error { display: grid; align-items: center; }
 .status-page--error .status-page__code { border-radius: var(--radius); font-size: clamp(3.5rem, 8vw, 6rem); letter-spacing: -.05em; }
 .business-profile__header { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: end; padding-block-end: 2.5rem; border-block-end: 1px solid var(--line); }
-.business-profile__header h1 { max-inline-size: 18ch; }
+.business-profile__header h1 { max-inline-size: 18ch; overflow-wrap: anywhere; }
+@media (max-width: 24rem) {
+  .business-profile__header h1 { font-size: clamp(1.7rem, 8.5vw, 2rem); }
+}
 .business-profile__summary { max-inline-size: 45rem; margin: 1rem 0 0; color: var(--ink-soft); font-size: 1.15rem; }
 .business-profile__mark { inline-size: clamp(7rem, 16vw, 11rem); aspect-ratio: 1; display: grid; place-items: center; border-radius: var(--radius); background: var(--blue); color: var(--snow); font-size: clamp(3rem, 8vw, 6rem); font-weight: 750; }
 .business-profile__mark--logo { padding: 1rem; overflow: hidden; background: var(--snow); border: 1px solid var(--line); }
@@ -943,7 +955,7 @@ h1 em { color: var(--blue); }
 .facts { display: grid; gap: 1.2rem; align-self: start; padding: 1.5rem; border-radius: var(--radius); background: var(--blue-pale); }
 .facts div { display: grid; }
 .facts strong { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
-.facts a { color: var(--blue); overflow-wrap: anywhere; }
+.facts a:not(.button) { color: var(--blue); overflow-wrap: anywhere; }
 .facts .facts__offer { padding: 1rem; border-radius: .8rem; background: var(--snow); color: var(--ink); }
 
 
@@ -953,7 +965,7 @@ h1 em { color: var(--blue); }
 .article-page__hero img { object-fit: cover; }
 .article-page__hero figcaption { position: absolute; inset: auto .75rem .65rem auto; padding: .32rem .5rem; border-radius: .35rem; background: oklch(20% .03 255 / .76); color: var(--snow); font-size: .65rem; }
 .article-page__hero figcaption a { color: inherit; }
-.article-page__header h1 { font-size: clamp(2.6rem, 6vw, 4.7rem); }
+.article-page__header h1 { font-size: clamp(min(2.6rem, max(2rem, 10vw)), 6vw, 4.7rem); overflow-wrap: anywhere; }
 .article-page__description { max-inline-size: 48rem; margin: 1.2rem 0 0; color: var(--ink-soft); font-size: 1.18rem; }
 .article-page__meta { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-block-start: 1.3rem; color: var(--muted); font-size: .82rem; }
 .article-page__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block-start: 1.5rem; }
@@ -1572,6 +1584,21 @@ h1 em { color: var(--blue); }
 .news-topics a { padding: .42rem .75rem; border-radius: 999px; color: var(--ink-soft); font-size: .78rem; font-weight: 680; text-decoration: none; white-space: nowrap; }
 .news-topics a:hover { color: var(--blue); background: var(--blue-soft); }
 .news-topics a[aria-current="page"] { color: var(--snow); background: var(--blue); }
+.news-archive { scroll-margin-block-start: 10.5rem; padding-block-end: clamp(3rem, 6vw, 6rem); }
+.news-archive > p { max-inline-size: 64ch; color: var(--ink-soft); margin-block: 1rem 2rem; }
+.news-archive details { border-block-start: 1px solid var(--line-strong); }
+.news-archive details:last-child { border-block-end: 1px solid var(--line-strong); }
+.news-archive summary { cursor: pointer; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 720; padding-block: 1.15rem; color: var(--blue-dark); }
+.news-archive summary span { margin-inline-start: .7rem; font-size: .88rem; font-weight: 520; color: var(--ink-soft); }
+.news-archive ul { padding: 0; list-style: none; margin: 0 0 1rem; }
+.news-archive li { display: grid; grid-template-columns: 7rem 1fr max-content; gap: .25rem 1.25rem; align-items: baseline; padding-block: 1rem; border-block-start: 1px solid var(--line); }
+.news-archive li a { color: var(--ink); font-size: 1.05rem; font-weight: 660; text-underline-offset: .2em; }
+.news-archive li a:hover { color: var(--blue); }
+.news-archive li time, .news-archive li span { color: var(--ink-soft); font-size: .86rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .news-archive li { grid-template-columns: max-content 1fr; }
+  .news-archive li a { grid-column: 1/-1; grid-row: 2; padding-block: .35rem; }
+}
 .news-latest .section-heading > p { max-inline-size: 27rem; margin: 0; color: var(--ink-soft); }
 .news-method { border-block: 1px solid oklch(100% 0 0 / .12); background: var(--ink); color: var(--snow); }
 .news-method__inner { display: grid; grid-template-columns: minmax(17rem, .65fr) minmax(0, 1.35fr); gap: clamp(3rem, 8vw, 7rem); padding-block: clamp(4.5rem, 8vw, 6.5rem); }
@@ -1968,5 +1995,23 @@ h1 em { color: var(--blue); }
   .family-guide-card:hover, .family-guide-card:focus-within,
   .plate-guide-card:hover, .plate-guide-card:focus-within {
     transform: none;
+  }
+}
+
+/* At larger text sizes the fixed-width sidebar can take up the entire
+   content area, even above the existing 720px phone breakpoint. */
+@media (min-width: 721px) {
+  main#main { container: expats-page / inline-size; }
+  @container expats-page (max-width: 42rem) {
+    .article-grid, .business-grid, .related-business-grid[data-count], .sports-grid, .explore-grid, .explore-outdoor-grid,
+    .business-profile__header, .business-profile__body, .business-profile__neighbourhoods,
+    .embassy-profile__header, .embassy-profile__body, .article-page__layout,
+    .directory-intro, .directory-submit-callout, .explore-free, .explore-memberships__heading,
+    .event-detail__header, .event-detail__layout,
+    .sports-profile .sports-profile__header, .sports-profile .sports-profile__layout,
+    .sports-profile .sports-profile__highlights ul, .explore-profile__header, .explore-profile__layout { grid-template-columns: minmax(0, 1fr); }
+    .directory-submit-callout .button { white-space: normal; }
+    .explore-profile__aside .facts, .article-aside { position: static; }
+    .article-card__actions, .business-card__actions, .sports-card__footer { flex-wrap: wrap; }
   }
 }

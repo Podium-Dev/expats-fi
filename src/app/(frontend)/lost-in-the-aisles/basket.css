@@ -1,0 +1,113 @@
+.la .la-list {
+  color: #143451;
+  background: #fff9e9;
+  border: 1px dashed #8293a2;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  font-size: 1rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.la-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+.la .la-list li,
+.la-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  border-block-start: 1px dashed #14345155;
+  text-align: left;
+}
+.la .la-result-row a {
+  border: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.la .la-result-row button,
+.la .la-list button {
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid #14345188;
+  border-radius: 2rem;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #143451;
+  background: #fff;
+  margin: 0;
+}
+.la .la-result-row button[aria-pressed='true'],
+.la .la-list button:hover,
+.la .la-result-row button:hover {
+  background: #ffe5a7;
+}
+.la .la-list li button {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.la .la-list p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+  color: #374961;
+}
+.la-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.la .la-find .la-list small {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+.la .la-find > a {
+  display: inline-block;
+  margin-top: 1.2rem;
+  font-weight: 650;
+}
+@media print {
+  body.printing-basket :is(:has(.la-list), .la-list) {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+    border: none !important;
+  }
+  body.printing-basket > :not(:has(.la-list)),
+  body.printing-basket :has(.la-list) > :not(:has(.la-list), .la-list),
+  body.printing-basket .la-list :is(button, p, div, [role='status']) {
+    display: none !important;
+  }
+  .printing-basket .la .la-list li {
+    break-inside: avoid;
+    display: block;
+    font-size: 12pt;
+  }
+  .printing-basket .la .la-list li:before {
+    content: '☐ ';
+    display: inline;
+  }
+  .printing-basket .la .la-list:after {
+    content: 'Expats.fi · Lost in the Aisles';
+    display: block;
+    margin-top: 10pt;
+  }
+}
+
+.la .la-basket-note {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin: 1rem auto 0;
+  max-width: 42ch;
+}

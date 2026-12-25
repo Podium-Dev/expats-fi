@@ -4,11 +4,14 @@ import {fridge, dairy, matches, spuds, stock} from './stock'
 import {flour,pantry} from './baking'
 import {counter} from './fish'
 import {butcher} from './cuts'
+import {Basket,ShoppingList,useBasket} from './Basket'
+export {ShoppingList} from './Basket'
 import {Pack} from './Art'
 
 export function Finder(){
   const [query,setQuery]=useState('')
   const results=matches(query)
+  const basket=useBasket()
   return <section className="la-find">
     <label htmlFor="la-lookup">What are you looking for?</label>
     <input id="la-lookup" type="search" autoComplete="off" placeholder="Try sour cream, mash or piimä…" value={query} onChange={e=>setQuery(e.target.value)}/>
@@ -18,9 +21,14 @@ export function Finder(){
       {results.map(item=>{
         const i=stock.indexOf(item)
         const shelf=pantry.findIndex(p=>p.name===item.name)
-        return <a key={item.name} href={'slug' in item ? counter+'#fish-'+item.slug : 'id' in item ? butcher+'#cut-'+item.id : shelf>=0 ? flour+'#bake-'+shelf : i<fridge.length ? dairy+'#product-'+i : spuds+'#bag-guide'}><b>{item.name}</b> · {item.en} →</a>
+        const added=basket.list.includes(item.name)
+        return <div key={item.name} className="la-result-row"><a href={'slug' in item ? counter+'#fish-'+item.slug : 'id' in item ? butcher+'#cut-'+item.id : shelf>=0 ? flour+'#bake-'+shelf : i<fridge.length ? dairy+'#product-'+i : spuds+'#bag-guide'}><b>{item.name}</b> · {item.en} →</a>
+          <button type="button" aria-label={'Shopping list · '+item.name} aria-pressed={added} onClick={()=>basket.toggle(item.name)}>{added?'✓ Added':'+ Add'}</button>
+        </div>
       })}
     </div>}
+    {basket.list.length===0 && <p className="la-basket-note">Search in either language and add ingredients to a printable Finnish–English list.</p>}
+    <Basket basket={basket}/>
   </section>
 }
 
@@ -58,35 +66,4 @@ export function Chiller(){
       <ShoppingList name={item.name}/>
     </div>
   </section>
-}
-
-export function ShoppingList({name}:{name:string}){
-  const [list,setList]=useState<string[]>([])
-  const [copied,confirm]=useState(false)
-  const key='expats-dairy-list'
-  useEffect(()=>{
-    function restore(){
-      try{
-      const names=JSON.parse(localStorage.getItem(key) || '[]')
-      if(Array.isArray(names))setList(stock.map(p=>p.name).filter(n=>names.includes(n)))
-    }catch{}
-    }
-    restore()
-    window.addEventListener('storage',restore)
-    return ()=>{
-      window.removeEventListener('storage',restore)
-    }
-  },[])
-  function toggle(n:string){
-    const next=list.includes(n)?list.filter(x=>x!==n):[...list,n]
-    setList(next)
-    confirm(false)
-    try{localStorage.setItem(key,JSON.stringify(next))}catch{}
-  }
-  return <>
-      <button className="la-add" onClick={()=>toggle(name)}>{list.includes(name)?'✓ Remove from list':'+ Add to shopping list'}</button>
-      {list.length>0 && <div className="la-list"><small>Ostoslista · tap to remove</small>
-        {list.map(n=><button key={n} onClick={()=>toggle(n)}>{n} ×</button>)}
-        <button onClick={async()=>{try{await navigator.clipboard.writeText(list.join('\n'));confirm(true)}catch{window.prompt('Copy your list',list.join(', '))}}}>{copied?'Copied!':'Copy list'}</button></div>}
-  </>
 }

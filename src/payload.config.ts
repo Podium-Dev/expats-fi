@@ -6,6 +6,7 @@ import { buildConfig, type CollectionConfig } from 'payload'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
+import { GuideProviders } from './collections/GuideProviders'
 import { Articles } from './collections/Articles'
 import { Businesses } from './collections/Businesses'
 import { BusinessSubmissions } from './collections/BusinessSubmissions'
@@ -54,7 +55,7 @@ export default buildConfig({
       titleSuffix: ' | Expats.fi',
     },
   },
-  collections: [Users, Members, Articles, NewsStories, Businesses, BusinessSubmissions, CommunityPosts, CommunityComments, CommunityReports, Embassies, Events, LearningPaths, LearningResources, Media, PracticeGroups, YkiResources].map(withDateDisplay),
+  collections: [Users, Members, Articles, GuideProviders, NewsStories, Businesses, BusinessSubmissions, CommunityPosts, CommunityComments, CommunityReports, Embassies, Events, LearningPaths, LearningResources, Media, PracticeGroups, YkiResources].map(withDateDisplay),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'local-development-secret-change-me',
   serverURL,

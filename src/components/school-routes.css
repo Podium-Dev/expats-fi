@@ -1,0 +1,36 @@
+.school-routes dl {
+  margin: 1.5rem 0 2rem;
+  border-top: 2px solid var(--blue-dark);
+}
+.school-routes dl > div {
+  padding: 1.25rem 0;
+  display: grid;
+  grid-template-columns: minmax(8rem, 27%) 1fr;
+  gap: 0.5rem 1.3rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+.school-routes dt {
+  font-weight: 720;
+  line-height: 1.48;
+  color: var(--blue-dark);
+}
+.school-routes dd {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.school-routes a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+.school-routes h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.8rem;
+}
+@media (max-width: 640px) {
+  .school-routes dl > div {
+    grid-template-columns: 1fr;
+  }
+}

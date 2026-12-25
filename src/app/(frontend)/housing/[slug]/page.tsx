@@ -47,7 +47,10 @@ export default async function HousingGuidePage({ params }: { params: Promise<{ s
           <a className="text-link" href="https://www.vuokraovi.com/en">Vuokraovi (English)</a> ·{' '}
           <a className="text-link" href="https://asunnot.oikotie.fi/vuokra-asunnot">Oikotie (Finnish)</a> ·{' '}
           <Link className="text-link" href="/start-here/moving-to-finland-cost-calculator/#calculator">Budget for rent and deposit</Link>
+          {' · '}<Link className="text-link" href="/resources/guide-housing-furnished-apartments-in-finland/">Compare temporary furnished stays in Helsinki →</Link>
         </p>
+      ) : slug === 'lease-deposit-and-moving-in' || slug === 'repairs-rent-trouble-and-moving-out' ? (
+        <p>Moving day coming up? <Link className="text-link" href="/businesses/mik-oy/">Local moves and cleaning in Uusimaa and Lahti</Link> · <Link className="text-link" href="/resources/guide-moving-to-finland-international-movers/">International movers and customs</Link></p>
       ) : undefined}
     />
   )

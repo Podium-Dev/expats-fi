@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CircleMarker as LeafletCircleMarker, Map as LeafletMap, Marker as LeafletMarker } from 'leaflet'
 
 import { playgroundGoogleMapsUrl, playgroundHslRouteUrl } from '@/data/helsinki-playgrounds'
+import { addMapTiles, MapUnavailable } from './MapAvailability'
 import { useNearViewport } from '@/hooks/useNearViewport'
 
 export type PlaygroundMapItem = {
@@ -43,6 +44,7 @@ function PlaygroundMapCanvas({ playgrounds, selectedId, userLocation, resetViewK
   resetViewKey: number
   onSelect: (id: string) => void
 }) {
+  const [failed, setFailed] = useState(false)
   const [containerRef, shouldLoad] = useNearViewport<HTMLDivElement>()
   const mapRef = useRef<LeafletMap | null>(null)
   const markersRef = useRef(new Map<string, LeafletMarker>())
@@ -55,7 +57,7 @@ function PlaygroundMapCanvas({ playgrounds, selectedId, userLocation, resetViewK
   }, [onSelect])
 
   useEffect(() => {
-    if (!shouldLoad || !containerRef.current || !playgrounds.length) return
+    if (failed || !shouldLoad || !containerRef.current || !playgrounds.length) return
 
     let cancelled = false
     const markers = markersRef.current
@@ -70,10 +72,7 @@ function PlaygroundMapCanvas({ playgrounds, selectedId, userLocation, resetViewK
       })
       mapRef.current = map
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19,
-      }).addTo(map)
+      addMapTiles(L, map, () => { if (!cancelled) setFailed(true) })
 
       const bounds = L.latLngBounds([])
       const playgroundLayer = L.layerGroup()
@@ -136,7 +135,7 @@ function PlaygroundMapCanvas({ playgrounds, selectedId, userLocation, resetViewK
       map.on('zoomend', updateVisibleLayer)
     }
 
-    createMap()
+    createMap().catch(() => { if (!cancelled) setFailed(true) })
 
     return () => {
       cancelled = true
@@ -146,7 +145,7 @@ function PlaygroundMapCanvas({ playgrounds, selectedId, userLocation, resetViewK
       mapRef.current?.remove()
       mapRef.current = null
     }
-  }, [containerRef, playgrounds, resetViewKey, shouldLoad])
+  }, [failed, containerRef, playgrounds, resetViewKey, shouldLoad])
 
   useEffect(() => {
     if (!userLocation || !mapRef.current) return
@@ -188,6 +187,7 @@ function PlaygroundMapCanvas({ playgrounds, selectedId, userLocation, resetViewK
     else mapRef.current.flyTo(position, zoom, { duration: 0.65 })
   }, [playgrounds, selectedId])
 
+  if (failed) return <MapUnavailable retry={() => setFailed(false)} />
   return <div className="event-map__canvas" ref={containerRef} role="region" aria-busy={!shouldLoad} aria-label="Interactive map of Helsinki staffed playgrounds" />
 }
 

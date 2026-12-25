@@ -46,3 +46,39 @@ test('external actions stay specific to the guide', () => {
   assert.ok(sourceFor('guide-living-in-finland-tax')?.[2].includes('vero.fi'))
   assert.equal(sourceFor('unrelated'), undefined)
 })
+
+test('task synonyms preserve meaning, qualification and publication state', () => {
+  const cases = [
+    ['sähkösopimus', 'housing-and-utilities'],
+    ['student apartment Helsinki', 'student-housing'],
+    ['serviced apartments', 'furnished-apartments'],
+    ['compare accountants', 'english-speaking-accountants'],
+    ['toiminimi accountant', 'english-speaking-accountants'],
+    ['driving licence exchange', 'living-in-finland-driving'],
+    ['phone number without bank ID', 'media-telephone'],
+    ['removals from Ireland to Finland', 'international-movers'],
+    ['family lawyer', 'entrepreneurship-lawyers'],
+    ['Finnish flour', 'flour-power'],
+    ['compare quotes', '/compare/'],
+    ['sponsored listings', '/partners/'],
+  ]
+  for (const [phrase, part] of cases) assert.ok(shortcutFor(phrase)?.[2].includes(part), phrase)
+  for (const phrase of [
+    'phone repair',
+    'school jobs',
+    'food allergy',
+    'bank fraud',
+    'sponsorship visa',
+    'Facebook accountant course',
+    'electrical engineer',
+  ]) {
+    assert.equal(shortcutFor(phrase), undefined, phrase)
+  }
+  assert.equal(shortcutFor('international movers', new Set()), undefined)
+  assert.equal(shortcutFor('legal aid', new Set()), undefined)
+  assert.equal(
+    shortcutFor('tax card', new Set(['guide-living-in-finland-tax']))?.[2],
+    '/resources/guide-living-in-finland-tax/',
+  )
+  assert.equal(shortcutFor('compare providers', new Set())?.[2], '/compare/')
+})

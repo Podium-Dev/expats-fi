@@ -1,3 +1,18 @@
+import * as leavingHousing from './20261225_193000_leaving_and_housing';
+import * as hslSource from './20261225_190000_fare_pilot_source';
+import * as teamAccommodation from './20261225_183000_team_accommodation';
+import * as registerUpdates from './20261225_180000_official_register_updates';
+import * as removalsPlanning from './20261225_173000_removals_planning';
+import * as supermarket from './20261225_170000_supermarket_guide';
+import * as adviceLicences from './20261225_163000_advice_and_licences';
+import * as housingArrival from './20261225_160000_housing_arrival';
+import * as relocation from './20261225_153000_relocation_comparison';
+import * as firstServices from './20261225_150000_first_account_and_prepaid';
+import * as accountants from './20261225_143000_accountant_comparison';
+import * as activity from './20261225_140000_provider_activity';
+import * as arrivalGuides from './20261225_133000_editable_arrival_guides';
+import * as comparisonTables from './20261225_115900_comparison_tables';
+import * as references from './20261225_120000_repair_guide_references';
 import * as holidayDates from './20261215_125800_publish_holiday_dates';
 import * as rentComparison from './20261216_062400_publish_rent_comparison';
 import * as studentTimetable from './20261213_103000_student_timetable';
@@ -388,4 +403,19 @@ export const migrations = [
   {...studentTimetable, name: '20261213_103000_student_timetable'},
   {...holidayDates, name: '20261215_125800_publish_holiday_dates'},
   {...rentComparison, name: '20261216_062400_publish_rent_comparison'},
+  {...comparisonTables, name: '20261225_115900_comparison_tables'},
+  {...references, name: '20261225_120000_repair_guide_references'},
+  {...arrivalGuides, name: '20261225_133000_editable_arrival_guides'},
+  {...activity, name: '20261225_140000_provider_activity'},
+  {...accountants, name: '20261225_143000_accountant_comparison'},
+  {...firstServices, name: '20261225_150000_first_account_and_prepaid'},
+  {...relocation, name: '20261225_153000_relocation_comparison'},
+  {...housingArrival, name: '20261225_160000_housing_arrival'},
+  {...adviceLicences, name: '20261225_163000_advice_and_licences'},
+  {...supermarket, name: '20261225_170000_supermarket_guide'},
+  {...removalsPlanning, name: '20261225_173000_removals_planning'},
+  {...registerUpdates, name: '20261225_180000_official_register_updates'},
+  {...teamAccommodation, name: '20261225_183000_team_accommodation'},
+  {...hslSource, name: '20261225_190000_fare_pilot_source'},
+  {...leavingHousing, name: '20261225_193000_leaving_and_housing'},
 ];

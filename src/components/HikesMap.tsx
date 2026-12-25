@@ -5,6 +5,7 @@ import type { Map as LeafletMap, Marker as LeafletMarker } from 'leaflet'
 
 import type { HikeGuide } from '@/data/hikes'
 import { hikeGoogleMapsUrl, hikeHslUrl } from '@/data/hikes'
+import { addMapTiles, MapUnavailable } from './MapAvailability'
 import { useNearViewport } from '@/hooks/useNearViewport'
 
 function HikesMapCanvas({ hikes, selectedSlug, onSelect }: {
@@ -12,6 +13,7 @@ function HikesMapCanvas({ hikes, selectedSlug, onSelect }: {
   selectedSlug?: string
   onSelect: (slug: string) => void
 }) {
+  const [failed, setFailed] = useState(false)
   const [containerRef, shouldLoad] = useNearViewport<HTMLDivElement>()
   const mapRef = useRef<LeafletMap | null>(null)
   const markersRef = useRef(new Map<string, LeafletMarker>())
@@ -20,7 +22,7 @@ function HikesMapCanvas({ hikes, selectedSlug, onSelect }: {
   useEffect(() => { selectRef.current = onSelect }, [onSelect])
 
   useEffect(() => {
-    if (!shouldLoad || !containerRef.current || !hikes.length) return
+    if (failed || !shouldLoad || !containerRef.current || !hikes.length) return
 
     let cancelled = false
     const markers = markersRef.current
@@ -31,10 +33,7 @@ function HikesMapCanvas({ hikes, selectedSlug, onSelect }: {
 
       const map = L.map(containerRef.current, { scrollWheelZoom: false, zoomControl: true })
       mapRef.current = map
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19,
-      }).addTo(map)
+      addMapTiles(L, map, () => { if (!cancelled) setFailed(true) })
 
       const bounds = L.latLngBounds([])
       hikes.forEach((hike, index) => {
@@ -55,14 +54,14 @@ function HikesMapCanvas({ hikes, selectedSlug, onSelect }: {
       map.fitBounds(bounds, { padding: [44, 44], maxZoom: 11 })
     }
 
-    createMap()
+    createMap().catch(() => { if (!cancelled) setFailed(true) })
     return () => {
       cancelled = true
       markers.clear()
       mapRef.current?.remove()
       mapRef.current = null
     }
-  }, [containerRef, hikes, shouldLoad])
+  }, [failed, containerRef, hikes, shouldLoad])
 
   useEffect(() => {
     if (!selectedSlug || !mapRef.current) return
@@ -74,6 +73,7 @@ function HikesMapCanvas({ hikes, selectedSlug, onSelect }: {
     else mapRef.current.flyTo(point, 12, { duration: .65 })
   }, [hikes, selectedSlug])
 
+  if (failed) return <MapUnavailable retry={() => setFailed(false)} />
   return <div className="event-map__canvas" ref={containerRef} role="region" aria-busy={!shouldLoad} aria-label="Interactive map of walks and hiking areas around Helsinki" />
 }
 

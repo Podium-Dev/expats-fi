@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   experimental: {
     globalNotFound: true,
+    ...(process.env.EXPATS_DISABLE_DEV_CACHE === '1' ? { turbopackFileSystemCacheForDev: false } : {}),
   },
   turbopack: {
     root: projectRoot,

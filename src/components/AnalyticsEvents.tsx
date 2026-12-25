@@ -3,6 +3,8 @@
 import { useReportWebVitals } from 'next/web-vitals'
 import { useEffect } from 'react'
 
+import { privacySnapshot } from '@/lib/privacy-choice'
+import { parseProviderClick } from '@/lib/provider-activity'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 
 type TrackedElement = HTMLElement & {
@@ -14,11 +16,40 @@ type TrackedElement = HTMLElement & {
   }
 }
 
+// Avoid accidental double taps within a page. Totals remain directional, never billable leads.
+const recent = new Map<string, number>()
+
 function trackElement(element: TrackedElement) {
   const eventName = element.dataset.analyticsEvent
-  if (!eventName) return
+  if (!eventName || privacySnapshot() !== 'analytics') return
+
+  if (eventName === 'provider_opened') {
+    const click = parseProviderClick({
+      providerId: Number(element.dataset.providerId),
+      guide: element.dataset.providerGuide,
+      action: element.dataset.providerAction,
+      placement: element.dataset.analyticsPosition,
+    })
+    if (!click) return
+    const key = [eventName, click.providerId, click.placement, click.action].join(':')
+    const now = Date.now()
+    if (now - (recent.get(key) ?? 0) < 1500) return
+    recent.set(key, now)
+    void fetch('/api/provider-activity/', {
+      method: 'POST',
+      keepalive: true,
+      credentials: 'omit',
+      referrerPolicy: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(click),
+    }).catch(() => {})
+  }
 
   if ((eventName === 'business_contact_clicked' || eventName === 'business_website_clicked') && element.dataset.analyticsLabel) {
+    const key = [eventName, element.dataset.analyticsLabel, element.dataset.analyticsPosition].join(':')
+    const now = Date.now()
+    if (now - (recent.get(key) ?? 0) < 1500) return
+    recent.set(key, now)
     void fetch('/api/directory-click/', {
       method: 'POST',
       keepalive: true,
@@ -54,6 +85,11 @@ export function AnalyticsEvents() {
       if (!(target instanceof Element)) return
       const tracked = target.closest<TrackedElement>('[data-analytics-event]')
       if (tracked && tracked.tagName !== 'FORM') trackElement(tracked)
+      else {
+        const profile = target.closest<HTMLAnchorElement>('.arrival-opening a[href^="/businesses/"]')
+        const slug = profile?.pathname.match(/^\/businesses\/([a-z0-9-]+)\/?$/)?.[1]
+        if (slug) trackAnalyticsEvent('business_profile_opened', { item_label: slug, item_position: 'arrival_guide' })
+      }
     }
 
     function handleSubmit(event: SubmitEvent) {

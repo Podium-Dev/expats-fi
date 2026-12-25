@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { canManageUsers, isSuperAdmin, isSuperAdminEmail, userRoles } from '@/lib/admin-access'
+import { canManageContent, canManageUsers, isSuperAdmin, isSuperAdminEmail, userRoles } from '@/lib/admin-access'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -11,7 +11,9 @@ export const Users: CollectionConfig = {
     defaultColumns: ['email', 'name', 'role', 'updatedAt'],
   },
   access: {
-    read: ({ req: { user } }) => canManageUsers(user),
+    // Payload refreshes the signed-in editor via findByID when publishing a form.
+    read: ({ id, req: { user } }) =>
+      (canManageContent(user) && id != null && String(id) === String(user.id)) || canManageUsers(user),
     create: async ({ data, req }) => {
       if (canManageUsers(req.user)) return true
       if (!isSuperAdminEmail(data?.email)) return false

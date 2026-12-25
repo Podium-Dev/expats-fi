@@ -1,4 +1,5 @@
 'use client'
+import { addMapTiles } from './MapAvailability'
 import { useEffect, useRef, useState } from 'react'
 const centres: Record<string, [number, number]> = {
   Helsinki: [60.17, 24.94],
@@ -17,16 +18,16 @@ export function BusinessMap({ areas }: { areas: { city: string; count: number; h
   const [open, setOpen] = useState(false)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
-    if (!open) return
+    if (!open || failed) return
     let active = true
     let map: import('leaflet').Map | undefined
     import('leaflet')
       .then((L) => {
         if (!active || !ref.current) return
         map = L.map(ref.current, { scrollWheelZoom: false })
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        }).addTo(map)
+        addMapTiles(L, map, () => {
+          if (active) setFailed(true)
+        })
         const bounds = L.latLngBounds([])
         for (const area of areas) {
           const point = centres[area.city]
@@ -47,7 +48,7 @@ export function BusinessMap({ areas }: { areas: { city: string; count: number; h
       active = false
       map?.remove()
     }
-  }, [areas, open])
+  }, [areas, open, failed])
   if (!areas.some((a) => Array.isArray(centres[a.city]))) return null
   return (
     <details className="action-panel" onToggle={(e) => setOpen(e.currentTarget.open)}>
@@ -56,6 +57,15 @@ export function BusinessMap({ areas }: { areas: { city: string; count: number; h
         Markers show city centres, not shop entrances. Choose a city to filter the directory. Tiles load from
         OpenStreetMap.
       </p>
+      {open && failed && (
+        <p role="status">
+          Map unavailable. Choose a city below or{' '}
+          <button type="button" onClick={() => setFailed(false)}>
+            retry the map
+          </button>
+          .
+        </p>
+      )}
       {open && !failed && <div ref={ref} style={{ height: 340, isolation: 'isolate' }} />}
       <div className="quick-links">
         {areas.map((a) => (

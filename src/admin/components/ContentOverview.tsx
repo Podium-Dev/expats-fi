@@ -1,3 +1,5 @@
+import { PlacementOverview } from './PlacementOverview'
+import { guideSlugs } from '@/lib/guide-listings'
 import { displayDate } from '@/lib/display-date'
 import config from '@payload-config'
 import Link from 'next/link'
@@ -28,6 +30,7 @@ const editorialStatusLabels: Record<(typeof activeEditorialStatuses)[number], st
   'site-improvement': 'Possible site improvement',
 }
 
+const comparisonQuery = new URLSearchParams(Object.values(guideSlugs).map((slug, index) => [`where[slug][in][${index}]`, slug])).toString()
 const editorialQueueHref = '/admin/collections/community-posts?where%5BeditorialStatus%5D%5Bin%5D%5B0%5D=watch&where%5BeditorialStatus%5D%5Bin%5D%5B1%5D=article&where%5BeditorialStatus%5D%5Bin%5D%5B2%5D=event&where%5BeditorialStatus%5D%5Bin%5D%5B3%5D=site-improvement'
 
 async function countCollection(payload: Awaited<ReturnType<typeof getPayload>>, collection: CollectionSlug, where?: Where): Promise<number> {
@@ -220,6 +223,8 @@ export default async function ContentOverview() {
       <Link className="expats-admin-dashboard__primary-action" href="/">View public site <span aria-hidden="true">↗</span></Link>
       </div>
 
+      <PlacementOverview />
+
       <div className="expats-admin-dashboard__metrics">
         {cards.map((metric) => <MetricCard key={metric.label} metric={metric} />)}
       </div>
@@ -338,6 +343,8 @@ export default async function ContentOverview() {
         <section className="expats-admin-dashboard__panel" aria-labelledby="expats-admin-quick-actions">
           <div className="expats-admin-dashboard__panel-heading"><div><p className="expats-admin-dashboard__eyebrow">Shortcuts</p><h3 id="expats-admin-quick-actions">Common actions</h3></div></div>
           <div className="expats-admin-dashboard__actions">
+            <Link href={`/admin/collections/articles?${comparisonQuery}`}><strong>Edit comparison guides</strong><span>Movers, stays, relocation and accounting</span><b aria-hidden="true">→</b></Link>
+            <Link href="/admin/collections/guide-providers"><strong>Manage guide providers</strong><span>Review listings, sponsorships and expiry dates</span><b aria-hidden="true">→</b></Link>
             <Link href="/admin/collections/articles/create"><strong>Write a guide</strong><span>Start a draft article</span><b aria-hidden="true">＋</b></Link>
             <Link href="/admin/collections/news-stories/create"><strong>Write a news story</strong><span>Start with context and checked sources</span><b aria-hidden="true">＋</b></Link>
             <Link href="/admin/collections/businesses/create"><strong>Add a business</strong><span>Create a directory profile</span><b aria-hidden="true">＋</b></Link>

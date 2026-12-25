@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Map as LeafletMap, Marker as LeafletMarker } from 'leaflet'
 
 import type { CityEvent } from '@/data/events'
+import { addMapTiles, MapUnavailable } from './MapAvailability'
 import { useNearViewport } from '@/hooks/useNearViewport'
 
 type MappedEvent = CityEvent & { coordinates: NonNullable<CityEvent['coordinates']> }
@@ -29,6 +30,7 @@ function MapCanvas({ events, selectedSlug, onSelect, compact = false }: {
   onSelect?: (slug: string) => void
   compact?: boolean
 }) {
+  const [failed, setFailed] = useState(false)
   const [containerRef, shouldLoad] = useNearViewport<HTMLDivElement>()
   const mapRef = useRef<LeafletMap | null>(null)
   const markersRef = useRef(new Map<string, LeafletMarker>())
@@ -39,7 +41,7 @@ function MapCanvas({ events, selectedSlug, onSelect, compact = false }: {
   }, [onSelect])
 
   useEffect(() => {
-    if (!shouldLoad || !containerRef.current || !events.length) return
+    if (failed || !shouldLoad || !containerRef.current || !events.length) return
 
     let cancelled = false
     const markers = markersRef.current
@@ -54,10 +56,7 @@ function MapCanvas({ events, selectedSlug, onSelect, compact = false }: {
       })
       mapRef.current = map
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19,
-      }).addTo(map)
+      addMapTiles(L, map, () => { if (!cancelled) setFailed(true) })
 
       const bounds = L.latLngBounds([])
 
@@ -94,7 +93,7 @@ function MapCanvas({ events, selectedSlug, onSelect, compact = false }: {
       else map.fitBounds(bounds, { padding: compact ? [24, 24] : [44, 44], maxZoom: 13 })
     }
 
-    createMap()
+    createMap().catch(() => { if (!cancelled) setFailed(true) })
 
     return () => {
       cancelled = true
@@ -102,7 +101,7 @@ function MapCanvas({ events, selectedSlug, onSelect, compact = false }: {
       mapRef.current?.remove()
       mapRef.current = null
     }
-  }, [compact, containerRef, events, shouldLoad])
+  }, [failed, compact, containerRef, events, shouldLoad])
 
   useEffect(() => {
     if (!selectedSlug) return
@@ -116,6 +115,7 @@ function MapCanvas({ events, selectedSlug, onSelect, compact = false }: {
     marker.openPopup()
   }, [events, selectedSlug])
 
+  if (failed) return <MapUnavailable retry={() => setFailed(false)} compact={compact} />
   return <div className="event-map__canvas" data-compact={compact || undefined} ref={containerRef} role="region" aria-busy={!shouldLoad} aria-label={compact ? `Map showing ${events[0]?.location}` : 'Interactive map of Helsinki event locations'} />
 }
 
@@ -152,6 +152,7 @@ export function EventsMap({ events }: { events: CityEvent[] }) {
 }
 
 export function EventLocationMap({ event }: { event: CityEvent }) {
+  const [showMap, setShowMap] = useState(false)
   const mappedEvent = event.coordinates ? event as MappedEvent : null
 
   if (!mappedEvent) {
@@ -161,7 +162,13 @@ export function EventLocationMap({ event }: { event: CityEvent }) {
   return (
     <div className="event-location-card">
       <div><p className="eyebrow">On the map</p><strong>{event.location}</strong></div>
-      <MapCanvas compact events={[mappedEvent]} selectedSlug={event.slug} />
+      {showMap ? <MapCanvas compact events={[mappedEvent]} selectedSlug={event.slug} /> : (
+        <div className="venue-map-prompt">
+          <span>{event.address}</span>
+          <button type="button" className="button button--small" onClick={() => setShowMap(true)}>Show venue map</button>
+          <small>Loads tiles from OpenStreetMap.</small>
+        </div>
+      )}
       <a href={googleMapsUrl(event)} target="_blank" rel="noreferrer">Directions in Google Maps <span aria-hidden="true">↗</span></a>
     </div>
   )

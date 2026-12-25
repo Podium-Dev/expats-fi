@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/JsonLd'
-import { representationLabels, representationSummary } from '@/lib/embassies'
+import { embassyBase, representationLabels, representationSummary } from '@/lib/embassies'
 import { getEmbassy } from '@/lib/content'
 import { absoluteUrl, breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
 
@@ -90,7 +90,7 @@ export default async function EmbassyPage({ params }: { params: Promise<{ slug: 
               <section aria-labelledby="mission-abroad-heading">
                 <p className="eyebrow">The mission is outside Finland</p>
                 <h2 id="mission-abroad-heading">Do not book the journey first.</h2>
-                <p>{embassy.country}’s accredited mission is listed in {embassy.city}, {embassy.hostCountry}. Contact it before travelling or posting original documents. Ask whether the matter can be handled remotely, through an honorary consulate in Finland or during a visiting consular session.</p>
+                <p>{embassy.country}’s accredited mission is listed in {embassyBase(embassy)}. Contact it before travelling or posting original documents. Ask whether the matter can be handled remotely, through an honorary consulate in Finland or during a visiting consular session.</p>
               </section>
             )}
 
@@ -108,7 +108,7 @@ export default async function EmbassyPage({ params }: { params: Promise<{ slug: 
           <div className="verification-callout"><strong>Check before you visit or send documents</strong><p>Opening hours, appointment rules, addresses and consular responsibilities change. Confirm the current details with the mission or the Finnish diplomatic directory first.</p></div>
         </section>
         <aside className="facts embassy-facts">
-          <div><strong>Based in</strong><span>{embassy.city}, {embassy.hostCountry}</span></div>
+          <div><strong>Based in</strong><span>{embassyBase(embassy)}</span></div>
           <div><strong>Representation</strong><span>{representationLabels[embassy.representationType]}</span></div>
           <div><strong>Last checked</strong><span>{displayDate(embassy.lastVerifiedAt)}</span></div>
           {embassy.website && <div><strong>Mission website</strong><a href={embassy.website} target="_blank" rel="noreferrer">Open official website ↗</a></div>}

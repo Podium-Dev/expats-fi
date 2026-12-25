@@ -52,8 +52,7 @@ export default async function EmbassiesPage({ searchParams }: { searchParams: Pr
       </header>
       <section className="shell listing-section" aria-label="Embassy directory">
 
-        <form className="filter-form embassy-filter" action="/embassies/#missions" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="embassies">
-          {view === 'map' ? <input type="hidden" name="view" value="map" /> : null}
+        <form id="mission-filters" className="filter-form embassy-filter" action="/embassies/#missions" method="get" role="search" data-analytics-event="search_submitted" data-analytics-section="embassies">
           <label>Country or city<input list="countries" name="q" defaultValue={q} placeholder="India, Helsinki, Stockholm…" /></label>
           <label>Region<select name="region" defaultValue={region}><option value="">All regions</option>{regions.map((item) => <option key={item}>{item}</option>)}</select></label>
           <label>Representation<select name="type" defaultValue={type}><option value="">All types</option>{representationTypes.map((item) => <option key={item} value={item}>{representationLabels[item]}</option>)}</select></label>
@@ -61,7 +60,7 @@ export default async function EmbassiesPage({ searchParams }: { searchParams: Pr
         </form><datalist id="countries">{allEmbassies.map(e=><option key={e.slug} value={e.country}/>)}</datalist>
         <div id="missions" className="filter-target"><p>Matches include missions based in another country. Check the host city before travelling.</p></div>
         <EmbassyDirectoryView key={[q,region,type,view].join('|')} embassies={embassies} initialView={view === 'map' ? 'map' : 'list'} />
-        <div className="source-notice"><strong>Official starting point</strong><p>Representation details can change. Records were checked against the Finnish Ministry for Foreign Affairs’ Helsinki Diplomatic List on 03-08-2026.</p><a href="https://um.fi/the-helsinki-diplomatic-list" target="_blank" rel="noreferrer">Open the official diplomatic list ↗</a></div>
+        <div className="source-notice"><strong>Official starting point</strong><p>Each country page shows its last review date. Confirm the office and visiting address in the Finnish Ministry for Foreign Affairs directory before travelling.</p><a href="https://um.fi/representation-of-foreign-states-in-finland-or-in-the-nearest-country-to-finland" target="_blank" rel="noreferrer">Open the official directory ↗</a></div>
       </section>
     </main>
   )
