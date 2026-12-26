@@ -286,6 +286,7 @@ export const shortcuts = [
     'Finnish citizenship and the civic knowledge requirement',
     '/resources/guide-moving-to-finland-citizenship/',
   ],
+  ['Business tax', 'VAT and prepayments for a business', '/resources/guide-entrepreneurship-taxation/'],
   ['Sales tax', 'Read the VAT on a Finnish receipt', '/resources/guide-shopping-in-finland-sales-tax/'],
   [
     'Start a business',
@@ -423,6 +424,7 @@ const taskPhrases: Array<[string, RegExp]> = [
     /^(?:(?:finnish )?citizenship(?: test| application| requirements)?(?: 2027)?|kansalaisuuskoe|civic knowledge|naturali[sz]ation)$/,
   ],
   ['Kela card', /^(?:kela kortti|kelakortti|omakela|y ?77e)$/],
+  ['Business tax', /^(?:company|corporate|business) tax(?: registration)?$/],
   ['Sales tax', /^(?:sales tax|verollinen|veroton|(?:finnish )?(?:vat|alv) receipt)$/],
   [
     'Start a business',

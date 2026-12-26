@@ -39,6 +39,8 @@ test('related topics favour specific phrases, only use published guides and leav
     'Does the rent include internet in this building?': 'media-isp',
     'How do I get a Finnish personal identity code?': 'registration',
     'We have questions about a ferry from Tallinn': 'cruises',
+    'Can I change my package holiday?': 'finnish-travel-agencies',
+    'Where can I check local services?': 'living-in-finland-index',
     'My wages are missing': 'employment-law-and-disputes',
     'What do I need for my tax card?': 'living-in-finland-tax',
   })) {
@@ -47,4 +49,13 @@ test('related topics favour specific phrases, only use published guides and leav
   }
   for (const q of ['How can I apply?', 'Finland', 'Can you help me please?', 'boarding school'])
     assert.deepEqual(relatedGuideSlugs(q, published), [])
+})
+
+test('business taxes and taxes on a household purchase lead to different tasks', () => {
+  for (const q of ['company tax', 'corporate taxes', 'business taxation']) {
+    assert.ok(shortcutFor(q, published)?.[2].endsWith('entrepreneurship-taxation/'))
+    assert.equal(shortcutFor(q, new Set()), undefined)
+  }
+  assert.ok(shortcutFor('sales tax', published)?.[2].endsWith('shopping-in-finland-sales-tax/'))
+  assert.ok(shortcutFor('transfer tax', published)?.[2].endsWith('housing-tax-advantages-for-housing/'))
 })

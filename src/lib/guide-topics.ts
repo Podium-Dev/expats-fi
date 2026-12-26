@@ -3,6 +3,38 @@ import { normalizeSearch } from './discovery'
 // Search hints for phrases that a reader uses before learning a service's name.
 // Only published guides in the caller's result set are eligible.
 const topics: Record<string, string[]> = {
+  'entrepreneurship-index': [
+    'business planning',
+    'business stage',
+    'business plan',
+    'starting company',
+    'business basics',
+  ],
+  'employment-index': ['career change', 'employment guide', 'employment basics', 'working Finland guide'],
+  'living-in-finland-city-by-city': [
+    'commuting budget',
+    'choose city',
+    'commute time',
+    'where live city',
+    'moving cities',
+  ],
+  'living-in-finland-index': ['daily life', 'local services', 'living costs', 'everyday life'],
+  'living-in-finland-religion': [
+    'faith community',
+    'religious services',
+    'place worship',
+    'English church',
+    'church services',
+  ],
+  'shopping-in-finland-index': ['shopping guide', 'shopping basics', 'shopping tips', 'shop Finland'],
+  'travel-finland-finnish-travel-agencies': [
+    'package holiday',
+    'package travel',
+    'travel agent',
+    'trip changes',
+    'holiday cancellation',
+  ],
+  'telecommunications-and-media-index': ['home connections', 'connection services', 'phone internet'],
   'travel-finland-public-transport': [
     'airport train',
     'airport ticket',
@@ -304,8 +336,11 @@ const topics: Record<string, string[]> = {
     'buying apartment',
     'buy flat',
     'buy home',
+    'making offer',
+    'property offer',
     'apartment budget',
     'buying home',
+    'purchase offer',
   ],
   'housing-tax-advantages-for-housing': [
     'transfer tax',
@@ -349,6 +384,7 @@ const topics: Record<string, string[]> = {
   'shopping-in-finland-online-shopping': ['online order', 'online shopping', 'delivery charge'],
   'shopping-in-finland-retailers': [
     'opening hours',
+    'buy basics',
     'shop hours',
     'aukioloajat',
     'supermarkets',
