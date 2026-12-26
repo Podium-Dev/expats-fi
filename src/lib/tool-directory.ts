@@ -70,6 +70,12 @@ const sections: Section[] = [
         'compare',
       ),
       guideTool(
+        'Rent and commuting',
+        'Compare two flats by travel time, ticket price and monthly costs.',
+        'guide-living-in-finland-city-by-city',
+        'commute',
+      ),
+      guideTool(
         'Apartment buying costs',
         'Work out the debt-free price, estimated transfer tax and monthly charges.',
         'guide-housing-buying-property-in-finland',

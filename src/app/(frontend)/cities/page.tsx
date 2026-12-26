@@ -1,13 +1,16 @@
 import { HubStructuredData } from '@/components/HubStructuredData'
+import { getArticle } from '@/lib/content'
 import Link from 'next/link'
 import { cities } from '@/data/cities'
+export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'City guides for newcomers to Finland',
   description:
     'Find local guidance, transport, health stations, libraries and recycling in Helsinki, Espoo, Vantaa, Tampere, Turku and Oulu.',
   alternates: { canonical: '/cities/' },
 }
-export default function CityIndex() {
+export default async function CityIndex() {
+  const commuting = await getArticle('guide-living-in-finland-city-by-city')
   return (
     <main id="main" className="shell section">
       <HubStructuredData
@@ -26,6 +29,13 @@ export default function CityIndex() {
           Compare rent and monthly costs across five cities →
         </Link>
       </p>
+      {commuting && (
+        <p>
+          <Link className="text-link" href={`/resources/${commuting.slug}/#commute`}>
+            Compare two homes by rent and commuting time →
+          </Link>
+        </p>
+      )}
       <div className="city-grid">
         {cities.map((c) => (
           <article key={c.slug} className="action-panel">

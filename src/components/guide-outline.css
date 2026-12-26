@@ -1,0 +1,40 @@
+.guide-outline {
+  margin-bottom: 1.65rem;
+  padding-inline: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.guide-outline summary {
+  cursor: pointer;
+  padding-block: .85rem;
+  font-size: 1rem;
+  font-weight: 720;
+}
+.guide-outline summary::marker { color: var(--blue); }
+.guide-outline summary span {
+  display: inline-block;
+  margin-inline-start: .55rem;
+  color: var(--ink-soft);
+  font-size: .875rem;
+  font-weight: 500;
+}
+.prose .guide-outline ol {
+  margin: 0;
+  padding: .2rem .25rem .75rem 1.65rem;
+  border-top: 1px solid var(--line);
+  font-size: .96rem;
+}
+.prose .guide-outline li + li { margin: 0; }
+.prose .guide-outline a {
+  display: block;
+  line-height: 1.45;
+  padding: .7rem .25rem;
+  text-underline-offset: .2em;
+}
+.prose .guide-outline + .payload-richtext > h2:first-child { margin-block-start: 0; }
+.prose .payload-richtext h2[id] { scroll-margin-block-start: 7rem; }
+@media print {
+  .guide-outline { display: none; }
+}

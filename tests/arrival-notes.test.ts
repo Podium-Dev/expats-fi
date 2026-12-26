@@ -1,3 +1,5 @@
+import { englishPlanner } from '../src/migrations/20261226_145100_english_journey_planner'
+import type { Article } from '../src/payload-types'
 import { strict as assert } from 'node:assert'
 import test from 'node:test'
 import {
@@ -54,4 +56,28 @@ test('replacement copy targets known articles and retains a printable handover',
     assert.ok((guide.html.match(/<a href="https:\/\//g) || []).length >= 4)
     assert.doesNotMatch(guide.html, /\b(2026|2027)\b|\d+\.\d+ €/i)
   }
+})
+
+test('the English HSL route is applied only to the old published airport link', () => {
+  const old = 'https://reittiopas.hsl.fi/?locale=en'
+  const content = {
+    root: {
+      type: 'root',
+      children: [
+        { type: 'link', fields: { url: old } },
+        { type: 'link', fields: { url: old + '&custom' } },
+        { type: 'text', text: old },
+      ],
+    },
+  } as unknown as Article['content']
+  const article = { slug: transportGuide.slug, content, _status: 'published' as const }
+  const changed = englishPlanner(article)
+  assert.ok(changed)
+  assert.deepEqual(changed.root.children[0], { type: 'link', fields: { url: 'https://www.hsl.fi/en' } })
+  assert.deepEqual(changed.root.children.slice(1), content.root.children.slice(1))
+  assert.deepEqual(content.root.children[0], { type: 'link', fields: { url: old } })
+  assert.equal(englishPlanner({ ...article, content: changed }), undefined)
+  assert.equal(englishPlanner({ ...article, _status: 'draft' }), undefined)
+  assert.equal(englishPlanner({ ...article, slug: 'something-else' }), undefined)
+  assert.ok(transportGuide.html.includes('href="https://www.hsl.fi/en"'))
 })

@@ -45,7 +45,7 @@ export function AirportNotes() {
   const url =
     route === 'onward'
       ? 'https://www.vr.fi/en/railway-stations-and-routes/get-to-the-airport-by-train'
-      : 'https://reittiopas.hsl.fi/?locale=en'
+      : 'https://www.hsl.fi/en'
   const text = [
     heading,
     ...steps.map((x, i) => i + 1 + '. ' + x),

@@ -25,7 +25,8 @@ export function ArticleCard({
       <h3><Link href={`/resources/${article.slug}/`} data-analytics-event="guide_opened" data-analytics-label={article.slug} data-analytics-position="title">{datesInText(title)}</Link></h3>
       <p>{datesInText(description)}</p>
       <div className="article-card__actions">
-        <Link className="text-link" href={`/resources/${article.slug}/`} data-analytics-event="guide_opened" data-analytics-label={article.slug} data-analytics-position="card_cta">Read the guide <span aria-hidden="true">→</span></Link>
+        {/* The heading link covers the card. Keep one named tab stop per guide. */}
+        <span className="text-link" aria-hidden="true">Read the guide <span>→</span></span>
         {showSave && <SaveArticleButton articleSlug={article.slug} initialSaved={saved} compact />}
       </div>
     </article>

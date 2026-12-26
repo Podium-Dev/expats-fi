@@ -150,6 +150,11 @@ export const shortcuts = [
     '/resources/guide-moving-to-finland-leaving-finland/',
   ],
   [
+    'Commute calculator',
+    'Compare rent, commuting costs and travel time',
+    '/resources/guide-living-in-finland-city-by-city/#commute',
+  ],
+  [
     'Apartment costs',
     'Estimate your cash and monthly housing charges',
     '/resources/guide-housing-buying-property-in-finland/#housing-costs',
@@ -358,6 +363,10 @@ export const shortcuts = [
 // Match an entire task, so an incidental word cannot override an unrelated query.
 // Alternate terminology is kept out of the public suggestions list.
 const taskPhrases: Array<[string, RegExp]> = [
+  [
+    'Commute calculator',
+    /^(?:(?:commute|commuting) (?:calculator|time|budget|costs?)|compare commutes?|rent and (?:commute|commuting)|tyomatka(?:kulut)?)$/,
+  ],
   [
     'Apartment costs',
     /^(?:apartment (?:buying )?(?:costs?|budget|calculator)|housing costs calculator|debt free price|apartment transfer tax|buy(?:ing)? (?:apartment|home|property))$/,

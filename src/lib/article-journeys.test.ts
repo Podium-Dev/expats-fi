@@ -71,8 +71,8 @@ test('connects health, family and study resources to the detailed hubs', () => {
 
 test('gives the remaining practical library clearer reader-facing titles', () => {
   assert.equal(
-    articleSeoTitle('guide-telecommunications-and-media-index', 'Fallback'),
-    'Phones, internet and television in Finland: getting connected',
+    articleSeoTitle('guide-telecommunications-and-media-index', 'Revised title from Payload'),
+    'Revised title from Payload',
   )
   assert.equal(
     articleSeoTitle('guide-shopping-in-finland-online-shopping', 'Revised title from Payload'),

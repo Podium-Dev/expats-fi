@@ -1,6 +1,21 @@
 import type { Article } from '@/payload-types'
 
 export const checklistTitles: Record<string, string> = {
+  'guide-living-in-finland-index': 'Local contacts for your first week',
+  'guide-living-in-finland-language-clubs-summer-camps': 'Questions for a camp organiser',
+  'guide-living-in-finland-religion': 'First visit to a local group',
+  'guide-living-in-finland-city-by-city': 'Before choosing a neighbourhood',
+  'guide-employment-index': 'First job handover',
+  'guide-entrepreneurship-index': 'First client and invoice',
+  'guide-finance-index': 'First payday and bills',
+  'guide-telecommunications-and-media-index': 'Phone and internet setup',
+  'guide-telecommunications-and-media-television': 'TV and streaming checks',
+  'guide-travel-finland-index': 'Compare two journeys',
+  'guide-travel-finland-finnish-travel-agencies': 'Travel booking records',
+  'guide-travel-finland-cruises': 'Ferry booking details',
+  'guide-travel-finland-flights': 'Early flight plan',
+  'guide-travel-finland-car-hire': 'Car rental pickup and return',
+  'guide-shopping-in-finland-index': 'Before paying for a purchase',
   'guide-living-in-finland-public-healthcare': 'Routine appointment call sheet',
   'guide-living-in-finland-seasons': 'First icy morning',
   'guide-shopping-in-finland-online-shopping': 'Your order and return records',

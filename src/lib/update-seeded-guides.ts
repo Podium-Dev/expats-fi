@@ -69,7 +69,11 @@ export async function updateSeededGuides(
       req,
     })
     if (previous && article?.reviewedAt) continue
-    if (!article || !matchesOriginalGuide(article, originalTitle, lexical, protectLinks, previous)) {
+    const matches =
+      article &&
+      (matchesOriginalGuide(article, originalTitle, lexical, protectLinks) ||
+        (previous && matchesOriginalGuide(article, originalTitle, lexical, protectLinks, previous)))
+    if (!matches) {
       payload.logger.warn('Skipped changed or unavailable guide ' + slug)
       continue
     }

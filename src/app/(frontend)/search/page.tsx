@@ -3,7 +3,7 @@ import { communityGuides } from '@/data/community'
 import { cultureGuides } from '@/data/culture'
 import { studyGuides } from '@/data/study'
 import { walkPath, walkPlans } from '@/data/walk-plans'
-import { relatedGuideSlugs } from '@/lib/guide-topics'
+import { guideForTopic, relatedGuideSlugs } from '@/lib/guide-topics'
 import { emailPath, emailTitle, emailIntro, emailTopics } from '@/data/finnish-emails'
 import { cities } from '@/data/cities'
 import { normalizeSearch, relevance, shortcutFor, shortcuts } from '@/lib/discovery'
@@ -433,6 +433,8 @@ export default async function SearchPage({
     getCommunityPosts({ query, limit: 8 }),
   ])
 
+  const published = new Set(articles.map((a) => a.slug))
+  const topic = guideForTopic(query, published)
   const hubResults: SearchResult[] = hubs
     .filter((hub) => matches(query, hub.title, hub.description, hub.keywords))
     .map((hub) => ({ href: hub.href, label: 'Section', title: hub.title, description: hub.description }))
@@ -472,6 +474,7 @@ export default async function SearchPage({
     ...articles
       .filter(
         (article) =>
+          article.slug === topic ||
           matches(
             query,
             articleSeoTitle(article.slug, article.title),
@@ -688,7 +691,6 @@ export default async function SearchPage({
     relevance(query, r.title, r.description + ' ' + r.label) +
     (r.href.startsWith('/businesses/') && normalizeSearch(r.title) === phrase ? 1 : 0)
   for (const group of groups) group.results.sort((a, b) => score(b) - score(a))
-  const published = new Set(articles.map((a) => a.slug))
   const shortcut = shortcutFor(query, published)
   const suggestions =
     !shortcut && !groups.some((group) => group.results.length)
@@ -706,9 +708,15 @@ export default async function SearchPage({
             : []
         })
       : []
+  // A full page title is more specific than a topic. For a topic such as
+  // “everyday life”, prefer the guide over an incidental phrase in a longer title.
+  const ranked = groups.flatMap((g) => g.results).sort((a, b) => score(b) - score(a))
+  const topicResult = topic && ranked.find((r) => r.href === '/resources/' + topic + '/')
   const best = shortcut
     ? { title: shortcut[1], href: shortcut[2] }
-    : groups.flatMap((g) => g.results).sort((a, b) => score(b) - score(a))[0]
+    : topicResult && normalizeSearch(ranked[0].title) !== phrase
+      ? topicResult
+      : ranked[0]
   for (const group of groups)
     group.results = group.results.filter((r) => r.href !== best?.href.split('#')[0]).slice(0, 12)
   const totalResults =

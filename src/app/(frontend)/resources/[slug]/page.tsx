@@ -10,6 +10,9 @@ import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 
 import { GuideReferences } from '@/components/GuideReferences'
+import { GuideOutline, sectionLinks } from '@/components/GuideOutline'
+import { guideOutline } from '@/lib/guide-outline'
+import { CommuteCost } from '@/components/CommuteCost'
 import { ApartmentBudget } from '@/components/ApartmentBudget'
 import { VatAmount } from '@/components/VatAmount'
 import { TaxCeiling } from '@/components/TaxCeiling'
@@ -72,6 +75,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const airport = slug === 'guide-travel-finland-public-transport'
   const broadband = slug === 'guide-telecommunications-and-media-isp'
   const seasons = slug === 'guide-living-in-finland-seasons'
+  const commuting = slug === 'guide-living-in-finland-city-by-city'
   const purchase = slug === 'guide-housing-buying-property-in-finland'
   const vat = slug === 'guide-shopping-in-finland-sales-tax' || slug === 'guide-entrepreneurship-taxation'
   const tax = slug === 'guide-living-in-finland-tax'
@@ -79,6 +83,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const articleTool = airport ? <AirportNotes />
     : broadband ? <BroadbandNotes />
     : seasons ? <DaylightPlanner today={finlandDay(new Date())} />
+    : commuting ? <CommuteCost />
     : purchase ? <ApartmentBudget />
     : vat ? <VatAmount receipt={slug === 'guide-shopping-in-finland-sales-tax'} />
     : tax ? <TaxCeiling />
@@ -86,8 +91,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     : null
   const hasHousingTerms = slug === 'guide-housing-real-estate-terms'
   const hasRoomPlan = slug === 'guide-housing-project-accommodation-in-finland'
+  const jobSearch = article.slug === 'guide-employment-finding-work'
+  const outline = guideOutline(body.root.children, jobSearch && Boolean(article.reviewedAt))
+  const converters = sectionLinks(outline)
   const renderBody = (start=0,end?:number) => (
-    <RichText data={{...body,root:{...body.root,children:body.root.children.slice(start,end)}} as SerializedEditorState} />
+    <RichText converters={converters} data={{...body,root:{...body.root,children:body.root.children.slice(start,end)}} as SerializedEditorState} />
   )
   const member = await getCurrentMember(await headers())
   const source=sourceFor(article.slug)
@@ -114,12 +122,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ]} />
         <Link className="back-link" href="/resources/">← All Finland guides</Link>
         <header className={`article-page__header${articleImage ? ' article-page__header--with-image' : ''}`}>
-          <div className="article-page__intro"><p className="eyebrow">{article.category}</p><h1>{datesInText(title)}</h1><p className="article-page__description">{datesInText(description)}</p><div className="article-page__meta"><span>Published {publishedDate}</span>{!kind && wasUpdated && <span>Updated {updatedDate}</span>}{kind ? (guide?.checkedAt && <span>Provider pages checked {displayDate(guide.checkedAt)}</span>) : <><span>{article.readingMinutes} min read</span><span>General guidance</span></>}{article.reviewedAt&&<span>Last reviewed {displayDate(article.reviewedAt)}{article.reviewedBy?' by '+article.reviewedBy:''}</span>}</div><div className="article-page__actions">{guide && <a className="button" href="#compare">Compare costs ↓</a>}{purchase && <a className="button" href="#housing-costs">Estimate buying costs ↓</a>}{vat && <a className="button" href="#vat">Calculate VAT ↓</a>}{tax && <a className="button" href="#income-ceiling">Check income limit ↓</a>}{credit && <a className="button" href="#repayments">Compare repayments ↓</a>}{seasons && <a className="button" href="#daylight">Compare daylight ↓</a>}{airport && <a className="button" href="#airport-plan">Plan your arrival ↓</a>}{broadband && <a className="button" href="#ask-landlord">Ask the landlord ↓</a>}{hasHousingTerms && <a className="button" href="#read-ad">Decode an advert ↓</a>}{hasRoomPlan && <a className="button" href="#room-plan">Plan rooms ↓</a>}{checklist && <a className="button" href="#checklist">Use checklist ↓</a>}<SaveArticleButton articleSlug={article.slug} initialSaved={saved} /><ShareButton contentType="guide" path={`/resources/${article.slug}/`} title={title} text={description} /></div></div>
+          <div className="article-page__intro"><p className="eyebrow">{article.category}</p><h1>{datesInText(title)}</h1><p className="article-page__description">{datesInText(description)}</p><div className="article-page__meta"><span>Published {publishedDate}</span>{!kind && wasUpdated && <span>Updated {updatedDate}</span>}{kind ? (guide?.checkedAt && <span>Provider pages checked {displayDate(guide.checkedAt)}</span>) : <><span>{article.readingMinutes} min read</span><span>General guidance</span></>}{article.reviewedAt&&<span>Last reviewed {displayDate(article.reviewedAt)}{article.reviewedBy?' by '+article.reviewedBy:''}</span>}</div><div className="article-page__actions">{guide && <a className="button" href="#compare">Compare costs ↓</a>}{commuting && <a className="button" href="#commute">Compare two commutes ↓</a>}{purchase && <a className="button" href="#housing-costs">Estimate buying costs ↓</a>}{vat && <a className="button" href="#vat">Calculate VAT ↓</a>}{tax && <a className="button" href="#income-ceiling">Check income limit ↓</a>}{credit && <a className="button" href="#repayments">Compare repayments ↓</a>}{seasons && <a className="button" href="#daylight">Compare daylight ↓</a>}{airport && <a className="button" href="#airport-plan">Plan your arrival ↓</a>}{broadband && <a className="button" href="#ask-landlord">Ask the landlord ↓</a>}{hasHousingTerms && <a className="button" href="#read-ad">Decode an advert ↓</a>}{hasRoomPlan && <a className="button" href="#room-plan">Plan rooms ↓</a>}{checklist && <a className="button" href="#checklist">Use checklist ↓</a>}<SaveArticleButton articleSlug={article.slug} initialSaved={saved} /><ShareButton contentType="guide" path={`/resources/${article.slug}/`} title={title} text={description} /></div></div>
           {articleImage && <figure className="article-page__hero"><Image alt={articleImage.alt} fill priority sizes="(max-width: 960px) 100vw, 42vw" src={articleImage.src} />{articleImage.credit && <figcaption>{articleImage.creditUrl ? <a href={articleImage.creditUrl} rel="noreferrer" target="_blank">Photo: {articleImage.credit}</a> : articleImage.credit}</figcaption>}</figure>}
         </header>
         {kind && guide ? <ArrivalGuide key={kind} kind={kind} content={article.content} guide={guide} providers={providers} officialLink={article.officialLink}/> : <div className="article-page__layout">
           <article className="prose">
-            {article.slug === 'guide-employment-finding-work' && (
+            <GuideOutline sections={outline.sections} />
+            {jobSearch && !article.reviewedAt && (
               <section aria-labelledby="job-search-english">
                 <h2 id="job-search-english">Where can I find English-speaking jobs in Finland?</h2>
                 <p>Start with <a href="https://www.workinfinland.com/en/open-jobs/">Work in Finland</a> for roles aimed at English speakers. Then try <a href="https://tyomarkkinatori.fi/en">Job Market Finland</a> and the careers pages of employers in the towns you’d actually move to.</p>

@@ -27,6 +27,8 @@ test('task phrases resolve to relevant destinations', () => {
     'Y-tunnus': 'entrepreneurship-establishing',
     'civic knowledge': 'citizenship',
     'apartment costs': '#housing-costs',
+    'commuting costs': '#commute',
+    työmatka: '#commute',
     school: 'schooling-in-helsinki',
     'English speaking dentist': 'teeth-cleaning',
     'what to do this weekend': 'when=weekend',

@@ -8,6 +8,7 @@ const topics: Record<string, string[]> = {
     'business stage',
     'business plan',
     'starting company',
+    'starting business',
     'business basics',
   ],
   'employment-index': ['career change', 'employment guide', 'employment basics', 'working Finland guide'],
@@ -18,23 +19,47 @@ const topics: Record<string, string[]> = {
     'where live city',
     'moving cities',
   ],
-  'living-in-finland-index': ['daily life', 'local services', 'living costs', 'everyday life'],
+  'living-in-finland-index': [
+    'first week home',
+    'first week at home',
+    'first week Finland',
+    'arkielämä',
+    'daily life',
+    'local services',
+    'living costs',
+    'everyday life',
+  ],
   'living-in-finland-religion': [
     'faith community',
     'religious services',
+    'synagogue',
+    'mosque',
+    'English service',
+    'congregation',
+    'religious community',
     'place worship',
     'English church',
     'church services',
   ],
   'shopping-in-finland-index': ['shopping guide', 'shopping basics', 'shopping tips', 'shop Finland'],
   'travel-finland-finnish-travel-agencies': [
+    'tour operator',
     'package holiday',
     'package travel',
     'travel agent',
     'trip changes',
     'holiday cancellation',
   ],
-  'telecommunications-and-media-index': ['home connections', 'connection services', 'phone internet'],
+  'telecommunications-and-media-index': [
+    'number portability',
+    'transfer number',
+    'switch operator',
+    'phone and internet',
+    'getting connected',
+    'home connections',
+    'connection services',
+    'phone internet',
+  ],
   'travel-finland-public-transport': [
     'airport train',
     'airport ticket',
@@ -59,10 +84,37 @@ const topics: Record<string, string[]> = {
     'luggage allowance',
     'baggage claim',
     'boarding pass',
+    'check flight',
+    'flight check',
+    'flight checkin',
+    'early flight',
+    'airport departures',
   ],
-  'travel-finland-cruises': ['ferry', 'cruise', 'ferry terminal', 'passenger ship'],
+  'travel-finland-cruises': [
+    'ferries',
+    'Viking Line',
+    'Tallink',
+    'Eckerö Line',
+    'Tallinn ferry',
+    'West Terminal',
+    'ferry',
+    'cruise',
+    'ferry terminal',
+    'passenger ship',
+  ],
   'travel-finland-car-hire': ['hire car', 'rent car', 'rental desk', 'car rental', 'licence deposit'],
-  'travel-finland-index': ['intercity', 'between cities', 'long distance travel'],
+  'travel-finland-index': [
+    'travel around Finland',
+    'travelling around Finland',
+    'traveling around Finland',
+    'trains and buses',
+    'bus or train',
+    'train or bus',
+    'coach travel',
+    'intercity',
+    'between cities',
+    'long distance travel',
+  ],
   'telecommunications-and-media-isp': [
     'broadband',
     'internet',
@@ -76,7 +128,17 @@ const topics: Record<string, string[]> = {
     'internet rent',
   ],
   'telecommunications-and-media-telephone': ['mobile phone', 'SIM', 'puhelinliittymä', 'Finnish number'],
-  'telecommunications-and-media-television': ['streaming', 'tv', 'watch English', 'television'],
+  'telecommunications-and-media-television': [
+    'Yle Areena',
+    'English subtitles',
+    'TV English',
+    'cable TV',
+    'watch TV',
+    'streaming',
+    'tv',
+    'watch English',
+    'television',
+  ],
   'entrepreneurship-accountancy': [
     'kirjanpito',
     'bookkeeping',
@@ -155,6 +217,7 @@ const topics: Record<string, string[]> = {
     'insurance',
     'kotivakuutus',
   ],
+  'finance-index': ['manage money', 'payday and bills', 'money Finland', 'personal finance'],
   'finance-account': ['banking credentials', 'bank ID', 'bank account', 'banking codes', 'pankkitili'],
   'finance-disputes': ['bank complaint', 'banking complaint', 'bank dispute', 'FINE dispute'],
   'finance-loans': ['loan', 'credit offer', 'borrowing costs'],
@@ -286,9 +349,24 @@ const topics: Record<string, string[]> = {
     'sunrise',
     'sunset',
   ],
-  'living-in-finland-language-clubs-summer-camps': ['summer camp', 'camp child', 'language club'],
-  'living-in-finland-finnish-jokes': ['humour', 'humor', 'Finnish jokes'],
-  'living-in-finland-fingerpori': ['wordplay', 'wordplays', 'Fingerpori'],
+  'living-in-finland-language-clubs-summer-camps': [
+    'summer camp',
+    'summer camps',
+    'camp child',
+    'language club',
+    'language clubs',
+    'kesäleiri',
+    'kielikerho',
+  ],
+  'living-in-finland-finnish-jokes': [
+    'humour',
+    'humor',
+    'Finnish jokes',
+    'dry humour',
+    'jokes work',
+    'Finnish humor',
+  ],
+  'living-in-finland-fingerpori': ['wordplay', 'wordplays', 'Fingerpori', 'Finnish puns', 'puns'],
   'moving-to-finland-registration': [
     'municipality residence',
     'identity code',
@@ -419,6 +497,20 @@ const hints = Object.entries(topics).map(([topic, phrases]) => ({
   slug: 'guide-' + topic,
   phrases: phrases.map(words),
 }))
+
+// Promote an exact topic over incidental mentions. A longer question can
+// still use these as suggestions when no page matches all the words.
+const exactTopics = new Map<string, string>()
+for (const { slug, phrases } of hints) {
+  for (const phrase of phrases) {
+    const key = phrase.join(' ')
+    if (key && !exactTopics.has(key)) exactTopics.set(key, slug)
+  }
+}
+export function guideForTopic(query: string, published: ReadonlySet<string>) {
+  const slug = exactTopics.get(normalizeSearch(query))
+  return slug && published.has(slug) ? slug : undefined
+}
 
 export function relatedGuideSlugs(query: string, published: ReadonlySet<string>) {
   const tokens = new Set(words(query))

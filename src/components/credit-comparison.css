@@ -78,11 +78,19 @@
   font-size: 1.2rem;
   font-weight: 700;
 }
+.credit-compare input[aria-invalid='true'] {
+  outline: 2px solid #a0192e;
+  outline-offset: 2px;
+}
+.credit-compare input[aria-invalid='true']:focus-visible {
+  outline: 3px double #a0192e;
+}
 .credit-compare button {
   cursor: pointer;
 }
 @media (scripting: none) {
   .credit-compare,
+  .article-page__actions a[href='#commute'],
   .article-page__actions a[href='#repayments'] {
     display: none;
   }
