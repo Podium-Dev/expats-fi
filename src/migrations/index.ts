@@ -12,6 +12,7 @@ import * as businessGuides from './20261226_130000_running_a_business';
 import * as shopGuides from './20261226_130200_finnish_shops';
 import * as jobGuides from './20261226_130600_job_applications';
 import * as housingGuides from './20261226_133800_housing_and_residence';
+import * as augustGuideVariants from './20261226_142100_august_guide_variants';
 import * as airportBroadband from './20261226_105200_airport_and_broadband';
 import * as leavingHousing from './20261225_193000_leaving_and_housing';
 import * as hslSource from './20261225_190000_fare_pilot_source';
@@ -448,4 +449,5 @@ export const migrations = [
   {...shopGuides, name: '20261226_130200_finnish_shops'},
   {...jobGuides, name: '20261226_130600_job_applications'},
   {...housingGuides, name: '20261226_133800_housing_and_residence'},
+  {...augustGuideVariants, name: '20261226_142100_august_guide_variants'},
 ];

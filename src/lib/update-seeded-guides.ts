@@ -2,9 +2,10 @@ import type { MigrateUpArgs } from '@payloadcms/db-postgres'
 import { convertHTMLToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import { JSDOM } from 'jsdom'
 import type { Article } from '../payload-types'
-import { originalGuides } from '../data/original-guides'
+import { originalGuides, type OriginalGuide } from '../data/original-guides'
 
 type Replacement = {
+  previous?: OriginalGuide
   slug: string
   originalTitle: string
   title: string
@@ -32,10 +33,10 @@ export function matchesOriginalGuide(
   originalTitle: string,
   lexical: (html: string) => { root: unknown },
   protectLinks = false,
+  original = originalGuides.find((g) => g.slug === article.slug),
 ) {
-  const original = originalGuides.find((g) => g.slug === article.slug)
   return (
-    !!original &&
+    original?.slug === article.slug &&
     article._status === 'published' &&
     article.title === originalTitle &&
     article.description === original.description &&
@@ -56,7 +57,7 @@ export async function updateSeededGuides(
 ) {
   const editorConfig = await editorConfigFactory.default({ config: payload.config })
   const lexical = (html: string) => convertHTMLToLexical({ editorConfig, html, JSDOM })
-  for (const { slug, originalTitle, title, description, readingMinutes, html } of guides) {
+  for (const { previous, slug, originalTitle, title, description, readingMinutes, html } of guides) {
     const {
       docs: [article],
     } = await payload.find({
@@ -67,7 +68,8 @@ export async function updateSeededGuides(
       draft: true,
       req,
     })
-    if (!article || !matchesOriginalGuide(article, originalTitle, lexical, protectLinks)) {
+    if (previous && article?.reviewedAt) continue
+    if (!article || !matchesOriginalGuide(article, originalTitle, lexical, protectLinks, previous)) {
       payload.logger.warn('Skipped changed or unavailable guide ' + slug)
       continue
     }
