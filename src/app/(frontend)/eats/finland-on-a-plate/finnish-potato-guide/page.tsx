@@ -93,7 +93,7 @@ export default function PotatoGuide() {
         <h2>Where we dug this up</h2>
         <p>Expats.fi · Checked 17 December 2026. Illustrations are for fun, not for identifying varieties by sight.</p>
         <p><a href="https://www.ruokavirasto.fi/globalassets/tietoa-meista/julkaisut/esitteet/kasvit/laadukas_peruna_esite.pdf#page=10">Finnish Food Authority: cooking types (PDF)</a> · <a href="https://www.martat.fi/yhdistyskanava/marttailta-aiheet/perunatasting/">Martat</a> · <a href="https://www.spk.fi/fi/perunan-historiaa/">Potato history</a> · <a href="https://finland.fi/life-society/taste-the-summer-in-finland/">ThisisFINLAND: new potatoes</a></p>
-        <p><a href="https://www.finpom.com/perunalajikkeet">Siikli</a> · <a href="https://boreal.fi/lajikkeet/perunalajikkeet/peruna/timo/">Timo</a> · <a href="https://www.energiapaju.fi/palstaviljely/rosamunda.htm">Rosamunda</a> · <a href="https://www.europotato.org/varieties/view/Nicola-E">Nicola</a> · <a href="https://jukuri.luke.fi/server/api/core/bitstreams/402ffa49-f2e9-42ab-84bf-e0ec8480b71c/content#page=37">Van Gogh (PDF)</a> · <a href="https://www.spk.fi/fi/puikula/">Puikula</a></p>
+        <p><a href="https://www.finpom.com/perunalajikkeet">Siikli</a> · <a href="https://boreal.fi/lajikkeet/perunalajikkeet/peruna/timo/">Timo</a> · <a href="https://www.energiapaju.fi/palstaviljely/rosamunda.htm">Rosamunda</a> · <a href="https://www.spk.fi/fi/nicola/">Nicola</a> · <a href="https://jukuri.luke.fi/server/api/core/bitstreams/402ffa49-f2e9-42ab-84bf-e0ec8480b71c/content#page=37">Van Gogh (PDF)</a> · <a href="https://www.spk.fi/fi/puikula/">Puikula</a></p>
         <a href={parent+'finnish-supermarket-starter-pack/'}>More supermarket survival tips →</a>
       </footer>
     </div>

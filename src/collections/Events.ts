@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { canManageContent } from '@/lib/admin-access'
+import { validateSessionDates } from '../lib/events'
 import { publicPreview } from '@/lib/admin-preview'
 
 const eventCategories = ['Music & nightlife', 'Arts & culture', 'Food & markets', 'Community & free', 'Sports & outdoors']
@@ -25,6 +26,12 @@ export const Events: CollectionConfig = {
     { name: 'category', type: 'select', required: true, options: eventCategories, index: true, admin: { position: 'sidebar' } },
     { name: 'startDate', type: 'date', required: true, index: true, admin: { position: 'sidebar', date: { pickerAppearance: 'dayOnly' } } },
     { name: 'endDate', type: 'date', required: true, index: true, admin: { position: 'sidebar', date: { pickerAppearance: 'dayOnly' } } },
+    {
+      name: 'sessionDates',
+      type: 'textarea',
+      admin: { description: 'For separate sessions only, enter every date in Helsinki time, one YYYY-MM-DD per line, earliest first. Include the start and end dates. Leave blank for one event or a continuous run.' },
+      validate: (value, { siblingData }) => validateSessionDates(value, siblingData),
+    },
     { name: 'dateLabel', type: 'text', required: true },
     { name: 'timeLabel', type: 'text', required: true },
     { name: 'location', type: 'text', required: true, index: true },
@@ -49,12 +56,14 @@ export const Events: CollectionConfig = {
         description: 'Direct official ticket page. Leave blank to use the main source URL.',
       },
     },
+    { name: 'soldOut', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar', description: 'Keep the detail page for ticket holders and remove from upcoming suggestions.' } },
     { name: 'free', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
     { name: 'familyFriendly', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
     { name: 'ageNote', type: 'text' },
     { name: 'bookingNote', type: 'textarea', required: true },
     { name: 'sourceName', type: 'text', required: true },
     { name: 'sourceUrl', type: 'text', required: true },
+    { name: 'programmeLinks', type: 'json', admin: { description: 'Optional array of { "title", "url" } links to the official programme.' } },
     { name: 'lastChecked', type: 'text', required: true, admin: { description: 'Human-readable date shown to visitors.' } },
     { name: 'transport', type: 'json', required: true, admin: { description: 'An array of { mode, advice } route tips.' } },
     { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },

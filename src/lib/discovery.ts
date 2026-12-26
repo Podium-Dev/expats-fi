@@ -93,9 +93,66 @@ export function relevance(query: string, title: string, details: string) {
 }
 export const shortcuts = [
   [
+    'Daylight',
+    'Sunrise, sunset and daylight by city',
+    '/resources/guide-living-in-finland-seasons/#daylight',
+  ],
+  [
+    'Public transport',
+    'Airport trains, tickets and public transport',
+    '/resources/guide-travel-finland-public-transport/',
+  ],
+  [
+    'Home internet',
+    'Check the broadband connection in your building',
+    '/resources/guide-telecommunications-and-media-isp/',
+  ],
+  ['Loan costs', 'Compare instalments and total repayments', '/resources/guide-finance-loans/#repayments'],
+  ['Bank fraud', 'Contact your bank immediately about suspected fraud', '/help/#crime-and-documents'],
+  ['Bank complaint', 'Dispute a charge or insurance decision', '/resources/guide-finance-disputes/'],
+  ['Home insurance', 'Compare cover for renters, travel and vehicles', '/resources/guide-finance-insurance/'],
+  [
+    'VAT calculator',
+    'Find the tax in a price or add VAT to a quote',
+    '/resources/guide-entrepreneurship-taxation/#vat',
+  ],
+  [
+    'Tax card limit',
+    'Check your annual income ceiling',
+    '/resources/guide-living-in-finland-tax/#income-ceiling',
+  ],
+  ['Payslip', 'Read your payslip and check your hours', '/resources/guide-employment-wages-conditions/'],
+  [
+    'Unpaid wages',
+    'Missing pay and the wage guarantee deadline',
+    '/resources/guide-employment-employment-law-and-disputes/',
+  ],
+  [
+    'Job offer',
+    'What to check in an employment contract',
+    '/resources/guide-employment-employment-contract/',
+  ],
+  [
+    'Jobseeker registration',
+    'Register when your job ends',
+    '/resources/guide-employment-employment-services/',
+  ],
+  ['Unemployment fund', 'Compare fund and union membership', '/resources/guide-employment-unions/'],
+  ['Events today', 'What’s on today in the Helsinki region', '/events/?when=today#events-listing'],
+  ['Free events', 'Upcoming events with free entry', '/events/?cost=free#events-listing'],
+  ['School holidays', 'School holidays and term dates by city', '/family/school-holidays-2027/'],
+  ['Public holidays', 'Finnish public and bank holidays in 2027', '/finnish-year/public-holidays-2027/'],
+  ['Job search', 'Find work in Finland', '/resources/guide-employment-finding-work/'],
+  ['Flights', 'Flying to and within Finland', '/resources/guide-travel-finland-flights/'],
+  [
     'Leaving Finland',
     'Checklist for moving away from Finland',
     '/resources/guide-moving-to-finland-leaving-finland/',
+  ],
+  [
+    'Apartment costs',
+    'Estimate your cash and monthly housing charges',
+    '/resources/guide-housing-buying-property-in-finland/#housing-costs',
   ],
   ['Housing terms', 'Read a Finnish housing advert', '/resources/guide-housing-real-estate-terms/#read-ad'],
   ['Compare services', 'Compare providers and costs in Finland', '/compare/'],
@@ -182,6 +239,12 @@ export const shortcuts = [
   ],
   ['English schools', 'English-language schooling in Helsinki', '/family/schooling-in-helsinki/'],
   ['International school', 'School options in Helsinki', '/family/schooling-in-helsinki/'],
+  ['Finnish email', 'Finnish email templates with English translations', '/learn-finnish/email-templates/'],
+  [
+    'Online shopping',
+    'Online orders, refunds, delivery and scams',
+    '/resources/guide-shopping-in-finland-online-shopping/',
+  ],
   ['YKI', 'Prepare for the YKI test', '/learn-finnish/#yki'],
   ['Emergency housing', 'Where to get housing help', '/help/#housing-trouble'],
   [
@@ -208,7 +271,70 @@ export const shortcuts = [
   ['Rental deposit', 'Leases, deposits and moving in', '/housing/lease-deposit-and-moving-in/'],
   ['Weekend', 'Helsinki events this weekend', '/events/?when=weekend#events-listing'],
   ['Daycare', 'Daycare and family services', '/family/daycare-and-preschool/'],
-  ['Kela card', 'Kela and the first 90 days', '/start-here/first-90-days-in-finland/'],
+  [
+    'Kela card',
+    'Kela applications, cards and medical care',
+    '/resources/guide-living-in-finland-social-security/',
+  ],
+  [
+    'Work permit',
+    'Working in Finland and the right to work',
+    '/resources/guide-moving-to-finland-work-and-residence-permits/',
+  ],
+  [
+    'Citizenship test',
+    'Finnish citizenship and the civic knowledge requirement',
+    '/resources/guide-moving-to-finland-citizenship/',
+  ],
+  ['Sales tax', 'Read the VAT on a Finnish receipt', '/resources/guide-shopping-in-finland-sales-tax/'],
+  [
+    'Start a business',
+    'Register a company and prepare the first invoice',
+    '/resources/guide-entrepreneurship-establishing/',
+  ],
+  [
+    'Hire staff',
+    'What to do before you hire your first employee',
+    '/resources/guide-entrepreneurship-employer-information/',
+  ],
+  [
+    'Labour market',
+    'Compare vacancies by area and working language',
+    '/resources/guide-employment-finnish-labour-market/',
+  ],
+  ['Events this week', 'Events in the next seven days', '/events/?when=week#events-listing'],
+  ['Events', 'Upcoming events around Helsinki', '/events/'],
+  [
+    'Private healthcare',
+    'Check the full price of a doctor’s visit',
+    '/resources/guide-living-in-finland-private-healthcare/',
+  ],
+  [
+    'Housing allowance',
+    'Which housing support should I check?',
+    '/resources/guide-housing-financial-support-for-housing/',
+  ],
+  [
+    'Transfer tax',
+    'Tax on housing shares and real estate',
+    '/resources/guide-housing-tax-advantages-for-housing/',
+  ],
+  ['Mortgage', 'Compare bank offers for a home loan', '/resources/guide-housing-home-loans-in-finland/'],
+  [
+    'Estate agents',
+    'Compare commissions and selling agreements',
+    '/resources/guide-housing-estate-agents-in-finland/',
+  ],
+  [
+    'Rental investment',
+    'Rental yield and cash flow',
+    '/resources/guide-housing-investment-property-in-finland/',
+  ],
+  [
+    'Selling a home',
+    'Selling, disclosures and handover',
+    '/resources/guide-housing-selling-property-in-finland/',
+  ],
   ['Jobs', 'Work and job hunting', '/resources/?category=Work%20%26%20money#resource-library'],
   ['Emergency', 'Where to get help', '/help/'],
   [
@@ -223,6 +349,7 @@ export const shortcuts = [
     'Dental care guide',
     '/resources/teeth-cleaning-in-finlands-public-dental-care-what-it-costs-and-why-everyone-pays-something-different/',
   ],
+  ['Tools', 'Calculators, checklists and calendars', '/tools/'],
   ['Cities', 'Find your city in Finland', '/cities/'],
   ['Checklist', 'Your first 90 days', '/start-here/first-90-days-in-finland/#checklist'],
 ]
@@ -230,6 +357,126 @@ export const shortcuts = [
 // Match an entire task, so an incidental word cannot override an unrelated query.
 // Alternate terminology is kept out of the public suggestions list.
 const taskPhrases: Array<[string, RegExp]> = [
+  [
+    'Apartment costs',
+    /^(?:apartment (?:buying )?(?:costs?|budget|calculator)|housing costs calculator|debt free price|apartment transfer tax|buy(?:ing)? (?:apartment|home|property))$/,
+  ],
+  [
+    'Tools',
+    /^(?:tools|calculators|checklists|tools and downloads|all tools|calculators and checklists|downloads)$/,
+  ],
+  [
+    'School holidays',
+    /^(?:(?:finnish |finland )?(?:school (?:holidays?|calendar|term dates|breaks?|vacations?)|winter break|autumn break|hiihtoloma|talviloma|syysloma|koulujen loma ajat))(?: finland)?(?: 2027)?$/,
+  ],
+  [
+    'Public holidays',
+    /^(?:(?:finnish |finland )?(?:(?:public |national |bank )?holidays?(?: calendar)?|long weekends?|arkipyhat|pyhapaivat))(?: finland)?(?: 2027)?$/,
+  ],
+  [
+    'VAT calculator',
+    /^(?:(?:finnish |finland )?(?:vat|alv)(?: calculator| laskuri| calculator finland| finland)|alvlaskuri|(?:add|calculate|remove) (?:vat|alv))$/,
+  ],
+  [
+    'Tax card limit',
+    /^(?:tuloraja|lisaprosentti|(?:annual |tax card |tax )?income (?:limit|ceiling)|tax card calculator|two employers)$/,
+  ],
+  ['Tax card', /^(?:vero tax card|mytax|omavero|tax return|income tax|tax withheld)$/],
+  [
+    'Payslip',
+    /^(?:(?:read )?(?:finnish )?pay ?slips?|palkkalaskelma|palkkakuitti|nettopalkka|bruttopalkka|shift allowance|gross pay)$/,
+  ],
+  [
+    'Unpaid wages',
+    /^(?:palkkaturva|wage guarantee|(?:late|missing|unpaid) (?:salary|pay|wages)|employer (?:has )?not paid(?: me)?|salary not paid)$/,
+  ],
+  [
+    'Job offer',
+    /^(?:tyosopimus|koeaika|(?:work|employment|fixed term|zero hours?) contract|(?:trial|probation) period|collective agreement)$/,
+  ],
+  [
+    'Jobseeker registration',
+    /^(?:register (?:as )?job ?seeker|job ?seeker registration|job market finland|job ends|lost job|laid off|tyonhakija|yleistuki|unemployment|unemployed)$/,
+  ],
+  [
+    'Unemployment fund',
+    /^(?:unemployment funds?|tyottomyyskassa|ansiopaivaraha|trade unions?|ammattiliitto)$/,
+  ],
+  [
+    'Events',
+    /^(?:s on|whats on|tapahtumat|event calendar|upcoming events?|helsinki events?|tapahtumat helsinki)$/,
+  ],
+  [
+    'Events this week',
+    /^(?:(?:s on|whats on|events?|helsinki events?) (?:week|next (?:7|seven) days)|week events?|talla viikolla)$/,
+  ],
+  [
+    'DVV',
+    /^(?:population register|population information system|registration appointment|appointment registration)$/,
+  ],
+  [
+    'Work permit',
+    /^(?:right work|immigration|work authori[sz]ation|permit work|enter finland|eu registration|work permit application)$/,
+  ],
+  [
+    'Citizenship test',
+    /^(?:(?:finnish )?citizenship(?: test| application| requirements)?(?: 2027)?|kansalaisuuskoe|civic knowledge|naturali[sz]ation)$/,
+  ],
+  ['Kela card', /^(?:kela kortti|kelakortti|omakela|y ?77e)$/],
+  ['Sales tax', /^(?:sales tax|verollinen|veroton|(?:finnish )?(?:vat|alv) receipt)$/],
+  [
+    'Start a business',
+    /^(?:toiminimi|y tunnus|business id|register company|company registration|set up company)$/,
+  ],
+  ['Hire staff', /^(?:hir(?:e|ing) (?:first )?(?:employees?|staff)|first payroll|employer register)$/],
+  ['Labour market', /^(?:labou?r market|vacancy survey|job market statistics)$/],
+  ['Private healthcare', /^(?:private (?:healthcare|clinic|appointment)(?: cost)?|clinic fee)$/],
+  ['Housing allowance', /^(?:housing (?:support|benefit)|student housing supplement|asumistuki)$/],
+  ['Transfer tax', /^(?:varainsiirtovero|mortgage interest deduction|home sale tax)$/],
+  ['Mortgage', /^(?:mortgages?|home loan|asuntolaina|euribor|asp account)$/],
+  ['Estate agents', /^(?:(?:real )?estate agents?(?: fees?)?|valityspalkkio|brokerage commission)$/],
+  ['Rental investment', /^(?:rent out|rental (?:investment|yield)|investment property|rent yield|buy let)$/],
+  ['Selling a home', /^(?:sell|selling) (?:home|house|apartment|property)$/],
+  ['Free events', /^(?:free events?|free activities|free things)$/],
+  ['Events today', /^(?:events? today|today events?|today|what s on today|s on today)$/],
+  ['Weekend', /^(?:events? weekend|weekend events?)$/],
+  [
+    'Daylight',
+    /^(?:(?:finland|helsinki|espoo|vantaa|oulu|turku|tampere|winter|summer) )?(?:sunrise(?: sunset)?|sunset|daylight(?: hours)?|day length|auringonnousu|auringonlasku)(?: times?)?(?: helsinki| espoo| vantaa| tampere| turku| oulu)?$/,
+  ],
+  [
+    'Public transport',
+    /^(?:(?:helsinki )?airport (?:train|bus|ticket|city (?:centre|center))|train (?:from )?(?:helsinki |vantaa )?airport|(?:hsl|nysse|foli|turku)(?: bus| buses)?(?: zones| tickets?| app)?|(?:abc|tram|child|bus) tickets?|joukkoliikenne|lentoasema)$/,
+  ],
+  [
+    'Home internet',
+    /^(?:(?:home |building |fibre |fiber )?(?:broadband|internet|wifi)(?: included rent| without bank id| connection| apartment)?|router(?: apartment)?|cable modem|laajakaista|taloyhtiolaajakaista|taloyhtionetti)$/,
+  ],
+  ['Flights', /^(?:helsinki airport|transfer at helsinki airport|finavia|flights?)$/],
+  [
+    'Job search',
+    /^(?:english(?: speaking)? job|job (?:english|foreigners|hunt|hunting|applications?)|vacancies|tyopaikat)$/,
+  ],
+  [
+    'Loan costs',
+    /^(?:loan|loans|loan calculator|compare loans|instalments?|installments?|credit costs?|loan repayment|price of credit|todellinen vuosikorko|consumer credit)$/,
+  ],
+  [
+    'Bank fraud',
+    /^(?:(?:bank|card|credit card|banking|debit card) (?:scam|fraud)|(?:lost|stolen) (?:bank |credit |debit )?card|unauthori[sz]ed (?:charge|payment))$/,
+  ],
+  [
+    'Bank complaint',
+    /^(?:bank dispute|banking complaint|financial dispute|insurance dispute|dispute (?:a )?charge|wrong charge)$/,
+  ],
+  [
+    'Home insurance',
+    /^(?:tenant insurance|renters? insurance|insurance renters|kotivakuutus|vastuuvakuutus|liability insurance)$/,
+  ],
+  [
+    'Bookkeeping basics',
+    /^(?:(?:month end )?accountant (?:checklist|records)|month end accountant|expense receipts|kirjanpito)$/,
+  ],
   [
     'Leaving Finland',
     /^(?:leaving(?: finland)? checklist|move abroad|moving (?:out of finland|away from finland|abroad)|leaving finland)$/,
@@ -300,6 +547,14 @@ const taskPhrases: Array<[string, RegExp]> = [
     'English schools',
     /^(?:wilma|(?:mid year )?school (?:admission|admissions|enrolment|enrollment|registration)|(?:english language|bilingual|english speaking) school|koulu)$/,
   ],
+  [
+    'Finnish email',
+    /^(?:(?:write |send )?(?:finnish )?(?:email|message|letter)s?(?: template| templates| finnish| landlord| teacher| employer| seller)?|sahkoposti(?: malli)?)$/,
+  ],
+  [
+    'Online shopping',
+    /^(?:posti (?:text|sms|scam)|parcel scam|late delivery|online (?:orders?|returns?|refunds?)|return (?:order|parcel)|verkkokauppa)$/,
+  ],
   ['Groceries', /^(?:grocery (?:store|stores|price|prices)|food shopping|supermarket prices|ruokakauppa)$/],
   ['Shopping list', /^(?:grocery list|finnish supermarket|ingredients(?: finnish)?|ostoslista)$/],
   ['Dairy', /^(?:milk|maito|piima|buttermilk|sour cream|dairy products)(?: finnish)?$/],
@@ -313,10 +568,21 @@ export function shortcutFor(query: string, publishedSlugs?: ReadonlySet<string>)
   const phrase = normalizeSearch(query)
   if (!phrase) return
   const task = phrase.replace(/^(?:english speaking |prepaid )/, '').replace(/ (?:helsinki|finland)$/, '')
+  const localHealth = phrase.match(
+    /^(?:healthcare|health station|terveysasema) (helsinki|espoo|vantaa|turku|oulu|tampere)$/,
+  )
+  if (localHealth) {
+    const city = localHealth[1]
+    return [
+      'Local healthcare',
+      'Find a health station in ' + city[0].toUpperCase() + city.slice(1),
+      '/cities/' + city + '/#health-station',
+    ] as const
+  }
   const alternative = taskPhrases.find(([, pattern]) => pattern.test(task) || pattern.test(phrase))?.[0]
   const shortcut = /^(bookkeeping|accounting|accountancy)( in finland)?$/i.test(query.trim())
     ? byName.get('Bookkeeping basics')
-    : (byPhrase.get(phrase) ?? byPhrase.get(task) ?? (alternative ? byName.get(alternative) : undefined))
+    : (byPhrase.get(phrase) ?? (alternative ? byName.get(alternative) : byPhrase.get(task)))
   const slug = shortcut?.[2].match(/^\/resources\/([^/?#]+)\//)?.[1]
   if (slug && publishedSlugs && !publishedSlugs.has(slug)) return
   return shortcut

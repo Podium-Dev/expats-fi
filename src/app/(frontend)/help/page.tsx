@@ -55,9 +55,10 @@ const helpSections = [
     number: '03',
     label: 'Scams, crime and documents',
     title: 'Something was stolen, you were scammed or an important card has vanished.',
-    summary: 'Move quickly, but do it in order. Freeze affected bank cards, change exposed passwords and save receipts, messages, account details and screenshots. Report suspected crime to the police. Lost or stolen passports, identity cards and driving licences should also be reported to prevent misuse. If a Finnish residence permit card is lost or stolen in Finland, report it to the police, then apply for a replacement through Enter Finland and attach the police report.',
-    tip: 'Do not keep negotiating with a scammer. Preserve the evidence before blocking the account or deleting the conversation.',
+    summary: 'If a payment, card or bank login is at risk, contact your bank immediately through a verified number or its official app. Ask the bank to block affected cards or credentials. Change exposed passwords and keep receipts, messages and screenshots. Report suspected crime to the police. Lost or stolen passports, identity cards and driving licences should also be reported to prevent misuse. If a Finnish residence permit card is lost or stolen in Finland, report it to the police, then apply for a replacement through Enter Finland and attach the police report.',
+    tip: 'Stop communicating with the sender. Contact the bank first, even if you have not yet collected the evidence.',
     links: [
+      { label: 'Police instructions for fraud', href: 'https://poliisi.fi/en/fraud' },
       { label: 'Police advice and online crime report', href: 'https://poliisi.fi/en/offences' },
       { label: 'Report a scam to KKV', href: 'https://www.kkv.fi/en/consumer-affairs/scams/report-a-scam/' },
       { label: 'Migri residence permit card guidance', href: 'https://migri.fi/en/renewal-of-a-residence-permit-card' },

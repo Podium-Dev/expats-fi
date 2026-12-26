@@ -5,8 +5,8 @@ import { articleJourneyLinks, articleSeoTitle } from './article-journeys'
 
 test('gives focused search titles to the registration cluster', () => {
   assert.equal(
-    articleSeoTitle('guide-moving-to-finland-registration', 'Fallback'),
-    'Registering in Finland: identity code, address and kotikunta',
+    articleSeoTitle('guide-moving-to-finland-registration', 'Revised title from Payload'),
+    'Revised title from Payload',
   )
   assert.equal(articleSeoTitle('another-guide', 'Fallback'), 'Fallback')
 })
@@ -24,8 +24,8 @@ test('connects the registration, bank account, digital identity and Kela journey
 
 test('separates job search, public employment services and employment rights', () => {
   assert.equal(
-    articleSeoTitle('guide-employment-employment-services', 'Fallback'),
-    'Job Market Finland and local employment services',
+    articleSeoTitle('guide-employment-employment-services', 'Revised title from Payload'),
+    'Revised title from Payload',
   )
   assert.deepEqual(
     articleJourneyLinks['guide-employment-employment-contract'].map(({ href }) => href),
@@ -56,8 +56,8 @@ test('connects older housing resources to the stronger housing journeys', () => 
 
 test('connects health, family and study resources to the detailed hubs', () => {
   assert.equal(
-    articleSeoTitle('guide-living-in-finland-public-healthcare', 'Fallback'),
-    'Public healthcare in Finland: appointments, costs and urgent care',
+    articleSeoTitle('guide-living-in-finland-public-healthcare', 'Updated in Payload'),
+    'Updated in Payload',
   )
   assert.deepEqual(
     articleJourneyLinks['guide-living-in-finland-public-healthcare'].map(({ href }) => href),
@@ -75,16 +75,16 @@ test('gives the remaining practical library clearer reader-facing titles', () =>
     'Phones, internet and television in Finland: getting connected',
   )
   assert.equal(
-    articleSeoTitle('guide-shopping-in-finland-online-shopping', 'Fallback'),
-    'Online shopping in Finland: delivery, VAT, returns and scams',
+    articleSeoTitle('guide-shopping-in-finland-online-shopping', 'Revised title from Payload'),
+    'Revised title from Payload',
   )
   assert.equal(
-    articleSeoTitle('guide-housing-investment-property-in-finland', 'Fallback'),
-    'Buying an investment property in Finland: costs, tenants and risk',
+    articleSeoTitle('guide-housing-investment-property-in-finland', 'Revised title from Payload'),
+    'Revised title from Payload',
   )
   assert.equal(
-    articleSeoTitle('guide-moving-to-finland-address-and-postal-services', 'Fallback'),
-    'Your address and post in Finland: registrations, mail and moving notices',
+    articleSeoTitle('guide-moving-to-finland-address-and-postal-services', 'Revised title from Payload'),
+    'Revised title from Payload',
   )
 })
 

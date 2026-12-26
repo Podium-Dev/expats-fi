@@ -1,0 +1,36 @@
+.guide-references {
+  margin-block: 2rem;
+  padding-block: 1.2rem;
+  border-block: 1px solid var(--line-strong);
+  font-size: 1rem;
+  scroll-margin-top: 7rem;
+  line-height: 1.55;
+}
+.guide-references summary {
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+  padding-block: 0.7rem;
+}
+.guide-references ul {
+  padding: 0;
+  list-style: none;
+}
+.guide-references li {
+  padding-block: 0.45rem;
+  border-block-start: 1px solid var(--line);
+}
+.guide-references li span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.prose .guide-references p {
+  margin: 0.75rem 0;
+}
+.guide-references a,
+.article-aside > div a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--blue);
+}

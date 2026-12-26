@@ -15,7 +15,18 @@ test('task phrases resolve to relevant destinations', () => {
     DVV: 'registration',
     jobs: 'Work',
     verokortti: 'living-in-finland-tax',
-    'kela card': 'first-90-days',
+    'kela card': 'living-in-finland-social-security',
+    'sales tax': 'shopping-in-finland-sales-tax',
+    'right to work': 'work-and-residence-permits',
+    'job application': 'employment-finding-work',
+    'doctor Helsinki': 'cities/helsinki/#health-station',
+    'private doctor': 'private-healthcare',
+    'events this week': 'when=week#events-listing',
+    'what’s on': '/events/',
+    tapahtumat: '/events/',
+    'Y-tunnus': 'entrepreneurship-establishing',
+    'civic knowledge': 'citizenship',
+    'apartment costs': '#housing-costs',
     school: 'schooling-in-helsinki',
     'English speaking dentist': 'teeth-cleaning',
     'what to do this weekend': 'when=weekend',
@@ -67,12 +78,16 @@ test('task synonyms preserve meaning, qualification and publication state', () =
     'phone repair',
     'school jobs',
     'food allergy',
-    'bank fraud',
+    'bank careers',
     'sponsorship visa',
     'Facebook accountant course',
     'electrical engineer',
   ]) {
     assert.equal(shortcutFor(phrase), undefined, phrase)
+  }
+  // A fraud emergency must bypass routine account and complaints pages.
+  for (const urgent of ['bank fraud', 'stolen bank card', 'unauthorised payment']) {
+    assert.equal(shortcutFor(urgent, new Set())?.[2], '/help/#crime-and-documents')
   }
   assert.equal(shortcutFor('international movers', new Set()), undefined)
   assert.equal(shortcutFor('legal aid', new Set()), undefined)
@@ -81,4 +96,31 @@ test('task synonyms preserve meaning, qualification and publication state', () =
     '/resources/guide-living-in-finland-tax/',
   )
   assert.equal(shortcutFor('compare providers', new Set())?.[2], '/compare/')
+})
+
+test('work and event searches distinguish pay problems, income limits and registration', () => {
+  for (const [target, terms] of [
+    ['#income-ceiling', ['tuloraja', 'lisäprosentti', 'annual income ceiling', 'verokortti calculator']],
+    ['wages-conditions', ['Palkkalaskelma', 'payslip', 'how do I read a payslip', 'gross pay']],
+    ['employment-law-and-disputes', ['palkkaturva', 'unpaid wages', 'my employer has not paid me']],
+    ['employment-contract', ['fixed term contract', 'koeaika', 'työsopimus']],
+    ['employment-services', ['jobseeker registration', 'register as a job seeker', 'I lost my job']],
+    ['employment-unions', ['unemployment fund', 'työttömyyskassa', 'ammattiliitto']],
+    ['when=today', ['events today', 'what’s on today']],
+    ['cost=free', ['free events in Helsinki', 'free activities']],
+  ] as const) {
+    for (const term of terms) {
+      const match = shortcutFor(term)
+      assert.ok(match?.[2].includes(target), term)
+      if (target.startsWith('employment') || target === '#income-ceiling')
+        assert.equal(shortcutFor(term, new Set()), undefined)
+    }
+  }
+  for (const term of [
+    'late delivery to employer',
+    'late delivery of salary documents',
+    'international contract lawyer',
+    'rental agreement',
+  ])
+    assert.equal(shortcutFor(term), undefined)
 })

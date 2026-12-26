@@ -124,10 +124,10 @@ export default function DayTripsPage() {
                         <strong>A simple way to do it</strong>
                         <ol>{trip.plan.map((step) => <li key={step}>{step}</li>)}</ol>
                       </div>
-                      <aside className="escape-card__honest">
+                      <div className="escape-card__honest">
                         <span>The honest bit</span>
                         <p>{trip.realityCheck}</p>
-                      </aside>
+                      </div>
                       <div className="escape-card__links">
                         <a href={trip.officialUrl} target="_blank" rel="noreferrer">{trip.officialLabel} ↗</a>
                         {trip.internalUrl && <Link href={trip.internalUrl}>Read our local guide →</Link>}

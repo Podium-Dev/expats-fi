@@ -1,13 +1,20 @@
 import type { GuideProvider } from '@/payload-types'
 import { guideSlugs, type ComparisonKind } from '@/lib/guide-listings'
 
-function Provider({
+// The public examples share this presentation. Date, status and
+// internal notes stay outside the template.
+type Listing = Pick<
+  GuideProvider,
+  'id' | 'name' | 'focus' | 'description' | 'ask' | 'url' | 'detailsUrl' | 'buttonLabel' | 'placement'
+>
+
+export function Provider({
   row,
   kind,
   previewId,
   preview = false,
 }: {
-  row: GuideProvider
+  row: Listing
   kind: ComparisonKind
   previewId?: number
   preview?: boolean

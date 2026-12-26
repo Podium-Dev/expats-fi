@@ -132,6 +132,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
                 <h3>What should I do first?</h3>
                 <p>Start with what you’ll need before you leave, then follow the first 90 days at your own pace.</p>
                 <Link className="text-link" href="/start-here/">Moving to Finland checklist →</Link>
+                <Link className="text-link" href="/tools/">Tools and downloads →</Link>
               </article>
               {newcomerResources.map(([task, name, description, url]) => (
                 <article key={name}>

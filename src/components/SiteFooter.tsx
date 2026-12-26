@@ -10,7 +10,7 @@ export function SiteFooter() {
           <SocialLinks />
         </div>
         <nav aria-label="Guide categories">
-          <strong>Guides</strong><Link href="/compare/">Compare services</Link><Link href="/cities/">City guides</Link><Link href="/friday/">Friday briefing</Link>
+          <strong>Guides</strong><Link href="/tools/">Tools and checklists</Link><Link href="/compare/">Compare services</Link><Link href="/cities/">City guides</Link><Link href="/friday/">Friday briefing</Link>
           <Link href="/start-here/">Start here</Link>
           <Link href="/resources/?category=Immigration%20%26%20permits#resource-library">Immigration</Link>
           <Link href="/housing/">Housing</Link>

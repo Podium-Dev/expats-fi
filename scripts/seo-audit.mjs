@@ -149,6 +149,8 @@ async function inspectPage(url, index, total) {
     wordCount: 0,
     jsonLdTypes: [],
     internalLinks: [],
+    duplicateIds: [],
+    brokenLabels: [],
     images: 0,
     imagesMissingAlt: 0,
     imagesWithoutSizingHints: 0,
@@ -189,7 +191,23 @@ async function inspectPage(url, index, total) {
       const content = document.querySelector('main') || document.body
       result.wordCount = textContent(content).split(/\s+/).filter(Boolean).length
 
-      ids.set(normalizeUrl(url), new Set([...document.querySelectorAll('[id]')].map((node) => node.id)))
+      const pageIds = new Set()
+      const duplicates = new Set()
+      for (const { id } of document.querySelectorAll('[id]')) {
+        if (pageIds.has(id)) duplicates.add(id)
+        pageIds.add(id)
+      }
+      ids.set(normalizeUrl(url), pageIds)
+      result.duplicateIds = [...duplicates]
+      for (const node of document.querySelectorAll('label[for], [aria-labelledby], [aria-describedby]')) {
+        for (const attribute of ['for', 'aria-labelledby', 'aria-describedby']) {
+          const value = node.getAttribute(attribute)
+          if (!value) continue
+          for (const ref of value.trim().split(/\s+/)) {
+            if (!pageIds.has(ref)) result.brokenLabels.push({ attribute, ref })
+          }
+        }
+      }
       const links = new Set()
       for (const anchor of document.querySelectorAll('a[href]')) {
         try {
@@ -298,6 +316,8 @@ for (const page of pages) {
 }
 
 const findings = {
+  duplicateIds: pages.flatMap((page) => page.duplicateIds.map((id) => ({ url: page.url, id }))),
+  brokenLabels: pages.flatMap((page) => page.brokenLabels.map((label) => ({ url: page.url, ...label }))),
   brokenFragments: anchors.filter(({ target, fragment }) =>
     ids.has(target) && !ids.get(target).has(fragment) && fragment.toLowerCase() !== 'top'
   ),

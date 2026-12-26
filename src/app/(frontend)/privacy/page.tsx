@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 
 import { PrivacyChoicePanel } from '@/components/PrivacyConsent'
@@ -80,6 +81,7 @@ export default function PrivacyPage() {
 
         <aside className="privacy-aside">
           <PrivacyChoicePanel />
+          <div><strong>Using Expats.fi</strong><p>Read our <Link href="/terms/">terms of use</Link> for accounts, community posts and site content.</p></div>
           <div><strong>Need something changed?</strong><p>Profile details can be edited in your account. For a data copy or account deletion, email us from the address connected to the account.</p><a href="mailto:moi@expats.fi?subject=Privacy%20request">Email moi@expats.fi</a></div>
         </aside>
       </div>

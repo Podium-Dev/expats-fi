@@ -230,6 +230,22 @@ main.directory-first .early-search + section {
 .city-grid .action-panel {
   margin: 0;
 }
+.city-grid.city-services {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+.city-services .action-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.city-services .action-panel p {
+  margin: 0 0 1em;
+  line-height: 1.55;
+}
+.city-services .action-panel > a {
+  margin-top: auto;
+  font-weight: 650;
+}
 main.briefing {
   max-width: 760px;
 }
@@ -377,3 +393,31 @@ main .plate-guide-card > div span {
   line-height: 1.55;
 }
 .map-unavailable[data-compact] { min-height: 14rem; }
+
+/* Keep service names readable at larger text sizes. */
+.directory-new .directory-new__list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.directory-new__list :is(strong, small),
+.events-map__list button strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+.directory-new__list > a > span:first-child,
+.events-map__list button > span:last-child {
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(.learning-jump-nav, .news-topics) > div {
+  flex-wrap: wrap;
+  padding-block: .45rem;
+  overflow-x: visible;
+}
+:is(.learning-jump-nav, .news-topics) a {
+  white-space: normal;
+}
+@media (max-width: 64rem) {
+  .learning-jump-nav, .news-topics {
+    position: static;
+  }
+}

@@ -1,0 +1,44 @@
+.partner-example {
+  padding-bottom: clamp(2rem, 5vw, 4.5rem);
+  scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
+}
+.partner-example h2 { font-size: clamp(1.75rem, 3.6vw, 2.85rem); margin-block-end: 1rem; }
+.partner-example p { max-inline-size: 64ch; }
+.partner-example nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.5rem;
+}
+.partner-example nav a {
+  display: inline-flex;
+  align-items: center;
+  font-size: .97rem;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  font-weight: 650;
+  text-decoration: none;
+  border: 1px solid var(--blue);
+  border-radius: 2rem;
+  color: var(--blue-dark);
+}
+.partner-example nav a:hover { text-decoration: underline; }
+.partner-example nav [aria-current] { background: var(--blue-dark); color: white; }
+.partner-example .arrival-sponsors { margin-block: 1rem 1.75rem; }
+.partner-example .arrival-provider:first-of-type { margin: 0; border-top: 0; padding-block: 0; }
+.partner-example .arrival-paid { margin-bottom: .65rem; }
+.partner-example .arrival-provider a:not([href]) { cursor: default; }
+.partner-example__next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem 3rem;
+}
+.partner-example__next > div { max-width: 39rem; }
+.partner-example__next h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+.partner-example__next p { margin: 0 0 .75rem; }
+@media print {
+  .partner-example nav, .partner-example__next .button { display: none; }
+}

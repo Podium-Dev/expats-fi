@@ -33,6 +33,17 @@ const topics = [
     'guide-entrepreneurship-lawyers',
     'guide-entrepreneurship-employer-information',
     'guide-entrepreneurship-development-and-finance',
+    'guide-entrepreneurship-business-space',
+    'guide-entrepreneurship-accounting-and-auditing-firms',
+    'guide-entrepreneurship-electronic-financial-management',
+  ],
+  [
+    'guide-shopping-in-finland-sales-tax',
+    'guide-shopping-in-finland-sales',
+    'guide-shopping-in-finland-loyalty-cards',
+    'guide-shopping-in-finland-groceries',
+    'guide-shopping-in-finland-retailers',
+    'guide-shopping-in-finland-online-shopping',
   ],
 ]
 

@@ -9,6 +9,8 @@ export const publisher = {
   name: 'Expats.fi',
   url: siteUrl,
   email: 'moi@expats.fi',
+  publishingPrinciples: siteUrl + '/about/#editorial-standards',
+  correctionsPolicy: siteUrl + '/about/#corrections',
   logo: {
     '@type': 'ImageObject',
     url: `${siteUrl}/apple-touch-icon-expats-mark.png`,

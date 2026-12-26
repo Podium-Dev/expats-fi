@@ -3,7 +3,12 @@ import { SectionHero } from '@/components/SectionHero'
 import { JsonLd } from '@/components/JsonLd'
 import { getComparisonGuides } from '@/lib/content'
 import { breadcrumbJsonLd, socialMetadata } from '@/lib/seo'
+import { Provider } from '@/components/ProviderListings'
+import { guideKind } from '@/lib/guide-listings'
+import { previewLink, sponsorExamples } from '@/lib/sponsor-examples'
+import '@/components/arrival-guide.css'
 import '../compare/comparisons.css'
+import './examples.css'
 
 export const dynamic = 'force-dynamic'
 export const metadata = socialMetadata({
@@ -31,8 +36,17 @@ function enquiry(title: string) {
   return 'mailto:moi@expats.fi?subject=' + subject + '&body=' + body
 }
 
-export default async function Partners() {
-  const guides = await getComparisonGuides()
+export default async function Partners({
+  searchParams,
+}: {
+  searchParams: Promise<{ guide?: string | string[] }>
+}) {
+  const [guides, { guide: requested }] = await Promise.all([getComparisonGuides(), searchParams])
+  const choices = guides.flatMap((guide) => {
+    const kind = guideKind(guide.slug)
+    return kind ? [{ guide, kind, example: sponsorExamples[kind] }] : []
+  })
+  const selected = choices.find(({ kind }) => kind === requested) ?? choices[0]
   return (
     <main id="main">
       <JsonLd
@@ -51,6 +65,65 @@ export default async function Partners() {
         noteBody="Editorial coverage and calculator results remain independent."
       />
       <div className="shell comparison-index">
+        {selected && (
+          <section aria-labelledby="example-heading" id="example" className="partner-example">
+            <p className="eyebrow">Preview a listing</p>
+            <h2 id="example-heading">How would your service appear?</h2>
+            <p>
+              Choose your field to see an example in the guide layout. The company is fictional and the sample
+              links are inactive.
+            </p>
+            <nav aria-label="Listing examples">
+              {choices.map(({ kind, example }) => (
+                <Link
+                  key={kind}
+                  href={previewLink(kind)}
+                  aria-current={kind === selected.kind ? 'page' : undefined}
+                >
+                  {example.tab}
+                </Link>
+              ))}
+            </nav>
+            <div className="arrival-guide" data-nosnippet="">
+              <div className="arrival-sponsors">
+                <Provider
+                  kind={selected.kind}
+                  preview
+                  row={{
+                    id: 0,
+                    name: 'Example company',
+                    focus: selected.example.focus,
+                    description: selected.example.description,
+                    ask: selected.example.ask,
+                    buttonLabel: selected.example.buttonLabel,
+                    placement: 'sponsored',
+                    url: '',
+                    detailsUrl: '#',
+                  }}
+                />
+              </div>
+            </div>
+            <div className="partner-example__next">
+              <div>
+                <h3>What to include in your enquiry</h3>
+                <p>{selected.example.evidence}</p>
+                <Link className="text-link" href={'/resources/' + selected.guide.slug + '/'}>
+                  Read the guide →
+                </Link>
+              </div>
+              <a
+                className="button"
+                href={enquiry(selected.guide.title)}
+                aria-label={'Ask about this guide · ' + selected.example.tab}
+                data-analytics-event="sponsorship_email_clicked"
+                data-analytics-section={selected.kind}
+                data-analytics-position="example"
+              >
+                Ask about this guide ↗
+              </a>
+            </div>
+          </section>
+        )}
         <section className="comparison-method">
           <div>
             <p className="eyebrow">What readers see</p>
@@ -93,7 +166,14 @@ export default async function Partners() {
             {guides.map((g) => (
               <div key={g.id} className="partner-guide">
                 <Link href={'/resources/' + g.slug + '/'}>{g.title}</Link>
-                <a className="text-link" href={enquiry(g.title)} aria-label={'Enquire about ' + g.title}>
+                <a
+                  className="text-link"
+                  href={enquiry(g.title)}
+                  aria-label={'Enquire about ' + g.title}
+                  data-analytics-event="sponsorship_email_clicked"
+                  data-analytics-section={guideKind(g.slug) ?? undefined}
+                  data-analytics-position="guide-list"
+                >
                   Enquire ↗
                 </a>
               </div>

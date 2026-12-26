@@ -1,17 +1,31 @@
+import { HubStructuredData } from '@/components/HubStructuredData'
 import Link from 'next/link'
 import { cities } from '@/data/cities'
 export const metadata = {
   title: 'City guides for newcomers to Finland',
-  description: 'Find local advice, transport and community services in six Finnish cities.',
+  description:
+    'Find local guidance, transport, health stations, libraries and recycling in Helsinki, Espoo, Vantaa, Tampere, Turku and Oulu.',
   alternates: { canonical: '/cities/' },
 }
 export default function CityIndex() {
   return (
     <main id="main" className="shell section">
+      <HubStructuredData
+        name={metadata.title}
+        description={metadata.description}
+        path="/cities/"
+        items={cities.map(({ slug, name }) => ({ name, path: '/cities/' + slug + '/' }))}
+      />
       <p className="eyebrow">Across Finland</p>
       <h1>Find your city</h1>
-      <p>Start with local advice, transport and places to ask a question.</p>
-      <p><Link className="text-link" href="/start-here/cost-of-living-in-finland/#city-costs">Compare rent and monthly costs across five cities →</Link></p>
+      <p>
+        Choose a city for health stations, public transport, library cards, recycling and multilingual advice.
+      </p>
+      <p>
+        <Link className="text-link" href="/start-here/cost-of-living-in-finland/#city-costs">
+          Compare rent and monthly costs across five cities →
+        </Link>
+      </p>
       <div className="city-grid">
         {cities.map((c) => (
           <article key={c.slug} className="action-panel">
@@ -20,7 +34,7 @@ export default function CityIndex() {
             </h2>
             <p>{c.tip}</p>
             <small>
-              {c.service} · {c.transit}
+              {c.service} · {c.transit} · {c.library} libraries
             </small>
           </article>
         ))}

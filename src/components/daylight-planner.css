@@ -1,0 +1,137 @@
+.daylight {
+  margin-block: 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  scroll-margin-top: 8rem;
+  border-radius: var(--radius);
+  background: #eaf3fb;
+  color: #102748;
+  overflow-wrap: anywhere;
+}
+.prose .daylight h2 {
+  margin: 0 0 0.75rem;
+}
+.prose .daylight p {
+  margin: 0.5rem 0 1rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.daylight__inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.75rem;
+}
+.daylight__inputs label {
+  font-size: 1rem;
+  font-weight: 650;
+  min-width: 0;
+}
+.daylight__inputs :is(input, select),
+.daylight__dates button {
+  background: white;
+  border: 1px solid #53688a;
+  font: inherit;
+  color: inherit;
+  border-radius: 0.6rem;
+  min-height: 46px;
+}
+.daylight__inputs :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+}
+.daylight__inputs label:first-child {
+  min-width: min(100%, 11rem);
+}
+.daylight__dates {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.daylight__dates button {
+  padding: 0.5rem 0.85rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.daylight__dates button:hover {
+  background: #103c79;
+  color: white;
+}
+.daylight__summary {
+  font-weight: 700;
+}
+.daylight__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+.daylight__city {
+  min-width: 0;
+  padding: 0.9rem;
+  background: white;
+  border-radius: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.prose .daylight__city h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.3rem;
+  font-size: 1.25rem;
+  margin: 0;
+}
+.daylight__city h3 span {
+  font-size: 1rem;
+  letter-spacing: normal;
+}
+.prose .daylight__city p {
+  font-size: 0.95rem;
+  margin: 0.35rem 0 0;
+}
+.daylight__bar {
+  height: 1rem;
+  position: relative;
+  background: #163458;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-block: 0.75rem;
+}
+.daylight__bar > * {
+  position: absolute;
+  inset-block: 0;
+  background: #ffcd52;
+}
+.daylight__bar > i {
+  background: repeating-linear-gradient(120deg, #102748cc 0 2px, #ffffff80 2px 6px);
+  border-inline: 1px solid white;
+}
+.daylight summary {
+  font-weight: 700;
+  cursor: pointer;
+  padding-block: 0.6rem;
+}
+@media (max-width: 650px) {
+  .daylight__inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .daylight__inputs label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 360px) {
+  .daylight__inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .daylight__controls {
+    display: none;
+  }
+  .daylight__city {
+    break-inside: avoid;
+  }
+}

@@ -168,7 +168,7 @@ export const finlandFoodGuides: EditorialGuide[] = [
     resources: [
       { title: 'A year in Finnish food', description: 'A seasonal overview of markets, celebrations, produce and regional food across all four seasons.', url: 'https://www.visitfinland.com/en/articles/taste-finlands-four-seasons/', source: 'Visit Finland' },
       { title: 'Foraging in Finland', description: 'An introduction to seasonal berries, mushrooms and wild ingredients, with responsible foraging context.', url: 'https://www.visitfinland.com/en/articles/foraging-in-finland/', source: 'Visit Finland' },
-      { title: 'Everyman\u2019s rights', description: 'The official rules on moving through nature and gathering berries and mushrooms in Finland.', url: 'https://www.luontoon.fi/en/everymansright', source: 'Mets\u00e4hallitus' },
+      { title: 'Everyman\u2019s rights', description: 'The official rules on moving through nature and gathering berries and mushrooms in Finland.', url: 'https://www.luontoon.fi/en/articles/everymans-rights', source: 'Mets\u00e4hallitus' },
       { title: 'The Finnish year', description: 'Holidays, closures and the practical side of the annual calendar beyond the food.', url: '/culture/finnish-year-holidays-and-closures/', source: 'Expats.fi' },
     ],
   },

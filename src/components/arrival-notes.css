@@ -1,0 +1,119 @@
+.arrival-notes {
+  margin-block: 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: var(--ink);
+  background: var(--blue-pale);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-margin-top: 8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.prose .arrival-notes h2 {
+  margin-block: 0 0.6rem;
+}
+.prose .arrival-notes p,
+.arrival-notes li {
+  line-height: 1.55;
+  font-size: 1rem;
+}
+.prose .arrival-notes p.eyebrow {
+  font-size: 0.78rem;
+  margin-block: 0 0.45rem;
+}
+.arrival-notes__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.arrival-notes label {
+  font-size: 0.96rem;
+  font-weight: 650;
+  line-height: 1.45;
+  min-width: 0;
+}
+.arrival-notes select {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.7rem 0.45rem;
+  min-height: 48px;
+  min-width: 0;
+  font: inherit;
+  font-weight: 450;
+  font-size: 1rem;
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  background: white;
+  text-overflow: ellipsis;
+}
+.arrival-notes__check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.5rem 0;
+  min-height: 44px;
+}
+.arrival-notes input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--blue);
+  flex: none;
+}
+.arrival-notes__output {
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+}
+.prose .arrival-notes__output h3 {
+  margin: 0 0 0.7rem;
+}
+.prose .arrival-notes__output p {
+  white-space: pre-line;
+  margin: 0;
+}
+.prose .arrival-notes__output ol {
+  padding-inline-start: 1.3rem;
+  margin-bottom: 0.8rem;
+}
+.arrival-notes__output li::marker {
+  font-weight: bold;
+  color: var(--blue);
+}
+.arrival-notes__actions {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 1rem;
+  font-size: 0.94rem;
+}
+.arrival-notes__actions .button {
+  font-size: 0.97rem;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+.arrival-notes__actions .button--light:not(:hover) {
+  background: white;
+  color: var(--ink);
+}
+@media (max-width: 68rem) {
+  .arrival-notes__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 35rem) {
+  .arrival-notes__actions .button {
+    flex: auto;
+  }
+}
+@media (scripting: none) {
+  .arrival-notes,
+  .article-page__actions a[href='#airport-plan'],
+  .article-page__actions a[href='#ask-landlord'] {
+    display: none;
+  }
+}

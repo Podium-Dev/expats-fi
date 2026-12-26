@@ -17,7 +17,7 @@ function hasCoordinates(event: CityEvent): event is MappedEvent {
 
 function googleMapsUrl(event: CityEvent) {
   if (!event.coordinates) {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${event.location}, Helsinki`)}`
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${event.location}, ${event.address}`)}`
   }
 
   const { latitude, longitude } = event.coordinates
@@ -121,7 +121,7 @@ function MapCanvas({ events, selectedSlug, onSelect, compact = false }: {
 
 export function EventsMap({ events }: { events: CityEvent[] }) {
   const mappedEvents = useMemo(() => events.filter(hasCoordinates), [events])
-  const citywideCount = events.length - mappedEvents.length
+  const unmappedCount = events.length - mappedEvents.length
   const [selectedSlug, setSelectedSlug] = useState(mappedEvents[0]?.slug)
   const activeSlug = mappedEvents.some((event) => event.slug === selectedSlug) ? selectedSlug : mappedEvents[0]?.slug
 
@@ -131,7 +131,7 @@ export function EventsMap({ events }: { events: CityEvent[] }) {
     <section className="events-map" aria-labelledby="events-map-heading">
       <div className="events-map__intro">
         <div><p className="eyebrow">See the city</p><h3 id="events-map-heading">Where the plans are</h3></div>
-        <p>{mappedEvents.length} pinpointed {mappedEvents.length === 1 ? 'venue' : 'venues'}{citywideCount ? ` · ${citywideCount} citywide ${citywideCount === 1 ? 'event' : 'events'}` : ''}</p>
+        <p>{mappedEvents.length} {mappedEvents.length === 1 ? 'event on the map' : 'events on the map'}{unmappedCount ? ` · ${unmappedCount} more in the list` : ''}</p>
       </div>
       <div className="events-map__layout">
         <MapCanvas events={mappedEvents} onSelect={setSelectedSlug} selectedSlug={activeSlug} />
@@ -146,7 +146,7 @@ export function EventsMap({ events }: { events: CityEvent[] }) {
           ))}
         </ol>
       </div>
-      {citywideCount > 0 && <p className="events-map__note">Events with several changing venues stay in the listings below. Check their detail page before setting off.</p>}
+      {unmappedCount > 0 && <p className="events-map__note">Check the listings below for events without a map pin.</p>}
     </section>
   )
 }
@@ -156,7 +156,7 @@ export function EventLocationMap({ event }: { event: CityEvent }) {
   const mappedEvent = event.coordinates ? event as MappedEvent : null
 
   if (!mappedEvent) {
-    return <div className="event-location-card"><p className="eyebrow">Across Helsinki</p><strong>Multiple locations</strong><p>Open the organiser’s programme to choose a venue before planning your route.</p></div>
+    return <div className="event-location-card"><p className="eyebrow">Venue</p><strong>{event.location}</strong><p>{event.address}</p><p>Check the organiser’s directions before setting off.</p></div>
   }
 
   return (

@@ -1,0 +1,42 @@
+.wage-check .credit-compare__offers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 1.5rem;
+}
+.wage-check .credit-compare__offers > div { display: flex; flex-direction: column; min-width: 0; }
+.wage-check .credit-compare__offers label { margin-bottom: .35rem; }
+.wage-check .credit-compare__offers input { background: white; font: inherit; margin: 0; }
+.wage-check input[aria-invalid="true"] { border-color: #9c2a22; }
+.wage-check small { margin-top: .35rem; font-size: .92rem; line-height: 1.4; }
+.wage-check [role="status"] { background: white; padding: 1rem; border-radius: var(--radius-sm); }
+.wage-check [role="status"] p { margin: 0; }
+.wage-check [role="status"] strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.wage-check__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 42rem) {
+  .wage-check .credit-compare__offers { grid-template-columns: minmax(0, 1fr); }
+}
+.wage-check select {
+  min-height: 46px;
+  min-width: 0;
+  background: white;
+  padding: .6rem;
+  color: inherit;
+  font: inherit;
+  border: 1px solid #53688a;
+  border-radius: .5rem;
+}
+.credit-compare .vat-result {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+@media (scripting: none) {
+  .article-page__actions a[href='#housing-costs'],
+  .article-page__actions a[href='#vat'] { display: none; }
+  .article-page__actions a[href='#income-ceiling'] { display: none; }
+}
+@media print {
+  .wage-check { display: none; }
+}

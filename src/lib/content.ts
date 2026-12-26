@@ -4,13 +4,12 @@ import { displayDate } from './display-date'
 import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
 
-import { eventAdditions } from '@/data/event-additions'
 import type { CityEvent, EventTransport } from '@/data/events'
 import type { LearningResource, PracticeGroup } from '@/data/finnishLearning'
 import { businessDrafts } from '@/data/business-drafts'
 import { businesses as seedBusinesses } from '@/data/businesses'
 import { retiredArticleSlugs } from '@/lib/article-lifecycle'
-import { helsinkiDateKey } from '@/lib/events'
+import { eventDay, eventsInWindow, helsinkiDateKey } from '@/lib/events'
 import type { Article, Business, Embassy, NewsStory } from '@/payload-types'
 
 const localBusinessTimestamp = '2026-08-25T00:00:00.000Z'
@@ -120,6 +119,20 @@ export async function getArticles({
   })
 
   return result.docs.map(withGuideUpdate)
+}
+
+export async function getToolSources() {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'articles',
+    depth: 0,
+    draft: false,
+    overrideAccess: false,
+    pagination: false,
+    where: { slug: { not_in: retiredArticleSlugs } },
+    select: { slug: true, content: true, arrival: { providersTitle: true } },
+  })
+  return docs
 }
 
 export async function getComparisonGuides() {
@@ -360,8 +373,12 @@ function mapEvent(record: Record<string, unknown>): CityEvent {
     slug: String(record.slug || ''),
     title: String(record.title || ''),
     category: record.category as CityEvent['category'],
-    startDate: dateOnly(record.startDate),
-    endDate: dateOnly(record.endDate),
+    startDate: eventDay(record.startDate),
+    endDate: eventDay(record.endDate),
+    sessionDates: typeof record.sessionDates === 'string' ? record.sessionDates : undefined,
+    programmeLinks: Array.isArray(record.programmeLinks)
+      ? record.programmeLinks.filter((link) => typeof link?.title === 'string' && typeof link?.url === 'string' && link.url.startsWith('https://'))
+      : undefined,
     dateLabel: String(record.dateLabel || ''),
     timeLabel: String(record.timeLabel || ''),
     location: String(record.location || ''),
@@ -374,19 +391,22 @@ function mapEvent(record: Record<string, unknown>): CityEvent {
     offerPrice: typeof record.offerPrice === 'number' ? record.offerPrice : undefined,
     offerUrl: typeof record.offerUrl === 'string' ? record.offerUrl : undefined,
     free: Boolean(record.free),
+    soldOut: Boolean(record.soldOut),
     familyFriendly: Boolean(record.familyFriendly),
     ageNote: typeof record.ageNote === 'string' ? record.ageNote : undefined,
     bookingNote: String(record.bookingNote || ''),
     sourceName: String(record.sourceName || ''),
     sourceUrl: String(record.sourceUrl || ''),
     lastChecked: String(record.lastChecked || ''),
+    updatedAt: typeof record.updatedAt === 'string' ? record.updatedAt : undefined,
     featured: Boolean(record.featured),
     transport: eventTransport(record.transport),
   }
 }
 
 export async function getEvents({ upcoming = false }: { upcoming?: boolean } = {}): Promise<CityEvent[]> {
-  const today = upcoming ? helsinkiDateKey() : undefined
+  const now = new Date()
+  const today = upcoming ? helsinkiDateKey(now) : undefined
   const payload = await getPayload({ config })
   const result = await payload.find({
     collection: 'events',
@@ -395,16 +415,12 @@ export async function getEvents({ upcoming = false }: { upcoming?: boolean } = {
     overrideAccess: false,
     sort: 'startDate',
     where: today
-      ? { and: [{ status: { equals: 'published' } }, { endDate: { greater_than_equal: `${today}T00:00:00.000Z` } }] }
+      ? { and: [{ status: { equals: 'published' } }, { endDate: { greater_than_equal: `${today}T00:00:00+03:00` } }] }
       : { status: { equals: 'published' } },
   })
   const mapped = result.docs.map((record) => mapEvent(record as unknown as Record<string, unknown>))
-  const mappedSlugs = new Set(mapped.map((event) => event.slug))
-  const combined = [
-    ...mapped,
-    ...eventAdditions.filter((event) => !mappedSlugs.has(event.slug)),
-  ].sort((a, b) => a.startDate.localeCompare(b.startDate))
-  return today ? combined.filter((event) => event.endDate >= today) : combined
+  // The SQL lower bound allows summer time. Compare actual Finnish days in both seasons.
+  return upcoming ? eventsInWindow(mapped.filter((event) => !event.soldOut), '', now) : mapped
 }
 
 export async function getEvent(slug: string): Promise<CityEvent | null> {
@@ -417,7 +433,7 @@ export async function getEvent(slug: string): Promise<CityEvent | null> {
     where: { and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }] },
   })
   const record = result.docs[0]
-  return record ? mapEvent(record as unknown as Record<string, unknown>) : eventAdditions.find((event) => event.slug === slug) || null
+  return record ? mapEvent(record as unknown as Record<string, unknown>) : null
 }
 
 function reviewDate(value: unknown): string {

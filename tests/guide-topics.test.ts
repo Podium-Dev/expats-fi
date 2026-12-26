@@ -1,0 +1,50 @@
+import { strict as assert } from 'node:assert'
+import test from 'node:test'
+import { shortcutFor } from '../src/lib/discovery'
+import { relatedGuideSlugs } from '../src/lib/guide-topics'
+import { originalGuides } from '../src/data/original-guides'
+
+const published = new Set(originalGuides.map((guide) => guide.slug))
+
+test('regional ticket, broadband and employment searches prefer the practical guides', () => {
+  for (const [q, suffix] of Object.entries({
+    'HSL zones': 'public-transport',
+    'train from Vantaa airport': 'public-transport',
+    joukkoliikenne: 'public-transport',
+    Föli: 'public-transport',
+    taloyhtiölaajakaista: 'media-isp',
+    'internet included in rent': 'media-isp',
+    'wifi in apartment': 'media-isp',
+    kirjanpito: 'entrepreneurship-accountancy',
+    'English speaking jobs': 'employment-finding-work',
+    kotivakuutus: 'finance-insurance',
+    Finavia: 'finland-flights',
+  })) {
+    assert.ok(shortcutFor(q, published)?.[2].endsWith(suffix + '/'), q)
+    assert.equal(shortcutFor(q, new Set()), undefined)
+  }
+  for (const q of [
+    'airport jobs',
+    'internet banking',
+    'job interview',
+    'moving van insurance',
+    'family flights cancelled',
+  ])
+    assert.equal(shortcutFor(q), undefined)
+})
+
+test('related topics favour specific phrases, only use published guides and leave ambiguous queries alone', () => {
+  for (const [q, suffix] of Object.entries({
+    'What sort of ticket should we get at the airport?': 'public-transport',
+    'Does the rent include internet in this building?': 'media-isp',
+    'How do I get a Finnish personal identity code?': 'registration',
+    'We have questions about a ferry from Tallinn': 'cruises',
+    'My wages are missing': 'employment-law-and-disputes',
+    'What do I need for my tax card?': 'living-in-finland-tax',
+  })) {
+    assert.ok(relatedGuideSlugs(q, published)[0]?.endsWith(suffix), q)
+    assert.deepEqual(relatedGuideSlugs(q, new Set()), [])
+  }
+  for (const q of ['How can I apply?', 'Finland', 'Can you help me please?', 'boarding school'])
+    assert.deepEqual(relatedGuideSlugs(q, published), [])
+})

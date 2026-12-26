@@ -7,69 +7,31 @@ export type ArticleJourneyLink = {
 export const articleSeoTitles: Record<string, string> = {
   'fishing-licence-finland': 'Fishing licence in Finland: fees, permits and free angling',
   '15-ects-of-finnish-fast-the-smartest-routes-for-expats-in-finland': 'How to earn 15 ECTS of Finnish language credits',
-  'guide-moving-to-finland-registration': 'Registering in Finland: identity code, address and kotikunta',
-  'guide-living-in-finland-social-security': 'Kela after moving to Finland: eligibility and first steps',
-  'guide-employment-foreign-qualifications': 'Recognition of foreign qualifications in Finland',
-  'guide-employment-finding-work': 'How to find a job in Finland as a foreigner',
-  'guide-employment-finnish-labour-market': 'The Finnish job market: sectors, language and local realities',
-  'guide-employment-employment-services': 'Job Market Finland and local employment services',
-  'guide-employment-eures-employment-service': 'EURES Finland: finding work across Europe',
-  'guide-employment-wages-conditions': 'Pay, working hours and employment conditions in Finland',
-  'guide-employment-employment-contract': 'Finnish employment contracts: what to check before signing',
-  'guide-employment-employment-law-and-disputes': 'Employment rights and workplace disputes in Finland',
-  'guide-employment-unions': 'Trade unions and unemployment funds in Finland',
-  'guide-entrepreneurship-accountancy': 'Accounting for businesses in Finland: records, VAT and professional help',
-  'guide-finance-insurance': 'Insurance in Finland: the cover worth checking',
-  'guide-finance-loans': 'Borrowing money in Finland: costs, terms and warning signs',
-  'guide-finance-disputes': 'Financial disputes in Finland: evidence, complaints and getting help',
   'guide-telecommunications-and-media-index': 'Phones, internet and television in Finland: getting connected',
-  'guide-telecommunications-and-media-isp': 'Home internet in Finland: connections, contracts and setup',
   'guide-telecommunications-and-media-television': 'Television and streaming in Finland: services, access and costs',
   'guide-travel-finland-flights': 'Flying to and within Finland: airports, routes and practical checks',
   'guide-travel-finland-cruises': 'Ferries and cruises from Finland: routes, bookings and practical checks',
-  'guide-travel-finland-public-transport': 'Public transport in Finland: local tickets, trains and route planning',
   'guide-travel-finland-car-hire': 'Hiring a car in Finland: licences, insurance and winter driving',
-  'guide-shopping-in-finland-retailers': 'Shopping in Finland: major retailers, opening hours and payments',
-  'guide-shopping-in-finland-loyalty-cards': 'Finnish loyalty cards: benefits, data and household accounts',
-  'guide-shopping-in-finland-sales': 'Sales in Finland: discounts, returns and consumer rights',
-  'guide-shopping-in-finland-online-shopping': 'Online shopping in Finland: delivery, VAT, returns and scams',
   'guide-shopping-in-finland-index': 'Shopping in Finland: everyday stores, prices and consumer basics',
   'guide-travel-finland-index': 'Travelling around Finland: choosing the right route',
   'guide-travel-finland-finnish-travel-agencies': 'Using a travel agency in Finland: packages, protection and support',
-  'guide-living-in-finland-seasons': 'Finland through the seasons: light, weather and everyday life',
   'guide-living-in-finland-fingerpori': 'Understanding Fingerpori: Finnish wordplay without the headache',
   'guide-living-in-finland-finnish-jokes': 'Finnish humour: understatement, wordplay and laughing together',
   'guide-living-in-finland-city-by-city': 'Finding local services anywhere in Finland',
   'guide-living-in-finland-religion': 'Faith and religious communities in Finland',
   'guide-living-in-finland-language-clubs-summer-camps': 'Language clubs and summer camps in Finland',
   'guide-living-in-finland-index': 'Living in Finland: the everyday systems worth understanding',
-  'guide-entrepreneurship-development-and-finance': 'Funding a business in Finland: advice, finance and proving the idea',
-  'guide-entrepreneurship-employer-information': 'Becoming an employer in Finland: the responsibilities to plan for',
-  'guide-entrepreneurship-taxation': 'Business tax in Finland: VAT, income and employer obligations',
-  'guide-entrepreneurship-business-space': 'Finding business premises in Finland: what the space must actually do',
-  'guide-entrepreneurship-establishing': 'Starting a business in Finland: registrations and first decisions',
-  'guide-housing-financial-support-for-housing': 'Help with housing costs in Finland: benefits and affordable homes',
-  'guide-housing-tax-advantages-for-housing': 'Housing and tax in Finland: deductions, sales and records',
-  'guide-housing-home-loans-in-finland': 'Home loans in Finland: deposits, collateral and monthly costs',
-  'guide-housing-investment-property-in-finland': 'Buying an investment property in Finland: costs, tenants and risk',
-  'guide-housing-selling-property-in-finland': 'Selling a home in Finland: documents, costs and disclosure',
-  'guide-housing-estate-agents-in-finland': 'Estate agents in Finland: services, fees and responsibilities',
-  'guide-moving-to-finland-address-and-postal-services': 'Your address and post in Finland: registrations, mail and moving notices',
   'guide-moving-to-finland-study-in-finland': 'Studying in Finland: choosing a route and planning your move',
-  'guide-living-in-finland-public-healthcare': 'Public healthcare in Finland: appointments, costs and urgent care',
-  'guide-living-in-finland-private-healthcare': 'Private healthcare in Finland: access, insurance and costs',
   'guide-living-in-finland-preschools-kindergartens': 'Daycare and preschool in Finland: applications, options and fees',
   'guide-living-in-finland-international-schools': 'International and bilingual schools in Finland: choosing a route',
   'guide-living-in-finland-education': 'Education in Finland: the routes from daycare to higher study',
   'guide-housing-index': 'Housing in Finland: renting, buying and running your home',
   'guide-housing-finding-housing-in-finland': 'Finding a home in Finland: rental and buying routes',
   'guide-housing-renting-in-finland': 'Renting in Finland: leases, deposits and tenant rights',
-  'guide-housing-buying-property-in-finland': 'Buying property in Finland: costs, checks and offers',
   'guide-housing-emergency-accommodation-in-finland': 'Emergency accommodation in Finland: where to get help',
 }
 
 export const articleSeoDescriptions: Record<string, string> = {
-  'guide-employment-finding-work': 'Where to look for English-speaking jobs in Finland, how to check language requirements and what to put in your first application from abroad.',
   'fishing-licence-finland': 'Learn when Finland’s fishing fee is required, when hook-and-line fishing is free, what extra permits cover and how to check local restrictions.',
   '15-ects-of-finnish-fast-the-smartest-routes-for-expats-in-finland': 'Compare university, open-study and online routes to 15 ECTS of Finnish, including realistic timing, costs and the checks to make before enrolling.',
 }
@@ -81,6 +43,25 @@ const compareAccountants = {
 }
 
 export const articleJourneyLinks: Record<string, ArticleJourneyLink[]> = {
+  'guide-shopping-in-finland-online-shopping': [
+    {href:'/learn-finnish/email-templates/#online-orders',title:'Write to the seller in Finnish',description:'Ask about delivery or give notice of withdrawal with a matching English translation.'},
+    {href:'/resources/guide-moving-to-finland-address-and-postal-services/',title:'Check your address and post',description:'Find out which details to update after a move.'},
+  ],
+  'guide-living-in-finland-seasons': [
+    {href:'/cities/',title:'Choose your city',description:'Check local transport, multilingual guidance and where to get a library card.'},
+    {href:'/explore/walks-and-hikes/',title:'Find a route in Helsinki',description:'Choose a shorter walk for a winter afternoon.'},
+  ],
+  'guide-travel-finland-public-transport': [
+    {href:'/resources/guide-housing-furnished-apartments-in-finland/',title:'Book your first nights',description:'Check access, key collection and the cost of a late arrival.'},
+    {href:'/resources/guide-telecommunications-and-media-telephone/',title:'Get online on arrival',description:'Choose a Finnish SIM for maps and ticket apps.'},
+  ],
+  'guide-travel-finland-flights': [
+    {href:'/resources/guide-travel-finland-public-transport/',title:'Get from the airport to Helsinki',description:'Choose an HSL ticket or check your onward train.'},
+  ],
+  'guide-telecommunications-and-media-isp': [
+    {href:'/resources/guide-housing-housing-and-utilities/',title:'Set up electricity',description:'Confirm when the supply starts before collecting the keys.'},
+    {href:'/resources/guide-telecommunications-and-media-telephone/',title:'Plan a mobile backup',description:'Check SIM options while you wait for activation.'},
+  ],
   'guide-moving-to-finland-leaving-finland': [
     {href:'/housing/repairs-rent-trouble-and-moving-out/',title:'Hand back a rented home',description:'Document repairs, cleaning and the return of keys.'},
     {href:'/resources/guide-moving-to-finland-storage-warehousing/',title:'Store boxes between homes',description:'Check access, collection and redelivery costs.'},
@@ -90,7 +71,11 @@ export const articleJourneyLinks: Record<string, ArticleJourneyLink[]> = {
     {href:'/housing/lease-deposit-and-moving-in/',title:'Read the rental agreement',description:'Confirm fees, deposits and the handover date.'},
     {href:'/resources/guide-housing-furnished-apartments-in-finland/',title:'Compare furnished stays',description:'Check the cost of a temporary home for your dates.'},
   ],
-  'guide-entrepreneurship-accountancy': [compareAccountants],
+  'guide-entrepreneurship-accountancy': [
+    compareAccountants,
+    {href:'/resources/guide-entrepreneurship-accounting-and-auditing-firms/', title:'Bookkeeper or auditor?', description:'Check what belongs in your accounting agreement and when to ask about an independent audit.'},
+    {href:'/resources/guide-entrepreneurship-electronic-financial-management/', title:'Send an e-invoice', description:'Decode the address, operator ID and references on a customer’s billing instructions.'},
+  ],
   'guide-entrepreneurship-establishing': [compareAccountants],
   'guide-entrepreneurship-taxation': [compareAccountants],
   'guide-moving-to-finland-importing-and-customs': [
@@ -359,8 +344,8 @@ export const articleJourneyLinks: Record<string, ArticleJourneyLink[]> = {
   'guide-employment-employment-services': [
     {
       href: '/resources/guide-employment-finding-work/',
-      title: 'Build the wider search',
-      description: 'Combine public services with company pages, recruiters, communities and direct applications.',
+      title: 'Check the applicant profile deadline',
+      description: 'Check the publication rules and exceptions for registered jobseekers, then tailor a CV for the role.',
     },
     {
       href: '/resources/guide-employment-eures-employment-service/',
@@ -430,6 +415,18 @@ export const articleJourneyLinks: Record<string, ArticleJourneyLink[]> = {
       title: 'Prepare for a workplace dispute',
       description: 'Keep a clear record and find the right adviser before deadlines or evidence slip away.',
     },
+  ],
+  'guide-finance-loans': [
+    {href:'/start-here/moving-to-finland-cost-calculator/',title:'Check a monthly budget',description:'Include housing, transport and the wait for a first salary.'},
+    {href:'/resources/guide-finance-disputes/',title:'Query a charge',description:'Organise the figures and ask the provider for a written response.'},
+  ],
+  'guide-finance-insurance': [
+    {href:'/housing/lease-deposit-and-moving-in/',title:'Review the lease',description:'Check what your landlord needs before handing over the keys.'},
+    {href:'/resources/guide-finance-disputes/',title:'Question an insurance decision',description:'Keep the written decision and check how to request a review.'},
+  ],
+  'guide-finance-disputes': [
+    {href:'/resources/guide-shopping-in-finland-online-shopping/',title:'Check the order details',description:'Look up return instructions, late deliveries and parcel scams.'},
+    {href:'/help/',title:'Find urgent help',description:'Get the right contacts for money or safety concerns.'},
   ],
   'guide-finance-index': [
     {

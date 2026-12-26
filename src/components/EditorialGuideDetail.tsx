@@ -83,7 +83,7 @@ export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, related
             </div>
           )}
           <div><p className="eyebrow">{guide.number} · {guide.label}</p><h1>{guide.title}</h1><p>{guide.summary}</p>{guide.tags && <div className="explore-card__tags">{guide.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}</div>
-          <aside><span>Best for</span><p>{guide.goodFor}</p><small>Last reviewed <time dateTime={reviewedAt}>{reviewedLabel}</time></small></aside>
+          <aside aria-label="Who this guide helps"><span>Best for</span><p>{guide.goodFor}</p><small>Last reviewed <time dateTime={reviewedAt}>{reviewedLabel}</time></small></aside>
         </header>
         <div className="family-detail__actions"><ShareButton contentType="guide" path={`${hubHref}${guide.slug}/`} title={guide.title} text={guide.summary} /></div>
 
@@ -115,7 +115,7 @@ export function EditorialGuideDetail({ guide, guides, hubHref, hubLabel, related
             </section>
           </article>
 
-          <aside className="family-detail__aside">
+          <aside className="family-detail__aside" aria-label="Contents and sources">
             <nav className="family-jump" aria-label="On this page"><strong>On this page</strong>{guide.sections.map((section, index) => <a href={`#guide-section-${index + 1}`} key={section.title}><small>{String(index + 1).padStart(2, '0')}</small><span>{section.title}</span><i aria-hidden="true">↓</i></a>)}</nav>
             <div className="family-source-box"><strong>Official and trusted links</strong><p>Open the source, check the current details and get the job done.</p>{guide.resources.map((resource) => <a href={resource.url} target="_blank" rel="noreferrer" key={resource.title}><span>{resource.title}</span><small>{resource.source} ↗</small></a>)}</div>
             <div className="family-editor-note"><strong>Independent, not official</strong><p>We have joined the pieces together in ordinary English. The linked authority or service always has the final word on current rules and individual decisions.</p></div>

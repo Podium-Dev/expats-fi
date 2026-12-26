@@ -1,3 +1,18 @@
+import * as drivingSource from './20261226_111500_driving_source';
+import * as publicHealthUpdate from './20261226_112400_public_healthcare';
+import * as seasonsUpdate from './20261226_112900_seasons';
+import * as shoppingUpdate from './20261226_113200_online_shopping';
+import * as bookkeepingUpdate from './20261226_113600_bookkeeping';
+import * as financialGuideUpdate from './20261226_115900_financial_guides';
+import * as eventSessions from './20261226_121800_event_sessions';
+import * as winterCalendar from './20261226_122300_winter_calendar';
+import * as employmentGuides from './20261226_123000_employee_guides';
+import * as settlingInFinland from './20261226_125400_settling_in_finland';
+import * as businessGuides from './20261226_130000_running_a_business';
+import * as shopGuides from './20261226_130200_finnish_shops';
+import * as jobGuides from './20261226_130600_job_applications';
+import * as housingGuides from './20261226_133800_housing_and_residence';
+import * as airportBroadband from './20261226_105200_airport_and_broadband';
 import * as leavingHousing from './20261225_193000_leaving_and_housing';
 import * as hslSource from './20261225_190000_fare_pilot_source';
 import * as teamAccommodation from './20261225_183000_team_accommodation';
@@ -418,4 +433,19 @@ export const migrations = [
   {...teamAccommodation, name: '20261225_183000_team_accommodation'},
   {...hslSource, name: '20261225_190000_fare_pilot_source'},
   {...leavingHousing, name: '20261225_193000_leaving_and_housing'},
+  {...airportBroadband, name: '20261226_105200_airport_and_broadband'},
+  {...drivingSource, name: '20261226_111500_driving_source'},
+  {...publicHealthUpdate, name: '20261226_112400_public_healthcare'},
+  {...seasonsUpdate, name: '20261226_112900_seasons'},
+  {...shoppingUpdate, name: '20261226_113200_online_shopping'},
+  {...bookkeepingUpdate, name: '20261226_113600_bookkeeping'},
+  {...financialGuideUpdate, name: '20261226_115900_financial_guides'},
+  {...eventSessions, name: '20261226_121800_event_sessions'},
+  {...winterCalendar, name: '20261226_122300_winter_calendar'},
+  {...employmentGuides, name: '20261226_123000_employee_guides'},
+  {...settlingInFinland, name: '20261226_125400_settling_in_finland'},
+  {...businessGuides, name: '20261226_130000_running_a_business'},
+  {...shopGuides, name: '20261226_130200_finnish_shops'},
+  {...jobGuides, name: '20261226_130600_job_applications'},
+  {...housingGuides, name: '20261226_133800_housing_and_residence'},
 ];

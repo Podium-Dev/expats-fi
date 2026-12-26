@@ -1,7 +1,7 @@
 import { datesInText, displayDate, eventDates } from '@/lib/display-date'
 import Link from 'next/link'
 import { getArticles, getNewsStories, getEvents, getBusinesses } from '@/lib/content'
-import { inWindow, helsinkiDateKey } from '@/lib/events'
+import { eventsInWindow, helsinkiDateKey } from '@/lib/events'
 export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'The Friday briefing · Weekend picks for Finland',
@@ -32,7 +32,7 @@ export default async function Briefing() {
   ]
   const guide = articles[week % articles.length],
     business = businesses[week % businesses.length]
-  const weekend = events.filter((e) => inWindow(e.startDate, e.endDate, 'weekend')).slice(0, 4)
+  const weekend = eventsInWindow(events, 'weekend').slice(0, 4)
   return (
     <main id="main" className="shell section briefing">
       <p className="eyebrow">Preview · {displayDate(date)}</p>

@@ -263,13 +263,12 @@ export const additionalAreaGuides: EditorialGuide[] = [
       {
         title: 'Useful food before the nature bit',
         paragraphs: [
-          'Bistro Bryk is the neighbourhood restaurant inside Arabia135, while Leimu works as a flexible café and lunch stop in the same block. Café Kirsikka at Bokvillan is the smaller, homemade-treat option when its opening hours line up with your visit.',
+          'Bistro Bryk is the neighbourhood restaurant inside Arabia135, while Leimu works as a flexible café and lunch stop in the same block.',
           'At Vanhankaupunki, the Museum of Technology has a small café and space for packed food. For a nature-heavy day, bringing snacks and water is still the safest plan. The boardwalk is not a street full of emergency lunch options.',
         ],
         bullets: [
           'Lunch or dinner in the old factory block: Bistro Bryk.',
           'Coffee and weekday lunch: Leimu Café & Eatery.',
-          'A small local café: Café Kirsikka at Bokvillan.',
           'Nature-day move: pack water and something to eat before heading onto the boardwalk.',
         ],
       },

@@ -48,6 +48,7 @@ const schema = new Set([
   '20261017_203500_add_event_offer_fields',
   '20261212_180000_discovery_fields',
   '20261225_115900_comparison_tables',
+  '20261226_121800_event_sessions',
 ])
 const tables = migrations.filter((m) => schema.has(m.name))
 const content = migrations.filter((m) => !schema.has(m.name))
@@ -60,7 +61,7 @@ const dataOnly = new Map([
 ])
 if (
   tables.length !== schema.size ||
-  lastTable?.name !== '20261225_115900_comparison_tables' ||
+  lastTable?.name !== '20261226_121800_event_sessions' ||
   content.filter((m) => dataOnly.has(m.name)).length !== dataOnly.size
 )
   throw new Error('Check the local migration plan.')

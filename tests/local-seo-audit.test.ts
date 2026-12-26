@@ -47,7 +47,7 @@ test('local audit never follows off-site redirects and resolves canonical paths 
           '"><main>' +
           (req.url === '/'
             ? '<a href="/guide/#real">A</a><a href="/guide/#missing">B</a><a href="/outside/">C</a><a href="/old">D</a>'
-            : '<h1 id="real">Hello</h1>') +
+            : '<h1 id="real">Hello</h1><label for="amount">Enter amount</label><input id="amount" aria-describedby="real help"><div id="amount"></div>') +
           '</main>',
       )
     }
@@ -59,6 +59,10 @@ test('local audit never follows off-site redirects and resolves canonical paths 
   assert.equal(report.totals.sitemapUrls, 2)
   assert.equal(report.totals.brokenInternalLinks, 1)
   assert.match(report.findings.brokenInternalLinks[0].error, /Refused off-site/)
+  assert.equal(report.totals.duplicateIds, 1)
+  assert.equal(report.findings.duplicateIds[0].id, 'amount')
+  assert.equal(report.totals.brokenLabels, 1)
+  assert.equal(report.findings.brokenLabels[0].ref, 'help')
   assert.equal(report.totals.brokenFragments, 1)
   assert.equal(report.findings.brokenFragments[0].fragment, 'missing')
 })

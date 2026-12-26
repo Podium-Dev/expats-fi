@@ -1,0 +1,115 @@
+.planning-dates {
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+  font-size: 1.04rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.planning-dates :where(a:not(.button)) {
+  color: var(--blue);
+  text-underline-offset: .2em;
+  font-weight: 660;
+}
+.planning-dates :is(p, ul) { max-width: 68ch; }
+.planning-dates :is(h1,h2) { margin-top: 0; color: var(--ink); }
+.planning-dates h1 { font-size: clamp(2.5rem, 6.5vw, 5.4rem); line-height: 1.04; letter-spacing: -.055em; max-width: 15ch; margin-block: 1.2rem; }
+.planning-dates h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); line-height: 1.15; letter-spacing: -.035em; margin-bottom: 1rem; }
+.planning-intro, .planning-facts, .school-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.planning-intro { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: end; }
+.planning-intro > div p { font-size: clamp(1.12rem, 1.6vw, 1.35rem); margin: 0; }
+.planning-intro aside {
+  padding: clamp(1.3rem, 3vw, 2.25rem);
+  border-radius: var(--radius);
+  background: var(--blue-pale);
+}
+.planning-intro aside p { margin-block: .7rem; }
+.planning-actions, .school-dates footer {
+  display: flex;
+  gap: .8rem 1.35rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.planning-actions { margin-block: 1.75rem 1rem; }
+.planning-actions a:not(.button) { display: inline-flex; min-height: 44px; align-items: center; }
+.planning-dates .planning-hint { max-width: 92ch; font-size: .99rem; margin-block: 1rem 2.2rem; }
+.planning-dates :is(article,section) { scroll-margin-top: 6rem; }
+.planning-facts, .planning-sources {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line-strong);
+  padding-top: clamp(1.5rem, 3.75vw, 3rem);
+}
+.holiday-list { padding: 0; margin: 1.5rem 0 2.5rem; list-style: none; }
+.holiday-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(9.5rem, .55fr);
+  gap: 1rem;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: .85rem .5rem;
+}
+.holiday-list time, .school-dates time { font-variant-numeric: tabular-nums; }
+.holiday-list time { display: flex; gap: .3rem 1rem; flex-wrap: wrap; font-weight: 650; color: var(--ink); }
+.holiday-list time span { margin-left: auto; margin-right: 1rem; }
+.holiday-list div span { margin-inline-start: .65rem; }
+.holiday-list small {
+  justify-self: start;
+  border-radius: .5rem;
+  padding: .3rem .6rem;
+  background: var(--blue-pale);
+  color: var(--ink);
+  font-weight: 650;
+}
+.holiday-list [data-day="weekend"] { background: var(--blue-soft); }
+.holiday-list [data-day="eve"] { border: 1px solid var(--line-strong); background: transparent; }
+.school-dates { gap: 1.2rem; }
+.school-dates article {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: clamp(1rem, 2.7vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--blue-pale);
+  border: 1px solid var(--line);
+}
+.school-dates article:target { outline: 3px solid var(--blue); outline-offset: 3px; }
+.school-dates dl { margin: 0; }
+.school-dates dl > div {
+  padding-block: .7rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1rem;
+  border-top: 1px solid var(--line-strong);
+}
+.school-dates dt { color: var(--ink); font-weight: 670; }
+.school-dates dd { margin: 0; }
+.school-dates time { white-space: nowrap; }
+.school-dates footer { margin-top: auto; padding-top: 1rem; font-size: .95rem; }
+.planning-sources li { margin-block: .5rem; }
+@media (max-width: 64rem) {
+  .holiday-list div span, .holiday-list time span { display: block; margin: 0; }
+  .holiday-list time { display: block; }
+}
+@media (max-width: 52rem) {
+  .planning-intro, .planning-facts, .school-dates { grid-template-columns: minmax(0, 1fr); }
+  .holiday-list li { grid-template-columns: minmax(6.6rem, .95fr) minmax(0, 1.5fr); gap: .5rem .85rem; padding: 1rem 0; align-items: start; font-size: 1rem; }
+  .holiday-list small { grid-column: 2; }
+}
+@media (max-width: 22rem) {
+  .holiday-list li { grid-template-columns: minmax(0, 1fr); }
+  .holiday-list time { display: flex; }
+  .holiday-list small { grid-column: auto; }
+}
+@media print {
+  .planning-actions, .planning-dates .button, .planning-dates .back-link, .planning-hint { display:none; }
+  .planning-dates { padding: 0; font-size: 10pt; color: black; }
+  .planning-dates :is(article,li) { break-inside: avoid; }
+  .planning-dates h1 { font-size: 20pt; max-width: none; }
+  .planning-dates h2 { font-size: 14pt; }
+  .holiday-list li { padding-block: .25rem; }
+}

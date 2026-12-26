@@ -41,7 +41,7 @@
 .eats-card[data-compact] { min-block-size: 23rem; border-radius: 0; }
 .eats-card[data-compact] > p { margin-block-end: 1rem; }
 .eats-map { margin-block-end: 1.5rem; }
-.eats-map-pin { background: var(--coral); }
+.eats-map-pin { background: var(--coral-ink); }
 .eats-map .events-map__list li[data-active] { background: var(--coral-soft); box-shadow: inset .25rem 0 var(--coral); }
 .eats-map[data-compact] { margin-block: 0 1.5rem; }
 .eats-map[data-compact] .event-map__canvas { min-block-size: 28rem; }

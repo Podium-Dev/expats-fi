@@ -16,11 +16,13 @@ export function Logo() {
 export function SiteHeader() {
   return (
     <>
-      <Link className="site-announcement" href="/joulu/">
-        <span className="site-announcement__label">Joulu</span>
-        <span>Christmas in Finland: markets, traditions &amp; festive food</span>
-        <span className="site-announcement__action">Explore December <i aria-hidden="true">→</i></span>
-      </Link>
+      <nav aria-label="Featured guides">
+        <Link className="site-announcement" href="/compare/">
+          <span className="site-announcement__label">Moving to Finland?</span>
+          <span>Compare movers, furnished stays and relocation support</span>
+          <span className="site-announcement__action">Compare costs <i aria-hidden="true">→</i></span>
+        </Link>
+      </nav>
       <header className="site-header">
         <div className="shell site-header__inner">
           <Link href="/" className="site-header__brand" aria-label="Expats.fi home"><Logo /></Link>

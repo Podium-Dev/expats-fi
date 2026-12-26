@@ -3,7 +3,9 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { HubStructuredData } from '@/components/HubStructuredData'
-import { decemberEventsReviewed, jouluCalendarEvents } from '@/data/december-events'
+import { getEvents } from '@/lib/content'
+import { eventsInWindow } from '@/lib/events'
+import { decemberEventsReviewed, jouluCalendarEvents as seasonal } from '@/data/december-events'
 import { jouluDates, jouluGuideImages, jouluGuides, jouluImage, jouluYear } from '@/data/joulu'
 import { socialMetadata } from '@/lib/seo'
 import './joulu.css'
@@ -11,7 +13,9 @@ import './joulu.css'
 export const metadata: Metadata = socialMetadata({ title: 'Joulu: Christmas in Finland and Helsinki December events 2026', description: 'Finnish Christmas traditions, December events, Independence Day, festive food and practical holiday tips in Helsinki and Finland.', path: '/joulu/', image: jouluImage })
 export const dynamic = 'force-dynamic'
 
-export default function JouluPage() {
+export default async function JouluPage() {
+  const seasonalSlugs = new Set(seasonal.map((event) => event.slug))
+  const jouluCalendarEvents = (await getEvents()).filter((event) => seasonalSlugs.has(event.slug))
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' })
   return (
     <main id="main" className="joulu-page">
@@ -34,7 +38,7 @@ export default function JouluPage() {
       <section id="events" className="joulu-events-wrap"><div className="shell joulu-section">
         <div className="joulu-heading"><p className="eyebrow">Out and about · Helsinki {jouluYear}</p><h2>Make a little festive plan.</h2><p>Markets, skating, family days and celebrations. Dates, prices and official links in one place.</p></div>
         <div className="joulu-events">
-          {jouluCalendarEvents.filter(event=>event.endDate>=today).map((event) => (
+          {eventsInWindow(jouluCalendarEvents.filter((event) => !event.soldOut)).map((event) => (
             <article key={event.slug} className="joulu-event">
               <div className="joulu-event__top"><span>{eventDates(event)}</span><small>{event.endDate < today ? 'Past event' : event.price}</small></div>
               <h3>{event.title}</h3>

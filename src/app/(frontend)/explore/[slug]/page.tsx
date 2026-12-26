@@ -90,7 +90,7 @@ export default async function ExploreListingPage({ params }: { params: Promise<{
         <Link className="back-link" href="/explore/">← All things to do</Link>
         <header className="explore-profile__header">
           <div><div className="event-detail__kicker"><span>{listing.category}</span><span>{listing.area}</span>{listing.familyFriendly && <span>Family-friendly</span>}</div><h1>{listing.name}</h1><p>{listing.blurb}</p><div className="detail-share"><ShareButton contentType="place" path={`/explore/${listing.slug}/`} title={listing.name} text={listing.blurb} /></div></div>
-          <aside><span>{listing.access}</span><strong>{datesInText(listing.priceNote)}</strong>{listing.freeTip && <p><b>Free tip:</b> {datesInText(listing.freeTip)}</p>}</aside>
+          <aside aria-label="Admission"><span>{listing.access}</span><strong>{datesInText(listing.priceNote)}</strong>{listing.freeTip && <p><b>Free tip:</b> {datesInText(listing.freeTip)}</p>}</aside>
         </header>
 
         <div className="explore-profile__layout">
@@ -103,7 +103,7 @@ export default async function ExploreListingPage({ params }: { params: Promise<{
             <section className="explore-profile__visit"><p className="eyebrow">Your first move</p><h2>How to visit</h2><p>{datesInText(listing.howToVisit)}</p><div><strong>One more thing</strong><p>{datesInText(listing.goodToKnow)}</p></div><a className="button" href={listing.website} target="_blank" rel="noreferrer">Open official information ↗</a></section>
             <section className="event-detail__transport"><p className="eyebrow">Getting there</p><h2>Choose your route</h2><div>{listing.transport.map((option) => <section key={option.mode}><strong>{option.mode}</strong><p>{option.advice}</p></section>)}</div><a className="text-link" href="https://www.hsl.fi/en" target="_blank" rel="noreferrer">Open the HSL Journey Planner <span aria-hidden="true">↗</span></a></section>
           </article>
-          <aside className="explore-profile__aside">
+          <aside className="explore-profile__aside" aria-label="Visitor information">
             <div className="facts"><div><strong>Access</strong><span>{listing.access}</span></div><div><strong>Price</strong><span>{datesInText(listing.priceNote)}</span></div><div><strong>Where</strong><span>{listing.area}<br />{listing.address}</span></div><div><strong>Setting</strong><span>{listing.indoor ? 'Indoor or mostly indoor' : 'Outdoor or mostly outdoor'}</span></div><div><strong>Season</strong><span>{listing.allYear ? 'Available all year' : 'Seasonal or weather dependent'}</span></div><a className="button" href={listing.website} target="_blank" rel="noreferrer">Visit official website ↗</a></div>
             <div className="explore-verification"><strong>Official source checked</strong><p>This independent guide was built from the venue or responsible city service&apos;s current information.</p><small>Source: {listing.sourceName}<br />Checked {datesInText(listing.lastChecked)}</small></div>
           </aside>

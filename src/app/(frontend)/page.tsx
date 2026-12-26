@@ -302,7 +302,7 @@ export default async function HomePage() {
       </section>
 
       {articles.length > 0 && <section className="section shell home-reading" aria-labelledby="latest-heading">
-        <div className="section-heading"><div><p className="eyebrow">Useful when you need it</p><h2 id="latest-heading">Practical reading, without taking over <em>the front door.</em></h2></div><div className="home-reading__links"><Link className="text-link" href="/news/">Read the news <span aria-hidden="true">→</span></Link><Link className="text-link" href="/resources/">Resources for newcomers <span aria-hidden="true">→</span></Link></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Useful when you need it</p><h2 id="latest-heading">Practical reading, without taking over <em>the front door.</em></h2></div><div className="home-reading__links"><Link className="text-link" href="/tools/">Calculators and checklists <span aria-hidden="true">→</span></Link><Link className="text-link" href="/news/">Read the news <span aria-hidden="true">→</span></Link><Link className="text-link" href="/resources/">Resources for newcomers <span aria-hidden="true">→</span></Link></div></div>
         <div className="home-reading-list">
           {articles.map((article) => (
             <Link href={`/resources/${article.slug}/`} key={article.id} data-analytics-event="guide_opened" data-analytics-label={article.slug} data-analytics-position="home_list">

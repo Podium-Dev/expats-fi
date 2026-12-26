@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+import Link from 'next/link'
+import { emailPath } from '@/data/finnish-emails'
 import type { LearningResource } from '@/data/finnishLearning'
 import { ContinueExploring } from '@/components/ContinueExploring'
 import { HeroBackdrop } from '@/components/HeroBackdrop'
@@ -85,7 +87,7 @@ export default async function LearnFinnishPage() {
             <p className="eyebrow">Learn Finnish without losing the plot</p>
             <h1>Finnish, <em>finally.</em></h1>
             <p>Free resources, serious courses, useful apps and welcoming places to say something slightly wrong until it starts coming out right.</p>
-            <div className="learning-hero__actions"><a className="button" href="#choose-your-path">Find your starting point</a><a href="#practice">Practise in Helsinki ↓</a></div>
+            <div className="learning-hero__actions"><a className="button" href="#choose-your-path">Find your starting point</a><Link href={emailPath}>Finnish email templates →</Link></div>
           </div>
           <div className="learning-word-stack" aria-hidden="true">
             <span>Moi!</span><span>Mitä kuuluu?</span><span>No niin.</span><span>Kyllä se siitä.</span>
@@ -94,7 +96,7 @@ export default async function LearnFinnishPage() {
       </header>
 
       <nav className="learning-jump-nav" aria-label="On this page">
-        <div className="shell"><strong>Jump to</strong><a href="#free-resources">Free</a><a href="#courses">Courses</a><a href="#apps">Apps</a><a href="#listen">Listen & watch</a><a href="#practice">Language cafés</a><a href="#yki">YKI</a></div>
+        <div className="shell"><strong>Jump to</strong><a href="#free-resources">Free</a><a href="#courses">Courses</a><a href="#apps">Apps</a><a href="#listen">Listen & watch</a><a href="#practice">Language cafés</a><a href="#yki">YKI</a><Link href={emailPath}>Email examples →</Link></div>
       </nav>
 
       <section className="shell learning-paths" id="choose-your-path" aria-labelledby="learning-path-heading">

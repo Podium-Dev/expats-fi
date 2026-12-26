@@ -22,6 +22,7 @@ export type CityEvent = {
   category: EventCategory
   startDate: string
   endDate: string
+  sessionDates?: string
   dateLabel: string
   timeLabel: string
   location: string
@@ -36,6 +37,7 @@ export type CityEvent = {
   price: string
   offerPrice?: number
   offerUrl?: string
+  soldOut?: boolean
   free: boolean
   familyFriendly: boolean
   ageNote?: string
@@ -44,6 +46,7 @@ export type CityEvent = {
   sourceUrl: string
   programmeLinks?: { title: string; url: string }[]
   lastChecked: string
+  updatedAt?: string
   featured?: boolean
   transport: EventTransport[]
 }

@@ -15,7 +15,7 @@ type Replacement = {
 
 // Link-only repairs preceded these content changes. Compare the entire original text
 // and structure so edited or unpublished pages can be handled manually.
-function structure(value: unknown): unknown {
+function structure(value: unknown, protectLinks: boolean): unknown {
   if (!value || typeof value !== 'object') return value
   const node = value as Record<string, unknown>
   return [
@@ -23,13 +23,15 @@ function structure(value: unknown): unknown {
     node.tag,
     node.text,
     node.format,
-    Array.isArray(node.children) ? node.children.map(structure) : null,
+    protectLinks ? (node.fields as { url?: string } | undefined)?.url : null,
+    Array.isArray(node.children) ? node.children.map((child) => structure(child, protectLinks)) : null,
   ]
 }
 export function matchesOriginalGuide(
   article: Article,
   originalTitle: string,
   lexical: (html: string) => { root: unknown },
+  protectLinks = false,
 ) {
   const original = originalGuides.find((g) => g.slug === article.slug)
   return (
@@ -39,7 +41,10 @@ export function matchesOriginalGuide(
     article.description === original.description &&
     !article.reviewedAt &&
     !article.arrival?.providersTitle &&
-    JSON.stringify(structure(article.content.root)) === JSON.stringify(structure(lexical(original.html).root))
+    (!protectLinks ||
+      (!article.reviewedBy && !article.officialLink && article.readingMinutes === original.readingMinutes)) &&
+    JSON.stringify(structure(article.content.root, protectLinks)) ===
+      JSON.stringify(structure(lexical(original.html).root, protectLinks))
   )
 }
 
@@ -47,6 +52,7 @@ export async function updateSeededGuides(
   { payload, req }: MigrateUpArgs,
   guides: Replacement[],
   reviewedAt: string,
+  { protectLinks = false }: { protectLinks?: boolean } = {},
 ) {
   const editorConfig = await editorConfigFactory.default({ config: payload.config })
   const lexical = (html: string) => convertHTMLToLexical({ editorConfig, html, JSDOM })
@@ -61,7 +67,7 @@ export async function updateSeededGuides(
       draft: true,
       req,
     })
-    if (!article || !matchesOriginalGuide(article, originalTitle, lexical)) {
+    if (!article || !matchesOriginalGuide(article, originalTitle, lexical, protectLinks)) {
       payload.logger.warn('Skipped changed or unavailable guide ' + slug)
       continue
     }

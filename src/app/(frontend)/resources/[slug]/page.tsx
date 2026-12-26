@@ -9,6 +9,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 
+import { GuideReferences } from '@/components/GuideReferences'
+import { ApartmentBudget } from '@/components/ApartmentBudget'
+import { VatAmount } from '@/components/VatAmount'
+import { TaxCeiling } from '@/components/TaxCeiling'
+import { CreditComparison } from '@/components/CreditComparison'
+import { DaylightPlanner } from '@/components/DaylightPlanner'
+import { finlandDay } from '@/lib/daylight'
+import { AirportNotes, BroadbandNotes } from '@/components/ArrivalNotes'
 import { HousingTerms } from '@/components/HousingTerms'
 import { TeamStay } from '@/components/TeamStay'
 import {PocketChecklist} from '@/components/PocketChecklist'
@@ -61,6 +69,21 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const description = articleSeoDescription(article.slug, article.description)
   const body = demoteEmbeddedH1Headings(formatRichDates(guideContent(article.content,description)))
   const checklist = articleChecklist(slug,body)
+  const airport = slug === 'guide-travel-finland-public-transport'
+  const broadband = slug === 'guide-telecommunications-and-media-isp'
+  const seasons = slug === 'guide-living-in-finland-seasons'
+  const purchase = slug === 'guide-housing-buying-property-in-finland'
+  const vat = slug === 'guide-shopping-in-finland-sales-tax' || slug === 'guide-entrepreneurship-taxation'
+  const tax = slug === 'guide-living-in-finland-tax'
+  const credit = slug === 'guide-finance-loans'
+  const articleTool = airport ? <AirportNotes />
+    : broadband ? <BroadbandNotes />
+    : seasons ? <DaylightPlanner today={finlandDay(new Date())} />
+    : purchase ? <ApartmentBudget />
+    : vat ? <VatAmount receipt={slug === 'guide-shopping-in-finland-sales-tax'} />
+    : tax ? <TaxCeiling />
+    : credit ? <CreditComparison />
+    : null
   const hasHousingTerms = slug === 'guide-housing-real-estate-terms'
   const hasRoomPlan = slug === 'guide-housing-project-accommodation-in-finland'
   const renderBody = (start=0,end?:number) => (
@@ -91,7 +114,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ]} />
         <Link className="back-link" href="/resources/">← All Finland guides</Link>
         <header className={`article-page__header${articleImage ? ' article-page__header--with-image' : ''}`}>
-          <div className="article-page__intro"><p className="eyebrow">{article.category}</p><h1>{datesInText(title)}</h1><p className="article-page__description">{datesInText(description)}</p><div className="article-page__meta"><span>Published {publishedDate}</span>{!kind && wasUpdated && <span>Updated {updatedDate}</span>}{kind ? (guide?.checkedAt && <span>Provider pages checked {displayDate(guide.checkedAt)}</span>) : <><span>{article.readingMinutes} min read</span><span>General guidance</span></>}{article.reviewedAt&&<span>Last reviewed {displayDate(article.reviewedAt)}{article.reviewedBy?' by '+article.reviewedBy:''}</span>}</div><div className="article-page__actions">{guide && <a className="button" href="#compare">Compare costs ↓</a>}{hasHousingTerms && <a className="button" href="#read-ad">Decode an advert ↓</a>}{hasRoomPlan && <a className="button" href="#room-plan">Plan rooms ↓</a>}{checklist && <a className="button" href="#checklist">Use checklist ↓</a>}<SaveArticleButton articleSlug={article.slug} initialSaved={saved} /><ShareButton contentType="guide" path={`/resources/${article.slug}/`} title={title} text={description} /></div></div>
+          <div className="article-page__intro"><p className="eyebrow">{article.category}</p><h1>{datesInText(title)}</h1><p className="article-page__description">{datesInText(description)}</p><div className="article-page__meta"><span>Published {publishedDate}</span>{!kind && wasUpdated && <span>Updated {updatedDate}</span>}{kind ? (guide?.checkedAt && <span>Provider pages checked {displayDate(guide.checkedAt)}</span>) : <><span>{article.readingMinutes} min read</span><span>General guidance</span></>}{article.reviewedAt&&<span>Last reviewed {displayDate(article.reviewedAt)}{article.reviewedBy?' by '+article.reviewedBy:''}</span>}</div><div className="article-page__actions">{guide && <a className="button" href="#compare">Compare costs ↓</a>}{purchase && <a className="button" href="#housing-costs">Estimate buying costs ↓</a>}{vat && <a className="button" href="#vat">Calculate VAT ↓</a>}{tax && <a className="button" href="#income-ceiling">Check income limit ↓</a>}{credit && <a className="button" href="#repayments">Compare repayments ↓</a>}{seasons && <a className="button" href="#daylight">Compare daylight ↓</a>}{airport && <a className="button" href="#airport-plan">Plan your arrival ↓</a>}{broadband && <a className="button" href="#ask-landlord">Ask the landlord ↓</a>}{hasHousingTerms && <a className="button" href="#read-ad">Decode an advert ↓</a>}{hasRoomPlan && <a className="button" href="#room-plan">Plan rooms ↓</a>}{checklist && <a className="button" href="#checklist">Use checklist ↓</a>}<SaveArticleButton articleSlug={article.slug} initialSaved={saved} /><ShareButton contentType="guide" path={`/resources/${article.slug}/`} title={title} text={description} /></div></div>
           {articleImage && <figure className="article-page__hero"><Image alt={articleImage.alt} fill priority sizes="(max-width: 960px) 100vw, 42vw" src={articleImage.src} />{articleImage.credit && <figcaption>{articleImage.creditUrl ? <a href={articleImage.creditUrl} rel="noreferrer" target="_blank">Photo: {articleImage.credit}</a> : articleImage.credit}</figcaption>}</figure>}
         </header>
         {kind && guide ? <ArrivalGuide key={kind} kind={kind} content={article.content} guide={guide} providers={providers} officialLink={article.officialLink}/> : <div className="article-page__layout">
@@ -109,14 +132,27 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {(source||article.officialLink) && <section className="action-panel"><h2>Start here</h2>{source&&!article.officialLink&&<p>{source[3]}</p>}<a data-analytics-event="official_source_clicked" data-analytics-label={article.slug} href={article.officialLink||source?.[2]}>{article.officialLink?'Official guidance':source?.[1]} ↗</a></section>}
             {hasHousingTerms && <HousingTerms />}
             {checklist ? <>
-              {renderBody(0,checklist.index)}
+              {articleTool && checklist.index >= 2 ? <>
+                  {renderBody(0,2)}
+                  {articleTool}
+                  {renderBody(2,checklist.index)}
+                </> : <>{renderBody(0,checklist.index)}{articleTool}</>}
               <PocketChecklist key={slug} title={checklist.title} items={checklist.items} slug={slug} />
               {renderBody(checklist.index+1)}
-            </> : renderBody()}
+            </> : <>{renderBody()}{articleTool}</>}
             {hasRoomPlan && <TeamStay />}
+            <GuideReferences slug={article.slug} body={body} first={
+              article.officialLink ? {url:article.officialLink,label:'Official guidance'} :
+              source ? {url:source[2],label:source[1]} : undefined
+            } />
             <GuideDiscussion category={article.category}/>
           </article>
-          <aside className="article-aside"><div><strong>About this guide</strong><p>{article.sourceUrl?.includes('expats.fi') ? 'This is part of the original Expats.fi guide library, kept here and updated as the practical details change.' : 'This is an original Expats.fi editorial guide, written as a practical starting point for life in Finland.'}</p></div>{journeyLinks.length > 0 && <nav className="article-next-steps" aria-label="Next useful steps"><strong>Next useful steps</strong>{journeyLinks.map((item) => <Link href={item.href} key={item.href}><span>{item.title}</span><small>{item.description}</small></Link>)}</nav>}<div><strong>Check before acting</strong><p>Rules, prices and available services can change. Confirm important decisions with the relevant Finnish authority.</p></div></aside>
+          <aside className="article-aside" aria-label="Guide information">
+            <div>
+              <strong>About this guide</strong>
+              <p>Published by <Link href="/about/">Expats.fi</Link>, an independent guide to life in Finland. <a href="#guide-references">Links and corrections ↓</a></p>
+            </div>
+            {journeyLinks.length > 0 && <nav className="article-next-steps" aria-label="Next useful steps"><strong>Next useful steps</strong>{journeyLinks.map((item) => <Link href={item.href} key={item.href}><span>{item.title}</span><small>{item.description}</small></Link>)}</nav>}<div><strong>Check before acting</strong><p>Rules, prices and available services can change. Confirm important decisions with the relevant Finnish authority.</p></div></aside>
         </div>}
       </div>
       {relatedArticles.length > 0 && (

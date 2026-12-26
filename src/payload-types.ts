@@ -776,6 +776,10 @@ export interface Event {
   category: 'Music & nightlife' | 'Arts & culture' | 'Food & markets' | 'Community & free' | 'Sports & outdoors';
   startDate: string;
   endDate: string;
+  /**
+   * For separate sessions only, enter every date in Helsinki time, one YYYY-MM-DD per line, earliest first. Include the start and end dates. Leave blank for one event or a continuous run.
+   */
+  sessionDates?: string | null;
   dateLabel: string;
   timeLabel: string;
   location: string;
@@ -815,12 +819,28 @@ export interface Event {
    * Direct official ticket page. Leave blank to use the main source URL.
    */
   offerUrl?: string | null;
+  /**
+   * Keep the detail page for ticket holders and remove from upcoming suggestions.
+   */
+  soldOut?: boolean | null;
   free?: boolean | null;
   familyFriendly?: boolean | null;
   ageNote?: string | null;
   bookingNote: string;
   sourceName: string;
   sourceUrl: string;
+  /**
+   * Optional array of { "title", "url" } links to the official programme.
+   */
+  programmeLinks?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   /**
    * Human-readable date shown to visitors.
    */
@@ -1495,6 +1515,7 @@ export interface EventsSelect<T extends boolean = true> {
   category?: T;
   startDate?: T;
   endDate?: T;
+  sessionDates?: T;
   dateLabel?: T;
   timeLabel?: T;
   location?: T;
@@ -1506,12 +1527,14 @@ export interface EventsSelect<T extends boolean = true> {
   price?: T;
   offerPrice?: T;
   offerUrl?: T;
+  soldOut?: T;
   free?: T;
   familyFriendly?: T;
   ageNote?: T;
   bookingNote?: T;
   sourceName?: T;
   sourceUrl?: T;
+  programmeLinks?: T;
   lastChecked?: T;
   transport?: T;
   featured?: T;

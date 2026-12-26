@@ -107,7 +107,7 @@ export const septemberNineStories: SeedNewsStory[] = [
     `,
     sources: [
       { name: 'Traficom: driving-licence changes entering into force in October', url: 'https://www.traficom.fi/en/news/planning-obtain-driving-licence-take-note-these-changes-entering-force-october' },
-      { name: 'Ajokortti-info: official driving licence information', url: 'https://ajokortti-info.fi/en' },
+      { name: 'Traficom guide to obtaining a passenger car licence', url: 'https://www.traficom.fi/en/drivers-and-vehicles/driving-licenses/obtaining-driving-licence-passenger-car' },
     ],
   },
 ]

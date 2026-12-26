@@ -1,0 +1,94 @@
+.credit-compare {
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-block: 2rem;
+  background: var(--blue-soft);
+  border-radius: var(--radius);
+  scroll-margin-top: 8rem;
+  overflow-wrap: anywhere;
+}
+.prose .credit-compare h2 {
+  margin-top: 0;
+}
+.prose .credit-compare p {
+  margin: 1rem 0;
+  line-height: 1.55;
+  font-size: 1rem;
+}
+.credit-compare__offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.credit-compare fieldset {
+  min-width: 0;
+  background: white;
+  padding: 1rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+.credit-compare legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 1rem;
+  font-weight: 720;
+  line-height: 1.2;
+  color: var(--blue);
+  font-size: 1.2rem;
+}
+.credit-compare label {
+  display: block;
+  clear: both;
+  font-size: 1rem;
+  font-weight: 620;
+  margin-bottom: 0.85rem;
+}
+.credit-compare input {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  min-height: 46px;
+  color: inherit;
+  font: inherit;
+  font-weight: 450;
+  margin-top: 0.2rem;
+  border: 1px solid #53688a;
+  border-radius: 0.5rem;
+}
+.credit-compare > label {
+  max-width: 16rem;
+}
+.credit-compare dl {
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+  margin: 0.4rem 0 0;
+}
+.credit-compare dt {
+  font-size: 0.95rem;
+}
+.credit-compare dd {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.prose .credit-compare [role='status'] {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.credit-compare button {
+  cursor: pointer;
+}
+@media (scripting: none) {
+  .credit-compare,
+  .article-page__actions a[href='#repayments'] {
+    display: none;
+  }
+}
+@media print {
+  .credit-compare button {
+    display: none;
+  }
+}
