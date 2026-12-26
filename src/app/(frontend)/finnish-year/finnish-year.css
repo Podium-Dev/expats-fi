@@ -68,7 +68,7 @@
 .fy-sources a { color: var(--blue); }
 .fy-sources > p { font-size: .85rem; color: var(--muted); }
 .fy-all-celebrations { display: inline-block; margin-top: 24px; }
-.fy-promo { padding-block: 14px; }
+.fy-promo { container: year-link / inline-size; padding-block: 14px; }
 .fy-promo a { background: var(--blue-soft); border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 18px; padding: 15px 20px; text-decoration: none; }
 .fy-promo strong { color: var(--blue); font-size: 1.25rem; }
 .fy-promo span { flex: 1; }
@@ -76,4 +76,5 @@
 .fy-promo a:hover strong { text-decoration: underline; }
 @media (max-width: 1000px) { .fy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fy-feature__link { grid-template-columns: 180px 1fr; } .fy-feature__action { grid-column: 2; padding: 0; } }
 @media (max-width: 760px) { .fy-hero, .fy-practical { grid-template-columns: 1fr; gap: 18px; } .fy-hero__copy { padding-block: 10px; } .fy-hero__image { min-height: 0; aspect-ratio: 16/10; } }
-@media (max-width: 680px) { .fy-grid, .fy-feature__link { grid-template-columns: 1fr; } .fy-feature__action { grid-column: 1; } .fy-section { padding-block: 25px; } .fy-promo a { flex-wrap: wrap; gap: 5px 12px; } .fy-promo span { flex-basis: 100%; } }
+@media (max-width: 680px) { .fy-grid, .fy-feature__link { grid-template-columns: 1fr; } .fy-feature__action { grid-column: 1; } .fy-section { padding-block: 25px; } }
+@container year-link (max-width: 44rem) { .fy-promo a { flex-wrap: wrap; gap: 5px 12px; } .fy-promo span { flex-basis: 100%; } }

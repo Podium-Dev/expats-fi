@@ -35,7 +35,7 @@
 .family-maisa-tip > span { color: oklch(85% .11 70); font-size: .68rem; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
 .family-maisa-tip strong { color: var(--snow); }
 .family-maisa-tip p { margin: .15rem 0 0; color: oklch(86% .02 245); font-size: .8rem; }
-.family-maisa-tip a { color: var(--snow); font-size: .82rem; font-weight: 700; white-space: nowrap; text-decoration: none; }
+.family-maisa-tip a { color: var(--snow); font-size: .82rem; font-weight: 700; text-decoration: none; }
 
 .family-guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-block-start: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
 .family-guide-card { min-inline-size: 0; min-block-size: 21rem; display: flex; flex-direction: column; padding: 1.55rem; border-inline-end: 1px solid var(--line); border-block-end: 1px solid var(--line); background: var(--snow); transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out); }
@@ -88,7 +88,7 @@
 .kids-playground-shortcut div > div span { color: oklch(84% .13 75); font-size: .7rem; font-weight: 780; letter-spacing: .07em; text-transform: uppercase; }
 .kids-playground-shortcut div > div strong { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.2; }
 .kids-playground-shortcut p { margin: 0; color: oklch(88% .018 250); font-size: .9rem; line-height: 1.55; }
-.kids-playground-shortcut a { white-space: nowrap; color: var(--snow); font-size: .86rem; font-weight: 750; text-decoration: none; }
+.kids-playground-shortcut a { color: var(--snow); font-size: .86rem; font-weight: 750; text-decoration: none; }
 .kids-playground-shortcut a:hover { text-decoration: underline; text-underline-offset: .24em; }
 .kids-choice-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-block-start: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
 .kids-choice-grid a { position: relative; min-block-size: 14rem; display: flex; flex-direction: column; padding: 1.35rem; border-inline-end: 1px solid var(--line); border-block-end: 1px solid var(--line); background: var(--snow); text-decoration: none; transition: background 160ms ease, transform 160ms cubic-bezier(.22,1,.36,1); }
@@ -342,6 +342,12 @@
 .continue-exploring__grid small { color: var(--ink-soft); font-size: .8rem; line-height: 1.5; }
 .continue-exploring__grid i { position: absolute; inset-inline-end: 1.4rem; inset-block-end: 1.25rem; color: var(--blue); font-size: 1.1rem; font-style: normal; }
 
+/* Allow for larger text even when the viewport is wider than the phone breakpoint. */
+@container expats-page (max-width: 58rem) {
+  .kids-playground-shortcut > div { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .family-maisa-tip { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+}
+
 @media (max-width: 960px) {
   .family-stage-grid, .family-system-grid { grid-template-columns: repeat(2, 1fr); }
   .family-guide-grid { grid-template-columns: repeat(2, 1fr); }
@@ -368,8 +374,7 @@
   .family-editor-note { grid-column: 1 / -1; }
   .family-kids-callout { margin-inline: 0; border-radius: 0; }
   .family-kids-callout::after { background: linear-gradient(90deg, oklch(24% .075 250 / .96), oklch(24% .075 250 / .68)); }
-  .kids-playground-shortcut > div { grid-template-columns: 1fr auto; }
-  .kids-playground-shortcut p { grid-column: 1 / -1; grid-row: 2; }
+  .kids-playground-shortcut > div { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .kids-pick-group__heading, .kids-checklist .section { grid-template-columns: 1fr; }
   .kids-place-grid, .kids-events__grid { grid-template-columns: 1fr; }
   .kids-more { align-items: start; flex-direction: column; }
@@ -399,8 +404,6 @@
   .family-guide-card { min-block-size: 19rem; }
   .family-editor-note { grid-column: auto; }
   .kids-choice-grid { grid-template-columns: 1fr; }
-  .kids-playground-shortcut > div { grid-template-columns: 1fr; gap: .85rem; }
-  .kids-playground-shortcut p { grid-column: auto; grid-row: auto; }
   .kids-place-card dl > div { grid-template-columns: 1fr; gap: .25rem; }
   .playground-quick-grid, .playground-card ul { grid-template-columns: 1fr; }
   .playground-all-grid { grid-template-columns: 1fr; }
