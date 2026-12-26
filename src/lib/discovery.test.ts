@@ -103,7 +103,19 @@ test('task synonyms preserve meaning, qualification and publication state', () =
 test('work and event searches distinguish pay problems, income limits and registration', () => {
   for (const [target, terms] of [
     ['#income-ceiling', ['tuloraja', 'lisäprosentti', 'annual income ceiling', 'verokortti calculator']],
-    ['wages-conditions', ['Palkkalaskelma', 'payslip', 'how do I read a payslip', 'gross pay']],
+    [
+      'wages-conditions',
+      [
+        'Palkkalaskelma',
+        'payslip',
+        'how do I read a payslip',
+        'How do I read my first payslip?',
+        'understand a Finnish pay stub',
+        'check my first pay slip',
+        'paystubs',
+        'gross pay',
+      ],
+    ],
     ['employment-law-and-disputes', ['palkkaturva', 'unpaid wages', 'my employer has not paid me']],
     ['employment-contract', ['fixed term contract', 'koeaika', 'työsopimus']],
     ['employment-services', ['jobseeker registration', 'register as a job seeker', 'I lost my job']],
@@ -119,6 +131,8 @@ test('work and event searches distinguish pay problems, income limits and regist
     }
   }
   for (const term of [
+    'first pay day',
+    'pay stub translation services',
     'late delivery to employer',
     'late delivery of salary documents',
     'international contract lawyer',

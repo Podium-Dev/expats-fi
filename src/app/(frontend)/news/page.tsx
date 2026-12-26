@@ -62,12 +62,12 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
       <section className="shell news-lead-section filter-target" id="news-results" aria-label={category ? `${category} news` : 'Leading story'}>
         {featured ? (
           <article className="news-lead">
-            {featuredImage && <Link className="news-lead__image" href={`/news/${featured.slug}/`} aria-label={`Read ${featured.title}`}><Image src={featuredImage.src} alt={featuredImage.alt} width={1600} height={900} sizes="(max-width: 760px) 100vw, 42vw" /><span aria-hidden="true">FI News</span></Link>}
+            {featuredImage && <div className="news-lead__image"><Image src={featuredImage.src} alt={featuredImage.alt} width={1600} height={900} sizes="(max-width: 760px) 100vw, 42vw" /><span aria-hidden="true">FI News</span></div>}
             <div className="news-lead__copy">
               <div className="news-lead__meta"><span>{featured.category}</span><time dateTime={featured.publishedAt}>{displayDate(featured.publishedAt)}</time><span>{featured.readingMinutes} min read</span></div>
               <h2><Link href={`/news/${featured.slug}/`}>{datesInText(featured.title)}</Link></h2>
               <p>{datesInText(featured.standfirst)}</p>
-              <Link className="news-lead__link" href={`/news/${featured.slug}/`}>Get the full story <span aria-hidden="true">→</span></Link>
+              <span className="news-lead__link" aria-hidden="true">Get the full story <span>→</span></span>
             </div>
           </article>
         ) : (

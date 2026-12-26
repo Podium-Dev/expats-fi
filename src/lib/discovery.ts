@@ -394,7 +394,7 @@ const taskPhrases: Array<[string, RegExp]> = [
   ['Tax card', /^(?:vero tax card|mytax|omavero|tax return|income tax|tax withheld)$/],
   [
     'Payslip',
-    /^(?:(?:read )?(?:finnish )?pay ?slips?|palkkalaskelma|palkkakuitti|nettopalkka|bruttopalkka|shift allowance|gross pay)$/,
+    /^(?:(?:(?:read|understand|check) )?(?:first )?(?:finnish )?pay ?(?:slips?|stubs?)|palkkalaskelma|palkkakuitti|nettopalkka|bruttopalkka|shift allowance|gross pay)$/,
   ],
   [
     'Unpaid wages',
