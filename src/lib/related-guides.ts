@@ -1,17 +1,24 @@
 // Group connected reader tasks within each category. Only the already published
 // articles supplied by the page can produce a card, even when a slug changes.
 const topics = [
+  ['parking-helsinki', 'winter-tyres-finland', 'buying-used-car-finland', 'speeding-traffic-fines-finland', 'guide-living-in-finland-driving'],
+  ['guide-moving-to-finland-citizenship', 'yki-test-finland-2027', 'guide-moving-to-finland-work-and-residence-permits'],
+  ['divorce-finland', 'getting-married-finland'],
+  ['daycare-winter-clothes-finland', 'school-holidays-finland-by-city-2027', 'guide-living-in-finland-preschools-kindergartens'],
+  ['guide-living-in-finland-seasons', 'northern-lights-finland-helsinki', 'everyones-rights-finland', 'pikkujoulu-finland'],
   [
     'guide-housing-furnished-apartments-in-finland',
     'guide-housing-corporate-accommodation-in-finland',
     'guide-housing-project-accommodation-in-finland',
     'guide-housing-housing-and-utilities',
+    'how-a-finnish-flat-works',
     'guide-housing-student-housing-in-finland',
   ],
   [
     'guide-housing-buying-property-in-finland',
     'guide-housing-home-loans-in-finland',
     'guide-housing-estate-agents-in-finland',
+    'right-of-occupancy-homes-finland',
     'guide-housing-real-estate-terms',
     'guide-housing-selling-property-in-finland',
     'guide-housing-investment-property-in-finland',
@@ -40,6 +47,7 @@ const topics = [
   [
     'guide-shopping-in-finland-sales-tax',
     'guide-shopping-in-finland-sales',
+    'second-hand-shopping-flea-markets-helsinki',
     'guide-shopping-in-finland-loyalty-cards',
     'guide-shopping-in-finland-groceries',
     'guide-shopping-in-finland-retailers',

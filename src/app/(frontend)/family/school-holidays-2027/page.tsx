@@ -118,6 +118,9 @@ export default function SchoolHolidays() {
             <a href={termSource}>Finnish National Agency for Education · School year 2026–27 (Finnish)</a>
           </li>
           <li>
+            <Link href="/resources/school-holidays-finland-by-city-2027/">Plan childcare and compare school breaks by city</Link>
+          </li>
+          <li>
             <Link href={holidayPath}>Public and bank holidays in 2027</Link>
           </li>
           <li>

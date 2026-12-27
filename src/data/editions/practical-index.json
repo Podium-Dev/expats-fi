@@ -1,0 +1,46 @@
+{
+  "images": {
+    "second-hand-shopping-flea-markets-helsinki": {
+      "src": "/images/heroes/areas-punavuori.jpg",
+      "alt": ""
+    },
+    "northern-lights-finland-helsinki": {
+      "src": "/images/heroes/areas-vuosaari-uutela.jpg",
+      "alt": ""
+    },
+    "speeding-traffic-fines-finland": {
+      "src": "/images/heroes/areas-helsinki-street.webp",
+      "alt": ""
+    },
+    "parking-helsinki": {
+      "src": "/images/heroes/areas-kamppi.jpg",
+      "alt": ""
+    },
+    "winter-tyres-finland": {
+      "src": "/images/heroes/finnish-year-laskiainen.webp",
+      "alt": ""
+    },
+    "getting-married-finland": {
+      "src": "/images/heroes/family-together.webp",
+      "alt": ""
+    },
+    "divorce-finland": {
+      "src": "/images/heroes/family-social-support.jpg",
+      "alt": ""
+    },
+    "buying-used-car-finland": {
+      "src": "/images/heroes/areas-toolo.jpg",
+      "alt": ""
+    }
+  },
+  "checklists": {
+    "second-hand-shopping-flea-markets-helsinki": "Before you pay for a second-hand find",
+    "northern-lights-finland-helsinki": "An aurora evening near home",
+    "speeding-traffic-fines-finland": "Check a traffic notice",
+    "parking-helsinki": "Before you walk away from the car",
+    "winter-tyres-finland": "Seasonal tyre change",
+    "getting-married-finland": "Marriage paperwork and ceremony",
+    "divorce-finland": "Your private divorce file",
+    "buying-used-car-finland": "Used-car collection day"
+  }
+}

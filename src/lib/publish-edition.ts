@@ -13,6 +13,7 @@ type Entry = {
   html: string
   minutes: number
   previous?: string
+  previousVariant?: string
   beforeHeading?: string
 }
 
@@ -70,7 +71,7 @@ export async function publishEdition({ payload, req }: MigrateUpArgs, entries: E
         ? !old ||
           old._status !== 'published' ||
           old.arrival?.providersTitle ||
-          editorialVersion(old) !== previous
+          ![previous, entry.previousVariant].includes(editorialVersion(old))
         : Boolean(old)
     ) {
       payload.logger.warn('Protected existing, missing or edited article ' + slug)

@@ -1,7 +1,11 @@
+import everydaylifeIndex from '../data/editions/everydaylife-index.json'
+import practicalIndex from '../data/editions/practical-index.json'
 import ykiIndex from '../data/editions/yki-index.json'
 import type { Article } from '@/payload-types'
 
 export const checklistTitles: Record<string, string> = {
+  ...everydaylifeIndex.checklists,
+  ...practicalIndex.checklists,
   ...ykiIndex.checklists,
   'guide-living-in-finland-index': 'Local contacts for your first week',
   'guide-living-in-finland-language-clubs-summer-camps': 'Questions for a camp organiser',

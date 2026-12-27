@@ -1,3 +1,6 @@
+import * as everydaylifeEdition from './20261227_085200_everydaylife'
+import * as extensionsEdition from './20261227_084400_extensions'
+import * as practicalEdition from './20261227_083700_practical'
 import * as ykiEdition from './20261227_082800_yki'
 import * as drivingSource from './20261226_111500_driving_source';
 import * as publicHealthUpdate from './20261226_112400_public_healthcare';
@@ -456,4 +459,7 @@ export const migrations = [
   {...everydayGuides, name: '20261226_143500_everyday_guides'},
   {...englishJourneyPlanner, name: '20261226_145100_english_journey_planner'},
   {...ykiEdition, name: '20261227_082800_yki'},
+  {...practicalEdition, name: '20261227_083700_practical'},
+  {...extensionsEdition, name: '20261227_084400_extensions'},
+  {...everydaylifeEdition, name: '20261227_085200_everydaylife'},
 ];

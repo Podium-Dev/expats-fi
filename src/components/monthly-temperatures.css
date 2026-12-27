@@ -1,0 +1,33 @@
+.normals details {
+  border-top: 1px solid #c1d5e7;
+}
+.normals summary {
+  padding: 0.8rem 0;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.normals dl {
+  margin: 0 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.normals dl > div {
+  padding-block: 0.4rem;
+  border-radius: 0.35rem;
+  background: #fff;
+}
+.normals dl > .normals__cold {
+  background: #d3e6f9;
+}
+.normals dd {
+  margin: 0;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .normals dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
