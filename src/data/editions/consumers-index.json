@@ -1,0 +1,45 @@
+{
+  "images": {
+    "defective-goods-warranty-finland": {
+      "src": "/images/heroes/businesses-bookshop-owner.webp",
+      "alt": ""
+    },
+    "return-online-order-finland": {
+      "src": "/images/heroes/moving-relocation.webp",
+      "alt": ""
+    },
+    "car-repair-bill-finland": {
+      "src": "/images/heroes/study-vocational-workshop.avif",
+      "alt": ""
+    },
+    "cancel-gym-membership-finland": {
+      "src": "/images/heroes/work-money-financial-planning.webp",
+      "alt": ""
+    },
+    "delayed-lost-luggage-finland": {
+      "src": "/images/heroes/moving-relocation.webp",
+      "alt": ""
+    },
+    "cancelled-flight-finland": {
+      "src": "/images/heroes/start-here-central-station.webp",
+      "alt": ""
+    },
+    "telemarketing-finland": {
+      "src": "/images/heroes/start-here-digital-services.avif",
+      "alt": ""
+    },
+    "debt-collection-letter-finland": {
+      "src": "/images/heroes/resources-documents-laptop.webp",
+      "alt": ""
+    },
+    "suomi-fi-messages-official-mail": {
+      "src": "/images/heroes/start-here-digital-services.avif",
+      "alt": ""
+    },
+    "voluntary-credit-ban-finland": {
+      "src": "/images/heroes/work-money-financial-planning.webp",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

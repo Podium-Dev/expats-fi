@@ -1,0 +1,45 @@
+{
+  "images": {
+    "permanent-residence-finland": {
+      "src": "/images/heroes/immigration-permits.webp",
+      "alt": ""
+    },
+    "eu-citizen-registration-finland": {
+      "src": "/images/heroes/registration-established.webp",
+      "alt": ""
+    },
+    "eu-family-residence-card-finland": {
+      "src": "/images/heroes/family-together.webp",
+      "alt": ""
+    },
+    "partner-finnish-citizen-permit": {
+      "src": "/images/heroes/family-parents-and-children.webp",
+      "alt": ""
+    },
+    "lost-residence-permit-card-finland": {
+      "src": "/images/heroes/immigration-permits.webp",
+      "alt": ""
+    },
+    "extended-residence-permit-finland": {
+      "src": "/images/heroes/resources-documents-laptop.webp",
+      "alt": ""
+    },
+    "fast-track-residence-permit-finland": {
+      "src": "/images/heroes/immigration-permits.webp",
+      "alt": ""
+    },
+    "student-permit-money-work-finland": {
+      "src": "/images/heroes/study-fees-budget.avif",
+      "alt": ""
+    },
+    "job-search-permit-finland": {
+      "src": "/images/heroes/study-finland-students.webp",
+      "alt": ""
+    },
+    "seasonal-work-permit-finland": {
+      "src": "/images/heroes/study-vocational-workshop.avif",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

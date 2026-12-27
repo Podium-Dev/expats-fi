@@ -1,3 +1,6 @@
+import * as permitsEdition from './20261227_091300_permits'
+import * as consumersEdition from './20261227_090900_consumers'
+import * as homesEdition from './20261227_090500_homes'
 import * as fieldnotesEdition from './20261227_090100_fieldnotes'
 import * as everydaylifeEdition from './20261227_085200_everydaylife'
 import * as extensionsEdition from './20261227_084400_extensions'
@@ -464,4 +467,7 @@ export const migrations = [
   {...extensionsEdition, name: '20261227_084400_extensions'},
   {...everydaylifeEdition, name: '20261227_085200_everydaylife'},
   {...fieldnotesEdition, name: '20261227_090100_fieldnotes'},
+  {...homesEdition, name: '20261227_090500_homes'},
+  {...consumersEdition, name: '20261227_090900_consumers'},
+  {...permitsEdition, name: '20261227_091300_permits'},
 ];

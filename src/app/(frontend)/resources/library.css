@@ -1,0 +1,40 @@
+.library-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-block: 1rem 2rem;
+}
+.library-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: #eaf3fb;
+  color: #102748;
+  border-radius: .55rem;
+  padding: .8rem 1rem;
+  text-decoration: none;
+  font-weight: 650;
+}
+.library-nav a:is(:hover, :focus-visible) {
+  color: white;
+  background: #174e82;
+}
+.library-nav span {
+  font-variant-numeric: tabular-nums;
+  font-size: .9em;
+}
+.library-topic__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .8rem;
+  border-top: 1px solid #c1d5e7;
+  padding-block: 1.4rem;
+  margin-top: 2rem;
+}
+.library-topic__head h2 {
+  scroll-margin-top: 7rem;
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+}

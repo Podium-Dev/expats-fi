@@ -1,0 +1,45 @@
+{
+  "images": {
+    "rental-deposit-refund-finland": {
+      "src": "/images/heroes/housing-lease-keys.avif",
+      "alt": ""
+    },
+    "ending-rental-lease-finland": {
+      "src": "/images/heroes/housing-rental-search.jpg",
+      "alt": ""
+    },
+    "rent-increase-finland": {
+      "src": "/images/heroes/housing-helsinki-apartments.webp",
+      "alt": ""
+    },
+    "rent-reduction-repairs-finland": {
+      "src": "/images/heroes/housing-repairs.jpg",
+      "alt": ""
+    },
+    "cold-apartment-finland": {
+      "src": "/images/heroes/housing-running-home.jpg",
+      "alt": ""
+    },
+    "bedbugs-finnish-apartment": {
+      "src": "/images/heroes/housing-repairs.jpg",
+      "alt": ""
+    },
+    "shared-laundry-room-finland": {
+      "src": "/images/heroes/housing-running-home.jpg",
+      "alt": ""
+    },
+    "textile-plastic-recycling-helsinki": {
+      "src": "/images/heroes/housing-running-home.jpg",
+      "alt": ""
+    },
+    "dispose-furniture-helsinki": {
+      "src": "/images/heroes/moving-relocation.webp",
+      "alt": ""
+    },
+    "electricity-contract-finland": {
+      "src": "/images/heroes/work-money-financial-planning.webp",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

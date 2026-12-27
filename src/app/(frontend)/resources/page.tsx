@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import '../start-here/arrival-faq.css'
+import './library.css'
 import { AccentTitle } from '@/components/AccentTitle'
 import { headers } from 'next/headers'
 import Link from 'next/link'
@@ -90,6 +91,21 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
   const savedArticleIds = member ? await getSavedArticleIds(member.id) : new Set<number>()
   const hero = getResourceHero(category, q)
   const hasFilters = Boolean(category || q.trim())
+  const topics = [...new Set([...categories, ...articles.map((a) => a.category)])]
+    .map((name) => ({
+      name,
+      id: 'guides-' + name.toLowerCase().replace(/[^a-z]+/g, '-'),
+      items: articles.filter((a) => a.category === name),
+    }))
+    .filter((topic) => topic.items.length)
+  const showTopics = topics.length > 1 && articles.length > 18
+  const grid = (items: typeof articles) => (
+    <div className="article-grid">
+      {items.map((article) => (
+        <ArticleCard article={article} key={article.id} showSave saved={savedArticleIds.has(article.id)} />
+      ))}
+    </div>
+  )
   const resultTitle = q.trim()
     ? `Guides matching “${q.trim()}”`
     : category
@@ -148,7 +164,24 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
           <div className="filter-results-copy"><p className="eyebrow">Guide library</p><h2>{resultTitle}</h2><p>{hasFilters ? 'The results below match your current search. Clear the filters whenever you want the full library back.' : 'Browse the full collection or use the search and topic filters to narrow things down.'}</p></div>
           <div className="filter-results-status"><p aria-live="polite">{articles.length} {articles.length === 1 ? 'guide' : 'guides'} found</p>{hasFilters && <Link href="/resources/#resource-library">Show everything</Link>}</div>
         </div>
-        {articles.length ? <div className="article-grid">{articles.map((article) => <ArticleCard article={article} key={article.id} showSave saved={savedArticleIds.has(article.id)} />)}</div> : <div className="empty-state"><h2>No guides match <em>that search</em></h2><p>Try a broader phrase or choose all topics.</p></div>}
+        {showTopics ? (
+          <>
+            <nav className="library-nav" aria-label="Jump to guides by topic">
+              {topics.map(({ id, name, items }) => (
+                <a key={id} href={'#' + id}>{name} <span>{items.length}</span></a>
+              ))}
+            </nav>
+            {topics.map(({ id, name, items }) => (
+              <section key={id} className="library-topic filter-target" aria-labelledby={id}>
+                <div className="library-topic__head">
+                  <h2 id={id}>{name}</h2>
+                  <a className="text-link" href="#all-guides">All topics ↑</a>
+                </div>
+                {grid(items)}
+              </section>
+            ))}
+          </>
+        ) : articles.length ? grid(articles) : <div className="empty-state"><h2>No guides match <em>that search</em></h2><p>Try a broader phrase or choose all topics.</p></div>}
       </section>
     </main>
   )

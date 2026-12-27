@@ -1,6 +1,9 @@
+import guideTopics from '../data/guide-topics.json'
+
 // Group connected reader tasks within each category. Only the already published
 // articles supplied by the page can produce a card, even when a slug changes.
 const topics = [
+  ...guideTopics,
   ['parking-helsinki', 'winter-tyres-finland', 'buying-used-car-finland', 'speeding-traffic-fines-finland', 'guide-living-in-finland-driving'],
   ['guide-moving-to-finland-citizenship', 'yki-test-finland-2027', 'guide-moving-to-finland-work-and-residence-permits'],
   ['divorce-finland', 'getting-married-finland'],
