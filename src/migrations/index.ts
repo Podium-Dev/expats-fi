@@ -1,3 +1,7 @@
+import * as languageEdition from './20261227_094000_language'
+import * as citylifeEdition from './20261227_093600_citylife'
+import * as parksEdition from './20261227_093200_parks'
+import * as worklifeEdition from './20261227_092700_worklife'
 import * as travelEdition from './20261227_092400_travel'
 import * as familiesEdition from './20261227_092100_families'
 import * as careEdition from './20261227_091700_care'
@@ -476,4 +480,8 @@ export const migrations = [
   {...careEdition, name: '20261227_091700_care'},
   {...familiesEdition, name: '20261227_092100_families'},
   {...travelEdition, name: '20261227_092400_travel'},
+  {...worklifeEdition, name: '20261227_092700_worklife'},
+  {...parksEdition, name: '20261227_093200_parks'},
+  {...citylifeEdition, name: '20261227_093600_citylife'},
+  {...languageEdition, name: '20261227_094000_language'},
 ];

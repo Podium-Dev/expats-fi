@@ -70,7 +70,7 @@ function ResourceCard({ resource }: { resource: LearningResource }) {
 export const dynamic = 'force-dynamic'
 
 export default async function LearnFinnishPage() {
-  const { lastLearningReview, learningPaths, learningResources, practiceGroups, ykiResources } = await getLearningPageData()
+  const { lastLearningReview, learningPaths, learningResources, lessons, practiceGroups, ykiResources } = await getLearningPageData()
 
   return (
     <main id="main">
@@ -96,7 +96,7 @@ export default async function LearnFinnishPage() {
       </header>
 
       <nav className="learning-jump-nav" aria-label="On this page">
-        <div className="shell"><strong>Jump to</strong><a href="#free-resources">Free</a><a href="#courses">Courses</a><a href="#apps">Apps</a><a href="#listen">Listen & watch</a><a href="#practice">Language cafés</a><a href="#yki">YKI</a><Link href={emailPath}>Email examples →</Link></div>
+        <div className="shell"><strong>Jump to</strong>{lessons.length > 0 && <a href="#lessons">Everyday Finnish</a>}<a href="#free-resources">Free</a><a href="#courses">Courses</a><a href="#apps">Apps</a><a href="#listen">Listen & watch</a><a href="#practice">Language cafés</a><a href="#yki">YKI</a><Link href={emailPath}>Email examples →</Link></div>
       </nav>
 
       <section className="shell learning-paths" id="choose-your-path" aria-labelledby="learning-path-heading">
@@ -149,6 +149,26 @@ export default async function LearnFinnishPage() {
           {ykiResources.map((resource, index) => <ExternalLink href={resource.url} key={resource.name}><span>0{index + 1}</span><strong>{resource.name}</strong><small>{resource.description}</small><b aria-hidden="true">↗</b></ExternalLink>)}
         </div>
       </section>
+
+      {lessons.length > 0 && (
+        <section className="shell learning-yki" id="lessons" aria-labelledby="lessons-heading">
+          <div className="learning-yki__intro">
+            <p className="eyebrow">Everyday Finnish</p>
+            <h2 id="lessons-heading">What do you need to <em>say today?</em></h2>
+            <p>Pick a situation, read both sides aloud and try the exercise before looking at the answer. Then change one detail to make it your own.</p>
+          </div>
+          <div className="learning-yki__links">
+            {lessons.map(({ slug, title, description }, index) => (
+              <Link key={slug} href={`/resources/${slug}/`}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{title}</strong>
+                <small>{description}</small>
+                <b aria-hidden="true">→</b>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="shell learning-routine" aria-labelledby="routine-heading">
         <div><p className="eyebrow">A routine that can survive real life</p><h2 id="routine-heading">The 20–20–1 plan</h2></div>

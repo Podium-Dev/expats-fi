@@ -1,0 +1,45 @@
+{
+  "images": {
+    "helmet-library-card-helsinki": {
+      "src": "/images/heroes/study-oodi-library.avif",
+      "alt": ""
+    },
+    "e-library-finland": {
+      "src": "/images/heroes/start-here-digital-services.avif",
+      "alt": ""
+    },
+    "swimming-hall-etiquette-helsinki": {
+      "src": "/images/heroes/culture-sauna.jpg",
+      "alt": ""
+    },
+    "free-ice-skating-helsinki": {
+      "src": "/images/heroes/family-teen-next-steps.jpg",
+      "alt": ""
+    },
+    "allotment-gardening-helsinki": {
+      "src": "/images/heroes/food-calendar-foraging.webp",
+      "alt": ""
+    },
+    "museum-card-finland": {
+      "src": "/images/heroes/culture-historic-olavinlinna.webp",
+      "alt": ""
+    },
+    "helsinki-adult-education-ilmonet": {
+      "src": "/images/heroes/study-aalto-lecture.avif",
+      "alt": ""
+    },
+    "free-playground-lunch-helsinki": {
+      "src": "/images/heroes/family-together.webp",
+      "alt": ""
+    },
+    "oodi-workspace-varaamo": {
+      "src": "/images/heroes/study-uas-collaboration.avif",
+      "alt": ""
+    },
+    "helsinki-community-houses": {
+      "src": "/images/heroes/community-board-conversation.jpg",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

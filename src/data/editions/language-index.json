@@ -1,0 +1,45 @@
+{
+  "images": {
+    "finnish-telling-time": {
+      "src": "/images/heroes/learn-finnish-class.webp",
+      "alt": ""
+    },
+    "finnish-dates-weekdays": {
+      "src": "/images/heroes/finnish-year.webp",
+      "alt": ""
+    },
+    "finnish-asking-directions": {
+      "src": "/images/heroes/areas-helsinki-street.webp",
+      "alt": ""
+    },
+    "finnish-bus-train-announcements": {
+      "src": "/images/heroes/start-here-helsinki-station.webp",
+      "alt": ""
+    },
+    "finnish-checkout-phrases": {
+      "src": "/images/heroes/food-supermarket-cart.webp",
+      "alt": ""
+    },
+    "finnish-ordering-coffee": {
+      "src": "/images/heroes/eats-cafe.webp",
+      "alt": ""
+    },
+    "finnish-phone-calls": {
+      "src": "/images/heroes/news-phone-coffee.webp",
+      "alt": ""
+    },
+    "spoken-finnish-ma-sa": {
+      "src": "/images/heroes/study-integration-discussion.avif",
+      "alt": ""
+    },
+    "reading-finnish-signs": {
+      "src": "/images/heroes/culture-everyday-etiquette.jpg",
+      "alt": ""
+    },
+    "weather-forecast-in-finnish": {
+      "src": "/images/heroes/areas-vuosaari-uutela.jpg",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

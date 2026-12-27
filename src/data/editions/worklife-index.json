@@ -1,0 +1,45 @@
+{
+  "images": {
+    "probation-period-finland": {
+      "src": "/images/heroes/culture-workplace.jpg",
+      "alt": ""
+    },
+    "annual-leave-finland": {
+      "src": "/images/heroes/finnish-year-juhannus.webp",
+      "alt": ""
+    },
+    "resigning-job-finland": {
+      "src": "/images/heroes/resources-documents-laptop.webp",
+      "alt": ""
+    },
+    "temporary-layoff-finland": {
+      "src": "/images/heroes/study-vocational-workshop.avif",
+      "alt": ""
+    },
+    "jobseeker-plan-finland": {
+      "src": "/images/heroes/start-here-digital-services.avif",
+      "alt": ""
+    },
+    "earnings-related-unemployment-finland": {
+      "src": "/images/heroes/work-money-financial-planning.webp",
+      "alt": ""
+    },
+    "yleistuki-finland": {
+      "src": "/images/heroes/family-benefits-budget.jpg",
+      "alt": ""
+    },
+    "commuting-expenses-tax-finland": {
+      "src": "/images/heroes/start-here-helsinki-station.webp",
+      "alt": ""
+    },
+    "construction-tax-number-finland": {
+      "src": "/images/heroes/study-vocational-workshop.avif",
+      "alt": ""
+    },
+    "household-tax-credit-finland": {
+      "src": "/images/heroes/housing-repairs.jpg",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

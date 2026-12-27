@@ -5,6 +5,7 @@ import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
 
 import type { CityEvent, EventTransport } from '@/data/events'
+import languageLessons from '@/data/editions/language.json'
 import type { LearningResource, PracticeGroup } from '@/data/finnishLearning'
 import { businessDrafts } from '@/data/business-drafts'
 import { businesses as seedBusinesses } from '@/data/businesses'
@@ -447,14 +448,21 @@ export async function getLearningPageData(): Promise<{
   learningResources: LearningResource[]
   practiceGroups: PracticeGroup[]
   ykiResources: Array<{ name: string; url: string; description: string }>
+  lessons: Array<Pick<Article, 'slug' | 'title' | 'description'>>
   lastLearningReview: string
 }> {
   const payload = await getPayload({ config })
-  const [paths, resources, groups, yki] = await Promise.all([
+  const lessonSlugs = languageLessons.map(({ slug }) => slug)
+  const [paths, resources, groups, yki, lessons] = await Promise.all([
     payload.find({ collection: 'learning-paths', limit: 100, pagination: false, overrideAccess: false, sort: 'title', where: { status: { equals: 'published' } } }),
     payload.find({ collection: 'learning-resources', limit: 100, pagination: false, overrideAccess: false, sort: 'name', where: { status: { equals: 'published' } } }),
     payload.find({ collection: 'practice-groups', limit: 100, pagination: false, overrideAccess: false, sort: 'name', where: { status: { equals: 'published' } } }),
     payload.find({ collection: 'yki-resources', limit: 100, pagination: false, overrideAccess: false, sort: 'name', where: { status: { equals: 'published' } } }),
+    payload.find({
+      collection: 'articles', depth: 0, draft: false, overrideAccess: false, pagination: false,
+      where: { slug: { in: lessonSlugs, not_in: retiredArticleSlugs } },
+      select: { slug: true, title: true, description: true },
+    }),
   ])
 
   const pathRecords = paths.docs as unknown as Array<Record<string, unknown>>
@@ -467,6 +475,7 @@ export async function getLearningPageData(): Promise<{
     .sort()
 
   return {
+    lessons: lessons.docs.sort((a, b) => lessonSlugs.indexOf(a.slug) - lessonSlugs.indexOf(b.slug)),
     learningPaths: pathRecords.map((record) => ({ title: String(record.title || ''), level: String(record.level || ''), recipe: String(record.recipe || ''), links: stringArray(record.links) })),
     learningResources: resourceRecords.map((record) => ({
       name: String(record.name || ''),

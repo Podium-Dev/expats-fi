@@ -1,0 +1,45 @@
+{
+  "images": {
+    "sipoonkorpi-day-hike": {
+      "src": "/images/heroes/food-calendar-foraging.webp",
+      "alt": ""
+    },
+    "liesjarvi-korteniemi": {
+      "src": "/images/heroes/finnish-year-juhannus.webp",
+      "alt": ""
+    },
+    "repovesi-ketunlenkki": {
+      "src": "/images/heroes/areas-vuosaari-uutela.jpg",
+      "alt": ""
+    },
+    "teijo-matildanjarvi-walk": {
+      "src": "/images/heroes/food-calendar-foraging.webp",
+      "alt": ""
+    },
+    "koli-summit-trail": {
+      "src": "/images/heroes/areas-vuosaari-uutela.jpg",
+      "alt": ""
+    },
+    "kurjenrahka-savojarvi-bus": {
+      "src": "/images/heroes/food-calendar-foraging.webp",
+      "alt": ""
+    },
+    "pieni-karhunkierros-oulanka": {
+      "src": "/images/heroes/areas-vuosaari-uutela.jpg",
+      "alt": ""
+    },
+    "pyha-isokuru-hike": {
+      "src": "/images/heroes/areas-vuosaari-uutela.jpg",
+      "alt": ""
+    },
+    "torronsuo-kiljamo": {
+      "src": "/images/heroes/food-calendar-foraging.webp",
+      "alt": ""
+    },
+    "seitseminen-saari-soljanen": {
+      "src": "/images/heroes/areas-vuosaari-uutela.jpg",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

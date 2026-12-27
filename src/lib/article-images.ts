@@ -1,3 +1,7 @@
+import languageIndex from '../data/editions/language-index.json'
+import citylifeIndex from '../data/editions/citylife-index.json'
+import parksIndex from '../data/editions/parks-index.json'
+import worklifeIndex from '../data/editions/worklife-index.json'
 import travelIndex from '../data/editions/travel-index.json'
 import familiesIndex from '../data/editions/families-index.json'
 import careIndex from '../data/editions/care-index.json'
@@ -10,6 +14,10 @@ import ykiIndex from '../data/editions/yki-index.json'
 export type ArticleImage = { src: string; alt: string; credit?: string; creditUrl?: string }
 
 export const articleImages: Record<string, ArticleImage> = {
+  ...languageIndex.images,
+  ...citylifeIndex.images,
+  ...parksIndex.images,
+  ...worklifeIndex.images,
   ...travelIndex.images,
   ...familiesIndex.images,
   ...careIndex.images,
