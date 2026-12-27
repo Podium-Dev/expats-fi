@@ -1,6 +1,8 @@
+import ykiIndex from '../data/editions/yki-index.json'
 import type { Article } from '@/payload-types'
 
 export const checklistTitles: Record<string, string> = {
+  ...ykiIndex.checklists,
   'guide-living-in-finland-index': 'Local contacts for your first week',
   'guide-living-in-finland-language-clubs-summer-camps': 'Questions for a camp organiser',
   'guide-living-in-finland-religion': 'First visit to a local group',

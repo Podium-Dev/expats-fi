@@ -1,3 +1,4 @@
+import * as ykiEdition from './20261227_082800_yki'
 import * as drivingSource from './20261226_111500_driving_source';
 import * as publicHealthUpdate from './20261226_112400_public_healthcare';
 import * as seasonsUpdate from './20261226_112900_seasons';
@@ -454,4 +455,5 @@ export const migrations = [
   {...augustGuideVariants, name: '20261226_142100_august_guide_variants'},
   {...everydayGuides, name: '20261226_143500_everyday_guides'},
   {...englishJourneyPlanner, name: '20261226_145100_english_journey_planner'},
+  {...ykiEdition, name: '20261227_082800_yki'},
 ];

@@ -250,6 +250,7 @@ export const shortcuts = [
     'Online orders, refunds, delivery and scams',
     '/resources/guide-shopping-in-finland-online-shopping/',
   ],
+  ['YKI dates', 'YKI dates, fees and citizenship levels', '/resources/yki-test-finland-2027/'],
   ['YKI', 'Prepare for the YKI test', '/learn-finnish/#yki'],
   ['Emergency housing', 'Where to get housing help', '/help/#housing-trouble'],
   [
@@ -363,6 +364,7 @@ export const shortcuts = [
 // Match an entire task, so an incidental word cannot override an unrelated query.
 // Alternate terminology is kept out of the public suggestions list.
 const taskPhrases: Array<[string, RegExp]> = [
+  ['YKI dates', /^(?:yki(?: test)? (?:2027|dates|fees|registration|booking|price|levels?)(?: 2027)?|book yki(?: test)?|yki test)$/],
   [
     'Commute calculator',
     /^(?:(?:commute|commuting) (?:calculator|time|budget|costs?)|compare commutes?|rent and (?:commute|commuting)|tyomatka(?:kulut)?)$/,

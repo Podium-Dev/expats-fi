@@ -1,0 +1,11 @@
+{
+  "images": {
+    "yki-test-finland-2027": {
+      "src": "/images/heroes/learn-finnish-class.webp",
+      "alt": ""
+    }
+  },
+  "checklists": {
+    "yki-test-finland-2027": "Your YKI booking and test day"
+  }
+}

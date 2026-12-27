@@ -145,6 +145,7 @@ export default async function LearnFinnishPage() {
       <section className="shell learning-yki" id="yki" aria-labelledby="yki-heading">
         <div className="learning-yki__intro"><p className="eyebrow">Preparing for YKI</p><h2 id="yki-heading">Train the test, <em>but build the language</em></h2><p>The official YKI certificate measures functional language in everyday situations. It has four separately assessed parts: speaking, listening, reading and writing. A vocabulary app alone cannot prepare all four.</p></div>
         <div className="learning-yki__links">
+          <Link href="/resources/yki-test-finland-2027/"><span>→</span><strong>YKI test dates and booking for 2027</strong><small>Finnish and Swedish dates, costs and the grades you need for citizenship.</small><b aria-hidden="true">→</b></Link>
           {ykiResources.map((resource, index) => <ExternalLink href={resource.url} key={resource.name}><span>0{index + 1}</span><strong>{resource.name}</strong><small>{resource.description}</small><b aria-hidden="true">↗</b></ExternalLink>)}
         </div>
       </section>
