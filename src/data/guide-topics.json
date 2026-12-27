@@ -46,5 +46,51 @@
     "student-permit-money-work-finland",
     "job-search-permit-finland",
     "seasonal-work-permit-finland"
+  ],
+  [
+    "renew-prescription-finland",
+    "collect-prescription-for-someone-finland",
+    "mykanta-lab-results-finland",
+    "medicine-costs-kela-finland"
+  ],
+  [
+    "public-dentist-helsinki",
+    "first-maternity-clinic-helsinki",
+    "student-healthcare-fee-finland"
+  ],
+  [
+    "living-will-mykanta-finland",
+    "mieppi-helsinki-mental-health",
+    "kela-psychotherapy-finland"
+  ],
+  [
+    "baby-born-finland-registration",
+    "child-benefit-finland",
+    "home-care-allowance-finland-2027",
+    "parental-allowance-days-finland",
+    "child-maintenance-allowance-finland"
+  ],
+  [
+    "apply-daycare-helsinki",
+    "helsinki-daycare-fees",
+    "preparatory-education-helsinki",
+    "child-health-clinic-helsinki",
+    "sick-child-leave-finland"
+  ],
+  [
+    "exchange-foreign-driving-licence-finland",
+    "car-inspection-finland",
+    "vehicle-tax-finland",
+    "decommission-car-finland"
+  ],
+  [
+    "cycling-rules-finland",
+    "electric-scooter-rules-finland",
+    "bicycle-on-train-finland"
+  ],
+  [
+    "night-train-finland",
+    "pram-public-transport-helsinki",
+    "suomenlinna-ferry-helsinki"
   ]
 ]

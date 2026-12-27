@@ -1,3 +1,6 @@
+import * as travelEdition from './20261227_092400_travel'
+import * as familiesEdition from './20261227_092100_families'
+import * as careEdition from './20261227_091700_care'
 import * as permitsEdition from './20261227_091300_permits'
 import * as consumersEdition from './20261227_090900_consumers'
 import * as homesEdition from './20261227_090500_homes'
@@ -470,4 +473,7 @@ export const migrations = [
   {...homesEdition, name: '20261227_090500_homes'},
   {...consumersEdition, name: '20261227_090900_consumers'},
   {...permitsEdition, name: '20261227_091300_permits'},
+  {...careEdition, name: '20261227_091700_care'},
+  {...familiesEdition, name: '20261227_092100_families'},
+  {...travelEdition, name: '20261227_092400_travel'},
 ];

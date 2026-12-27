@@ -1,0 +1,45 @@
+{
+  "images": {
+    "exchange-foreign-driving-licence-finland": {
+      "src": "/images/heroes/areas-helsinki-street.webp",
+      "alt": ""
+    },
+    "car-inspection-finland": {
+      "src": "/images/heroes/study-vocational-workshop.avif",
+      "alt": ""
+    },
+    "vehicle-tax-finland": {
+      "src": "/images/heroes/work-money-financial-planning.webp",
+      "alt": ""
+    },
+    "decommission-car-finland": {
+      "src": "/images/heroes/areas-helsinki-street.webp",
+      "alt": ""
+    },
+    "cycling-rules-finland": {
+      "src": "/images/heroes/areas-toolo.jpg",
+      "alt": ""
+    },
+    "electric-scooter-rules-finland": {
+      "src": "/images/heroes/areas-kamppi.jpg",
+      "alt": ""
+    },
+    "bicycle-on-train-finland": {
+      "src": "/images/heroes/start-here-helsinki-station.webp",
+      "alt": ""
+    },
+    "night-train-finland": {
+      "src": "/images/heroes/start-here-central-station.webp",
+      "alt": ""
+    },
+    "pram-public-transport-helsinki": {
+      "src": "/images/heroes/family-parents-and-children.webp",
+      "alt": ""
+    },
+    "suomenlinna-ferry-helsinki": {
+      "src": "/images/heroes/explore-suomenlinna.webp",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

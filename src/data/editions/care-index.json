@@ -1,0 +1,45 @@
+{
+  "images": {
+    "renew-prescription-finland": {
+      "src": "/images/heroes/family-healthcare-maisa.avif",
+      "alt": ""
+    },
+    "collect-prescription-for-someone-finland": {
+      "src": "/images/heroes/family-social-support.jpg",
+      "alt": ""
+    },
+    "mykanta-lab-results-finland": {
+      "src": "/images/heroes/start-here-digital-services.avif",
+      "alt": ""
+    },
+    "living-will-mykanta-finland": {
+      "src": "/images/heroes/resources-documents-laptop.webp",
+      "alt": ""
+    },
+    "medicine-costs-kela-finland": {
+      "src": "/images/heroes/work-money-financial-planning.webp",
+      "alt": ""
+    },
+    "public-dentist-helsinki": {
+      "src": "/images/heroes/family-healthcare-maisa.avif",
+      "alt": ""
+    },
+    "mieppi-helsinki-mental-health": {
+      "src": "/images/heroes/family-social-support.jpg",
+      "alt": ""
+    },
+    "kela-psychotherapy-finland": {
+      "src": "/images/heroes/when-things-go-wrong-help.webp",
+      "alt": ""
+    },
+    "first-maternity-clinic-helsinki": {
+      "src": "/images/heroes/family-neuvola-baby.avif",
+      "alt": ""
+    },
+    "student-healthcare-fee-finland": {
+      "src": "/images/heroes/study-finland-students.webp",
+      "alt": ""
+    }
+  },
+  "checklists": {}
+}

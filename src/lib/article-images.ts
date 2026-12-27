@@ -1,3 +1,6 @@
+import travelIndex from '../data/editions/travel-index.json'
+import familiesIndex from '../data/editions/families-index.json'
+import careIndex from '../data/editions/care-index.json'
 import permitsIndex from '../data/editions/permits-index.json'
 import consumersIndex from '../data/editions/consumers-index.json'
 import homesIndex from '../data/editions/homes-index.json'
@@ -7,6 +10,9 @@ import ykiIndex from '../data/editions/yki-index.json'
 export type ArticleImage = { src: string; alt: string; credit?: string; creditUrl?: string }
 
 export const articleImages: Record<string, ArticleImage> = {
+  ...travelIndex.images,
+  ...familiesIndex.images,
+  ...careIndex.images,
   ...permitsIndex.images,
   ...consumersIndex.images,
   ...homesIndex.images,
