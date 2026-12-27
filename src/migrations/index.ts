@@ -1,3 +1,4 @@
+import * as fieldnotesEdition from './20261227_090100_fieldnotes'
 import * as everydaylifeEdition from './20261227_085200_everydaylife'
 import * as extensionsEdition from './20261227_084400_extensions'
 import * as practicalEdition from './20261227_083700_practical'
@@ -462,4 +463,5 @@ export const migrations = [
   {...practicalEdition, name: '20261227_083700_practical'},
   {...extensionsEdition, name: '20261227_084400_extensions'},
   {...everydaylifeEdition, name: '20261227_085200_everydaylife'},
+  {...fieldnotesEdition, name: '20261227_090100_fieldnotes'},
 ];

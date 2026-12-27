@@ -1,0 +1,502 @@
+[
+  {
+    "slug": "guide-travel-finland-public-transport",
+    "category": "Getting around",
+    "title": "Helsinki Airport to the city centre and public transport in Finland",
+    "description": "Which ticket gets you from Helsinki Airport to town? Check the train, bus, child fares and onward connections, then save a plan to use offline.",
+    "minutes": 5,
+    "html": "<h2>Getting the whole group to the right platform</h2>\n<p>Take a family landing in Vantaa and staying with a friend in Tikkurila. A search for “Helsinki” on the machine can put them on a perfectly good train towards the wrong end of the line for their short journey. Put the street address into the journey planner first. Compare the stops immediately after the airport, the letters on the platform displays and the destination of your connection. The <a href=\"https://www.hsl.fi/en/travelling/visitors/airport-train\">HSL airport train page</a> is useful for seeing how the two directions fit together.</p>\n<p>If one person buys everyone’s tickets, agree to stay together until the last person gets off. Before the lift down to the platform, have each adult check which ticket covers them, the zones and the expiry time. A phone with a flat battery can leave the entire group without a way to show a purchase.</p>\n<h3>A return flight before breakfast</h3>\n<p>Search using arrival time at the airport on the correct calendar day. Compare the last night service with the first morning departure and include the walk from the platform to bag drop. Keep a second route for a lift outage if you are travelling with a pram or large cases.</p>",
+    "previous": "70169b437bd9246a8fa191fb48847870b186fddc2a3f5fdf5982218bdb78d17c",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-telecommunications-and-media-isp",
+    "category": "Everyday life",
+    "title": "Home internet in Finland when broadband is included in the rent",
+    "description": "Check the building’s broadband deal, activate the basic connection and choose the right router. Get a message for your landlord in English or Finnish.",
+    "minutes": 5,
+    "html": "<h2>The router is on and there is still no connection</h2>\n<p>Find the activation message first. In a building with shared broadband, the connection can have a separate start date for your flat. Check the staircase letter, flat number and move-in date against the order. The previous resident’s equipment may have worked with a different operator. See <a href=\"https://elisa.fi/asiakaspalvelu/english/broadband-activation/\">Elisa’s activation example</a> for the distinction between ordering the service and connecting equipment.</p>\n<p>Draw the route from the incoming point to the room you want to use. Some flats have a small communications cabinet with numbered sockets corresponding to rooms. Photograph the original patch cables. Ask maintenance which socket is the incoming line and whether a previous occupant left the bedroom connected instead of the study. Leave fixed cabling and electrical panels alone.</p>\n<h3>Is it the line or the Wi-Fi?</h3>\n<p>Test a second device beside the router. If possible compare with a wired connection to the router. Repeat at the desk with doors closed at your normal meeting time. Report the time, device, method and result. A good wired result with poor bedroom coverage is a reason to try a better router position before paying for a faster subscription.</p>",
+    "previous": "8b538e1df6a3d02fb3d030fd97d8eb6ef88061b19367ff476051144405315afc",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-finance-insurance",
+    "category": "Work & money",
+    "title": "Insurance in Finland: home cover for renters, travel and vehicles",
+    "description": "Read a Finnish home insurance quote, ask what happens in a shared or furnished flat and check the cover you need for a move, trip or car.",
+    "minutes": 4,
+    "html": "<h2>Suppose a pipe leaks above your bed</h2>\n<p>Draw three columns on a sheet of paper. In the first put the damaged ceiling, floor and fixed wardrobe. In the second put your mattress, laptop and clothes. In the third put the cost of sleeping elsewhere. These losses may involve different decisions by the building, the landlord and your insurer. Contact urgent maintenance first to limit damage. Notify the landlord and insurer promptly, even if nobody knows the cause yet.</p>\n<p>For each damaged possession record its approximate purchase date and cost, photographs and any receipts. Ask before disposing of anything or paying for a hotel. Check the excess, any deduction for age and whether temporary accommodation requires advance approval. <a href=\"https://www.fine.fi/en/advice-we-provide/household-real-estate-animal-and-property-insurances/home-insurance.html\">FINE’s home insurance guidance</a> helps distinguish belongings from the building.</p>\n<h3>What if a neighbour asks me to pay?</h3>\n<p>Ask for the claim, photos and maintenance report in writing. Pass the material to your insurer and ask how the liability section applies before accepting responsibility or agreeing on a sum. The fact that water came through your flat does not by itself establish the cause. See <a href=\"/resources/guide-finance-disputes/\">how to dispute a financial decision</a> if the explanation on a settlement is unclear.</p>",
+    "previous": "b58d404a6d424319eedfe95f675784b59e2fd783dff4457161228ca9ed91d3f9",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-entrepreneurship-taxation",
+    "category": "Work & money",
+    "title": "Business tax in Finland: VAT calculator, registration and prepayments",
+    "description": "Use a Finnish VAT calculator to add ALV or split an invoice total. Check the turnover threshold, tax prepayments and what your customer needs.",
+    "minutes": 5,
+    "html": "<h2>How much of a paid invoice can I spend?</h2>\n<p>Suppose you charge €1,255 including standard-rate VAT at 25.5%. The sale before VAT is €1,000. You have received €255 in VAT. Now suppose your only purchase is €125.50, also at the standard rate and entirely deductible for VAT purposes in the same period. That includes €25.50 of input VAT. In this simplified example the VAT balance is €229.50. The remaining bank balance still has to cover expenses and income tax.</p>\n<h3>What if I promised the client a fixed total?</h3>\n<p>If €1,000 was agreed as a VAT-inclusive total, dividing by 1.255 leaves about €796.81 before VAT. Adding 25.5% after agreeing the total creates a different price. Write both amounts into the next quote and check <a href=\"https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat\">Vero’s rates</a> for the actual service and supply date.</p>\n<p>A customer in another country, several kinds of service on one invoice or crossing the small-business threshold warrants a separate check. Give your accountant the customer’s location, business status, what was supplied and when. A Finnish percentage cannot resolve all four questions.</p>",
+    "previous": "70e66a623355b3a7415a5437586c3f7918f9a4645a01b71e65578369b2fee40c",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-entrepreneurship-accountancy",
+    "category": "Work & money",
+    "title": "Bookkeeping in Finland: your first month as a business owner",
+    "description": "What should you send a Finnish accountant? Match invoices to payments, agree who files VAT and check what access you are giving the firm.",
+    "minutes": 5,
+    "html": "<h2>A payment processor sent €970 for €1,000 of orders</h2>\n<p>Start with the itemised settlement. Suppose customers paid €1,000, a €10 order was refunded and the platform retained €20 in fees. The €970 bank entry now reconciles. If you send only the bank statement, the bookkeeper cannot see the original sales, refund or fee. Include the sales report, credit note, platform fee document and settlement reference together. Ask how VAT applies to each part, particularly where the platform invoices from abroad.</p>\n<h3>A small month-end routine</h3>\n<p>Choose the final settlement in the calendar month. Match each component to an order and mark anything that will land in the bank next month. Keep separate lists of unpaid customer invoices, supplier bills awaiting payment and purchases you covered personally. Check the next statement against those lists before reporting a missing payment.</p>\n<p>A card slip may show that money changed hands without describing what the company bought. Request the underlying invoice while the purchase is still recent. <a href=\"https://www.vero.fi/en/detailed-guidance/guidance/48090/vat-invoice-requirements/\">Vero’s invoice requirements</a> help when asking a supplier for a correction. Give the bookkeeper a clear note on any private element of a mixed purchase.</p>",
+    "previous": "0d0879efa745331bd132696be8e4dacd8f7aaf0652073809a087b1d9d811b1c9",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-employment-contract",
+    "category": "Work & money",
+    "title": "Finnish employment contracts and job offers explained",
+    "description": "Read the guaranteed hours, pay grade, trial period and end date in a Finnish job offer. Includes a short message to ask HR for missing terms.",
+    "minutes": 5,
+    "html": "<h2>The offer says 10 to 30 hours a week</h2>\n<p>Ask the manager to walk through the last four weeks of a similar role. Which hours are contractually guaranteed and which reflect a busy month? At an illustrative €15 per hour, ten hours give €150 gross a week and thirty give €450 before supplements. Base essential bills on the hours you can rely on. Ask how shifts are offered, how far ahead the rota appears and what happens if you decline extra work.</p>\n<h3>Read the small print alongside the rota</h3>\n<p>Mark any trial period, workplace clause, fixed end date and notice terms. If there are several branches, ask which one starts your paid day and how travel between sites is recorded. Ask for the name of the collective agreement and the wage group the employer used. <a href=\"https://www.suomi.fi/citizen/work-unemployment-and-finances/rules-of-working-life/guide/employment-contract-and-wage-payment/characteristics-of-a-well-made-employment-contract\">Suomi.fi’s contract guide</a> is a useful checklist for that conversation.</p>\n<p>If your residence depends on the offer, check <a href=\"/resources/guide-moving-to-finland-work-and-residence-permits/\">Migri’s requirements</a> before relying on variable shifts or promised supplements. Keep the final signed terms and any later amendments in a place you can still access after leaving.</p>",
+    "previous": "4bd641202b8d128ca8c536f89a5f2c831fd48b31c875c57c140215dfd34aa174",
+    "previousVariant": "427f18bcaedbe69c96545c5ceb893303d6572b4b695650189d3714de6107c11d",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-finding-work",
+    "category": "Work & money",
+    "title": "How to find English-speaking jobs in Finland and apply with a Finnish CV",
+    "description": "Find vacancies, ask about Finnish language requirements and tailor a CV. Check Job Market Finland profile deadlines and recognise recruitment fee requests.",
+    "minutes": 5,
+    "html": "<h2>How do I show Finnish experience when I have none?</h2>\n<p>Translate a result into something a local recruiter can check. “Managed a large account” leaves the reader guessing. “Handled returns and delivery problems for 40 shops, in English and Estonian, using the same inventory software named in this vacancy” tells the reader what you could do on Monday. Use your own figures and remove confidential customer details.</p>\n<p>For a first application choose one task from the advert, one example of doing it and one piece of evidence. A public portfolio, a short anonymised work sample or a reference who has agreed to be contacted can do more than a page of adjectives. <a href=\"https://infofinland.fi/en/work-and-enterprise/find-a-job-in-finland/job-application-and-cv\">Job application and CV advice</a> can help with the structure.</p>\n<h3>Use a short language check</h3>\n<p>Try asking “I can explain a delivery delay in Finnish and write the full incident report in English. Which parts of this job involve written Finnish?” The answer makes your next step clearer. If the role requires a regulated qualification, look up <a href=\"/resources/guide-employment-foreign-qualifications/\">professional recognition</a> before investing time in a translation of the whole application.</p>",
+    "previous": "06d7bd02f7c1da30a2ceb4f0a33b9a10e4686987269fa10138397125a84fe658",
+    "previousVariant": "3a69d11489b48f0bb06dcb07edfea7c757b4c57f069498ba0abccf4fc02b42f7",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-shopping-in-finland-online-shopping",
+    "category": "Everyday life",
+    "title": "Online shopping in Finland: delivery, VAT, returns and scams",
+    "description": "Check the real cost of an order, handle a suspicious Posti text and write to the seller in Finnish if a parcel is late or you want to return it.",
+    "minutes": 5,
+    "html": "<h2>The parcel arrived but the product is wrong</h2>\n<p>Keep the order confirmation and take photographs of the address label, outer box, packing slip and item. Check who is named as the seller on the invoice. A marketplace, a delivery company and the trader can all appear in the same transaction. The brand printed on the box may be a fourth business.</p>\n<p>Write “Order 481 was for the black 120 cm desk. The box contains the 100 cm version. Please confirm how you will supply the item I ordered and arrange collection of the wrong one.” Attach the model label and a picture showing the measurement. Ask for a written return route before paying international postage.</p>\n<h3>Avoid mixing up two conversations</h3>\n<p>If the correct product arrived and you changed your mind, read the <a href=\"https://www.kkv.fi/en/consumer-affairs/online-stores/right-of-withdrawal-in-e-commerce/\">withdrawal conditions</a> and check for exceptions. If the item differs from the description or is damaged, describe the actual problem in the complaint. Save the seller’s reply, tracking receipt and the deadline for any separate dispute process on the platform or payment service.</p>",
+    "previous": "986e5c0afc5c60dabcdcc6065798551fdaa828ce936f53a523a8457f69e2f33e",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-shopping-in-finland-loyalty-cards",
+    "category": "Everyday life",
+    "title": "Finnish loyalty cards compared: S-Etukortti, K-Plussa and Lidl Plus",
+    "description": "Compare co-op membership, card offers and app coupons in Finland. Learn what to show at the till and how to check whether joining is worth it.",
+    "minutes": 4,
+    "html": "<h2>How much would the card actually save me?</h2>\n<p>Use four ordinary weekly receipts. Circle discounts on products you would have bought anyway. Separate any later reward from the reduction you already received at the till. If you saved €2 on Tuesday and the receipt also shows those €2 in a summary headed “savings”, count them once.</p>\n<p>Imagine a trip to a second store costs €3.20 extra in transport. Even €4 off the basket leaves only 80 cents of savings. If you paid €6 more for a family pack and threw half away, the points are unlikely to rescue the deal. Check the <a href=\"/resources/guide-shopping-in-finland-index/\">unit price</a> on shelf labels before factoring in rewards.</p>\n<h3>If you shop as a household</h3>\n<p>Ask which purchases are pooled, who can view receipts and where benefits are paid. Check the terms for <a href=\"https://s-etukortti.fi/en/support/cooperative-fee\">cooperative membership</a> separately from the conditions for a particular card. Before leaving Finland, update contact details and ask what happens to any outstanding balance, linked payment card or membership contribution.</p>",
+    "previous": "b7644f7069c12a80f0e6d53b1c0ec30e40147d58912b67c6b874fc00f5aba62b",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-travel-finland-car-hire",
+    "category": "Getting around",
+    "title": "Renting a car in Finland with a foreign licence or debit card",
+    "description": "Will the desk accept your licence and block a deposit on your card? Get an answer before you pay, then document the car at pickup and return.",
+    "minutes": 4,
+    "html": "<h2>What should I photograph before leaving the rental bay?</h2>\n<p>Start with the bay number and the registration plate. Take a slow walk round each corner, then photograph the wheels, windscreen, roof if visible, boot sill and inside of the doors. Include a dashboard picture showing mileage, fuel or battery level and any warning lights. Compare the pictures with the condition report. Ask for missing damage to be added before you drive away.</p>\n<p>In winter, ask staff to show you the tyre markings, scraper, charging cable if applicable and how to release a frozen charging flap safely. If you plan to take a ferry to Estonia, get written permission for the trip and check breakdown cover on the other side. See the <a href=\"https://europa.eu/youreurope/citizens/travel/driving-abroad/car-rental-abroad/index_en.htm\">European consumer guidance on rentals</a>.</p>\n<h3>An unattended return</h3>\n<p>Confirm the car park, gate hours and key-drop location before the desk closes. Repeat the photographs in the return bay, keep the final fuel or charging receipt and save confirmation of the return time. If you receive a charge later, ask for the condition reports, dated photos, repair calculation and contract clause in the same email.</p>",
+    "previous": "0362d35a1389aed69f09bab70fd1516d6a074756c0780d3cfb94cee277faabc9",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-finance-disputes",
+    "category": "Work & money",
+    "title": "How to challenge a bank charge, invoice or insurance decision in Finland",
+    "description": "Act quickly on possible fraud, make a written complaint about a charge or claim and check when to contact FINE or consumer advisers.",
+    "minutes": 4,
+    "html": "<h2>How to put a disputed payment in writing</h2>\n<p>After any urgent call to block access or protect funds, make a timeline while you remember the sequence. Record when you last saw the account without the transaction, when it appeared, the amount, the merchant text, whether it is pending and the bank’s case number. Keep suspicious messages as evidence without opening their links. If a crime is suspected, use the <a href=\"https://poliisi.fi/en/fraud\">police guidance</a>.</p>\n<p>Explain whether you deny authorising the payment, recognise the shop but dispute the amount, or paid for goods that never arrived. Those facts change what the bank needs. If you did approve something after being misled, describe exactly what you saw. Never include a PIN or one-time code in the complaint.</p>\n<h3>What are you asking the bank to do?</h3>\n<p>Try “Please investigate the €148 charge shown on 14 May, explain how you reached your decision and tell me what evidence and deadlines apply if I dispute it.” Save the written answer, the relevant statement and proof of earlier contact. Keep an eye on unrelated bills so that one disputed item does not lead to several missed payments.</p>",
+    "previous": "300a79479732254e3bf6d066b4f48add85a28014e42799f8c20f163b2ecc8df5",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-finance-index",
+    "category": "Work & money",
+    "title": "Managing money in Finland while you wait for bank ID",
+    "description": "Get ready for your first payday, ask how to pay a rent invoice and find a way to handle urgent paperwork while you wait for online banking codes.",
+    "minutes": 4,
+    "html": "<h2>Build a bridge to your first full payday</h2>\n<p>Ask payroll which dates the first payslip covers. A Monday start near the end of the month may mean only a few paid days in the first transfer. Write the expected payment date and amount alongside each bill due before the next full wage. Check your <a href=\"/resources/guide-living-in-finland-tax/\">tax card</a> if the first estimate used gross pay.</p>\n<p>Imagine arriving with €2,400. The deposit and rent use €1,700. A travel ticket, groceries and essential furniture take €420. You have €280 until money actually clears. A refundable deposit may still be your largest unavailable asset. Keep the date of the second rent payment visible.</p>\n<h3>If a due date comes first</h3>\n<p>Contact the biller before the deadline. Ask whether a different date or instalment plan is possible and what it costs. Record any new date and reference in writing. If using a foreign account, ask how to supply the Finnish payment reference so the recipient can match it. Check a claimed change of landlord bank details using a contact method you already trust.</p>",
+    "previous": "ebbafd12637a68a05fe518bdac04428baf9174c4934dee9df56fde40bdb11eb3",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-entrepreneurship-employer-information",
+    "category": "Work & money",
+    "title": "Hiring your first employee in Finland: payroll, insurance and reports",
+    "description": "Before hiring, check the collective agreement and preventive healthcare. Put the first payday, Incomes Register and monthly reporting dates on the calendar.",
+    "minutes": 5,
+    "html": "<h2>Walk through a first payday before recruiting</h2>\n<p>Imagine a café needs help on two Saturdays a month. Write down who draws up the rota, who records the hours, who checks the applicable collective agreement and who can approve the bank payment if the owner is ill. Give payroll a sample shift that crosses a supplement boundary. Ask for the full cost of employing someone for that shift, including contributions and holiday costs.</p>\n<p>Before opening, arrange the required <a href=\"https://www.suomi.fi/company/being-an-employer/employers-responsibilities/guide/obligations-for-safety-and-health-at-work/statutory-occupational-health-care\">preventive occupational healthcare</a>. Tell the employee in plain language where to find it and whether medical visits for ordinary illnesses are included. Put induction, safety instructions, access keys and accident reporting on the first-day agenda.</p>\n<h3>Can a payroll bureau take care of everything?</h3>\n<p>Ask for a division of tasks in writing. Who receives new tax cards, reports earnings, corrects a missing shift and monitors filing confirmations? Check <a href=\"https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/being-an-employer/employer-register\">Vero’s employer register criteria</a> separately. Give the bureau only the authorisations needed for its work and agree what happens to payroll records if you change accountants. Paying for software does not establish that somebody has pressed submit.</p>",
+    "previous": "fd01f6c143678e30a87a018771b5ff586831183e369ea4c04650b2046b07d147",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-entrepreneurship-establishing",
+    "category": "Work & money",
+    "title": "How to start a business in Finland and prepare your first invoice",
+    "description": "Choose between toiminimi and Oy, check your right to run the business and plan YTJ registration, tax registers and the first invoice.",
+    "minutes": 5,
+    "html": "<h2>Two co-founders and one paying customer</h2>\n<p>Before choosing a company form, draw up a trial invoice and a list of the assets needed to deliver it. Who owns the equipment, the domain name and the work produced? Who can sign a contract, access the account or issue a refund? If one founder contributes €5,000 and the other contributes six weeks of work, write down how both contributions are treated and what happens if one leaves.</p>\n<p>Compare that arrangement with <a href=\"https://www.suomi.fi/company/starting-a-business/forms-of-enterprise/guide/choosing-the-form-of-business/comparing-company-forms\">Suomi.fi’s description of company forms</a>. Ask an adviser about personal liability, ownership, bookkeeping and agreements between founders. If you rely on an entrepreneur’s residence permit, check <a href=\"https://migri.fi/en/residence-permit-for-an-entrepreneur\">Migri’s conditions</a> before assuming that buying shares gives you permission to run the business.</p>\n<h3>Make a clean start</h3>\n<p>Agree the first date the business can supply work, what name goes on the contract and when payment is due. Give the client verified invoicing details. Save formation papers, register decisions, original receipts for setup costs and any contracts signed personally. Ask the accountant how to handle purchases made before the company existed.</p>",
+    "previous": "a9e9446041c800bd09ca657e3735c9ffa4da8fb37a121640df43c4bff7191d2d",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-entrepreneurship-index",
+    "category": "Work & money",
+    "title": "Starting a business in Finland from the first client to the first hire",
+    "description": "Decide what to check before quoting, sending an invoice, handing records to an accountant or setting a date for your first employee.",
+    "minutes": 4,
+    "html": "<h2>Is the first job worth taking?</h2>\n<p>A client offers €900 before VAT for a week of work. Allow 24 hours to deliver it, four hours of meetings, four hours for travel and three more to quote, invoice and follow up. With €130 in direct costs, that leaves €770 over 35 hours, or €22 an hour. It still has to support the business between jobs, including equipment, insurance, tax and time off.</p>\n<p>Ask the client which changes are included, how the finished work will be accepted and how many days payment takes. A job that looks profitable may still require you to fund materials for a month. Compare the estimate with your <a href=\"/resources/guide-entrepreneurship-development-and-finance/\">financing options</a>.</p>\n<h3>Who is the customer on paper?</h3>\n<p>Use the <a href=\"https://www.ytj.fi/en/index/companysearch.html\">Business Information System search</a> to check the legal name and Business ID. Confirm which entity will sign and which will pay. Two companies trading under one brand can have different invoice addresses and approval processes. Ask for an order number before doing the work and send a short written summary of the scope and fee.</p>",
+    "previous": "e9b17741c0f80a9a7e215efc183525d8024f165f0143d752949f923175b64998",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-employment-law-and-disputes",
+    "category": "Work & money",
+    "title": "Unpaid wages and workplace problems in Finland",
+    "description": "Record missing pay, ask payroll for a correction and find English advice. Check the wage guarantee deadline quickly if your employer cannot pay.",
+    "minutes": 5,
+    "html": "<h2>The employer says it will be fixed next month</h2>\n<p>Make a separate line for every amount owed. For example, the basic wage might have arrived on 31 March but February evening supplements and a March overtime payment may have different due dates. Record the shift, hours, rate, agreed payday, amount received and balance outstanding. Keep copies of rotas and payslips somewhere you control, taking care to exclude other employees’ private data.</p>\n<p>Write “My payslip for March includes 12 evening hours. My attached shift record shows 19. Please check the seven-hour difference and confirm the correction date.” Ask for a corrected payslip and a date for the bank transfer. If the employer disputes the rate, ask which agreement and pay group it used.</p>\n<h3>Do not let a deadline pass during discussions</h3>\n<p>If insolvency is possible, <a href=\"https://www.keha-keskus.fi/web/guest/wage-guarantee-deadlines\">KEHA’s wage guarantee deadline</a> is generally three months from when each claim fell due. A promise to pay later is a reason to check urgently with the authority. Mark each deadline separately. Ask for advice early if the employer disputes the dates, you are missing documents or the employment has ended.</p>",
+    "previous": "8c618482c01273c81539abeb41d3186981dc27a78c779222cd24ac9cf3d9bbf3",
+    "previousVariant": "bd6bef2aab7f9a3d238d3a26a0b84b5d349e23fe96f1160f91ccaeffe780f868",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-wages-conditions",
+    "category": "Work & money",
+    "title": "How to read a Finnish payslip and check your working hours",
+    "description": "Match your Finnish palkkalaskelma to your rota and bank payment. Understand gross pay, deductions, shift supplements and who can correct an error.",
+    "minutes": 5,
+    "html": "<h2>A payslip that looks €90 short</h2>\n<p>Start with the pay period (palkkakausi) and payment date (maksupäivä). Then match the hours (tunnit) and rate (tuntipalkka) against the time record. Suppose you worked 80 hours at €15 but the line shows 74. That explains a €90 gross difference. Check whether six hours fell after payroll cut-off before calculating anything from your bank deposit.</p>\n<p>Next match supplements (lisät), overtime (ylityö) and any taxable non-cash benefits (luontoisedut). A taxable benefit can affect tax calculations without adding the same amount to the bank transfer. Read withholding (ennakonpidätys) and employee contributions on their own lines.</p>\n<h3>Who can correct it?</h3>\n<p>Send the relevant shift dates and the disputed line to payroll through a secure channel. Keep the first payslip and the corrected version. Check <a href=\"https://www.vero.fi/en/incomes-register/individuals/personal-income-data/\">your reported income</a> as well as the deposit. If the hours were right but withholding jumped, compare cumulative pay with your <a href=\"/resources/guide-living-in-finland-tax/\">tax card income ceiling</a>. There may be two different fixes.</p>",
+    "previous": "47bc65c2b117a2ee6b21e4a13f0439c5aec185eb2accff85ef0898af94277bb9",
+    "previousVariant": "5c2fa5a972229b89767c8db1526572ac2f2677d3f8602bad27741c1155aac146",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-employment-services",
+    "category": "Work & money",
+    "title": "How to register as an unemployed jobseeker in Finland",
+    "description": "Use Job Market Finland or your local employment office, keep a record of registration and apply separately to a fund or Kela if your job ends.",
+    "minutes": 5,
+    "html": "<h2>Three things to do on your first day without work</h2>\n<p>First, complete jobseeker registration and save the confirmation. If you cannot use the online service, follow <a href=\"https://tyomarkkinatori.fi/en/personal-customers/information-about-working-life/search-for-work/registration-as-a-job-seeker\">Job Market Finland’s instructions for alternative registration</a> immediately. Record who you contacted, the time and what they asked you to bring. Opening a profile or browsing vacancies is different from starting an official job search.</p>\n<p>Second, identify who should handle the money. If you belong to an unemployment fund, ask it to check your membership and work history. Otherwise check the benefit route with Kela. Put the payer’s application dates and the employment service’s appointment dates in the calendar separately.</p>\n<p>Third, if your right to reside is linked to employment, read <a href=\"https://migri.fi/en/end-of-employment\">Migri’s protection-period rules</a>. Have the permit decision and expiry date beside you. A benefit application cannot resolve the residence question.</p>\n<h3>Keep one entry per application</h3>\n<p>Save the job title, company, closing date, date applied and confirmation. A vacancy may disappear as soon as it closes. Keep the advert if you need to explain the application later. Check your personal employment plan for reporting deadlines and instructions when you start part-time work.</p>",
+    "previous": "99c4b8d188a06b9a4f996fbca9a713109b6cd95dbdc60565c7c57607baf934de",
+    "previousVariant": "fd84527edf248d7f2b9ac479ed7ccd50718a44d5d711b56ac7e5c9c44ccd8290",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-foreign-qualifications",
+    "category": "Work & money",
+    "title": "Will Finland recognise my foreign degree or professional qualification?",
+    "description": "Check whether an employer, university or public authority assesses your qualification. Find the regulator, document rules and translation requirements.",
+    "minutes": 4,
+    "html": "<h2>Two graduates with the same degree can need different decisions</h2>\n<p>Consider a trained teacher applying for a municipal teaching post and a curriculum-writing job at a software company. Start with the actual duties and statutory qualification wording. The teaching role may involve a formal recognition process. A private content role may let the employer assess the applicant’s experience directly. Search the <a href=\"https://www.oph.fi/en/services/recognition-qualifications/regulated-professions-finland\">regulated professions list</a> by occupation and look for the authority responsible.</p>\n<h3>What to ask before buying translations</h3>\n<p>Send the recruiter the name of the degree, awarding country, graduation year and exact job title. Ask whether the vacancy needs a particular level of degree, a professional right, a language certificate or a decision recognising specific studies. Ask whether they can consider an application while a decision is pending.</p>\n<p>Collect the diploma, transcript, any diploma supplement and evidence of a name change. Follow the receiving authority’s instructions on translated copies and certification. If an education institution is assessing you for further study, ask admissions what it accepts. The documents needed for a job and a study place can differ.</p>",
+    "previous": "bc2bc6ad18657a7aa80c3993e757b3c1dbe3dfb70e3c6216ebccbd97122abf49",
+    "previousVariant": "47e6d5e61e23248eccf9d9539027789c3c919820bd0a39156749aa8623af9dc0",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-index",
+    "category": "Work & money",
+    "title": "Starting work in Finland from your first application to payday",
+    "description": "Check an English-language vacancy, recognise a qualification requirement and read a job offer. Find help if the payslip is wrong or your contract ends.",
+    "minutes": 4,
+    "html": "<h2>A vacancy asks for fluent Finnish, a car and immediate availability</h2>\n<p>Break that sentence into three questions. Which conversations have to happen in Finnish? Do you drive during paid hours or only need a way to get to the first shift? Which date is genuinely fixed? Someone with conversational Finnish, a reliable bus route and two weeks’ notice may still be a good candidate if the actual need is different from the headline.</p>\n<p>Write a two-line enquiry with one example from your previous work. Keep the reply with the advert. If the answer rules you out, record the reason. After ten enquiries you should know whether to concentrate on language practice, a qualification, transport or a different kind of employer.</p>\n<h3>Compare offers on a common basis</h3>\n<p>Put guaranteed hours, hourly pay, regular travel costs, rota notice and the contract end date side by side. Ask what is written into the <a href=\"/resources/guide-employment-employment-contract/\">employment contract</a>. An attractive full-time equivalent salary can make a short part-time contract look more valuable than the pay you can actually count on.</p>",
+    "previous": "b08dc3fb428750db207d6fa55af2ffae2b104ba91c7fcfc722e8b9340f512b1c",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-living-in-finland-city-by-city",
+    "category": "Everyday life",
+    "title": "Rent and commuting costs in Helsinki, Espoo and Vantaa",
+    "description": "Compare two homes by rent, travel days, ticket cost and time spent commuting. Try a three-city example and check the route from the actual door.",
+    "minutes": 4,
+    "html": "<h2>Can both adults make the daycare pickup?</h2>\n<p>Test a wet Tuesday, including the walk to the stop and the time it takes to collect outdoor clothes. Say the centre closes at 17.00 and the planner puts you there at 16.54. Miss one bus that runs every 20 minutes and the plan fails. Look up a departure that leaves room for a missed connection. Run it again from the other adult’s workplace.</p>\n<p>For the capital region use <a href=\"https://www.hsl.fi/en/hsl/journey-planner\">HSL’s journey planner</a> with the actual building entrances. A district name may place the pin beside a station even though the flat is a long walk uphill. Check whether a pushchair changes the entrance or adds a lift and a road crossing.</p>\n<h3>Try a weekend before signing</h3>\n<p>Go back to the area on Sunday evening. Find the nearest open food shop, look at the lighting on the walk home and time the route to a hobby or friend. The Saturday bus frequency and the cost of an extra fare zone can change which flat works best, even for someone who works from home.</p>",
+    "previous": "28cd51c7773892653e8b2173f71fc4ff89049aea4cecbe312cb7ef4968f8228a",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-living-in-finland-language-clubs-summer-camps",
+    "category": "Everyday life",
+    "title": "Choosing a summer camp or language club in Finland",
+    "description": "Check the language children will hear, daily supervision hours, age limits and refunds. Use a short Finnish message to ask the organiser before booking.",
+    "minutes": 4,
+    "html": "<h2>The camp finishes at three. What happens at 15.05?</h2>\n<p>Ask when supervised drop-off starts and ends, who signs children out and what happens if a parent is delayed. For a day camp (päiväleiri) check each day’s meeting point. A group can set off for a trip before a late child arrives. For an overnight camp (yöleiri), ask about sleeping arrangements, phone use and the adult your child can approach at night.</p>\n<h3>Preparing for the first day</h3>\n<p>Choose a simple phrase your child can use with every leader. “Tarvitsen apua” means “I need help.” “En ymmärrä, voitko näyttää?” asks the adult to show what to do. Agree a way of sharing allergy, medication or accessibility information privately with the responsible adults.</p>\n<p><a href=\"https://www.hel.fi/en/culture-and-leisure/things-to-do-in-helsinki/make-friends-and-find-hobbies\">Helsinki’s hobby information</a> can help you find a shorter activity first. A child who loves drawing may be happier in a visual art group where a demonstration is easy to follow than in a discussion group advertised as language practice. Ask about trying one session before buying all the equipment.</p>",
+    "previous": "3d916d02442e9f5e7bf3ddc375ed2dbfdc091b6ca5c620e51849076819918718",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-living-in-finland-private-healthcare",
+    "category": "Health & wellbeing",
+    "title": "Private healthcare in Finland: check the full price of a doctor’s visit",
+    "description": "Compare private clinic fees, Kela reimbursements and insurance before booking. Includes a Finnish price request and where to find the visit in MyKanta.",
+    "minutes": 4,
+    "html": "<h2>A clinic offers a consultation and a test package</h2>\n<p>Ask which parts are medically recommended for your situation, who explains the result and what an abnormal result would mean for follow-up. Obtain an itemised price before choosing. One clinic may quote the appointment alone, another may include sampling but charge separately for the laboratory work and a third may include a follow-up call.</p>\n<p>Write the estimate in four lines. Put the booked appointment first, then the optional tests, compulsory charges and any follow-up cost. Add the expected reimbursement on a separate line only after checking <a href=\"https://www.kela.fi/reimbursements-for-private-medical-care\">Kela’s conditions</a>. If using insurance, ask whether the same excess applies if the test happens on a different day.</p>\n<h3>Can I take the results elsewhere?</h3>\n<p>Ask when the findings will be visible in <a href=\"https://www.kanta.fi/en/appointments-and-diagnoses\">MyKanta</a>, whether the images themselves can be shared and how to obtain a summary in a language you understand. If continuing with another provider, tell them where the test was done and when. Arrange who will act on the result before leaving the first clinic.</p>",
+    "previous": "bbcbc4e31c408f40b01320e562d32e4cf7a70dbf9ad7de76e9560835c5544cb9",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-housing-financial-support-for-housing",
+    "category": "Housing",
+    "title": "Housing allowance in Finland: which Kela support should I check?",
+    "description": "Choose the right Kela information for renters, students, parents and pensioners. Check household rules, shared leases and what to report after moving.",
+    "minutes": 5,
+    "html": "<h2>Moving in with a student or a partner</h2>\n<p>Set out who will live in the flat, how you are related, who signs which agreement and whether one tenant is responsible for the other’s rent. For example, two classmates with individual agreements and a couple sharing a home may pay identical amounts but need different assessments. Give Kela the actual arrangements, including shared liability and any sublease.</p>\n<p>Students should start with the <a href=\"https://www.kela.fi/financial-aid-for-students-housing-supplement\">housing supplement rules</a>. Tell Kela if a child lives with you or your studies, financial aid months or household are changing. A sum paid during term may leave a gap between the last teaching month and the next academic year. Make a separate summer budget before committing to a twelve-month rent.</p>\n<h3>What changes on moving day?</h3>\n<p>Keep the old lease end date, new lease start date and physical move date together. Include the monthly rent and any separate water or heating charge. Follow <a href=\"https://www.kela.fi/report-changes-moving\">Kela’s instructions for a move</a> and save your submission. Recheck the address, period and amount on the first new decision, including who is due to receive the payment.</p>",
+    "previous": "4f48dcb6a5b4291d9930f5f9196b79242f8c5aecab21fa6523d74b1f74a8f5dc",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-housing-home-loans-in-finland",
+    "category": "Housing",
+    "title": "Mortgages in Finland: how to compare home loan offers",
+    "description": "Ask Finnish banks about collateral, Euribor, the margin, fees and payment changes. Compare quotes on the same terms and check the ASP route for first homes.",
+    "minutes": 5,
+    "html": "<h2>Run the mortgage once with a bad year</h2>\n<p>Imagine a €180,000 balance. The interest alone at 3% is roughly €450 in the first month. At 5% it is about €750. That €300 difference excludes principal, bank charges, insurance and housing company charges. The actual payment change depends on the repayment method and the date the loan rate resets.</p>\n<p>Ask each lender for a repayment schedule for the same amount, term and interest assumption. Mark any introductory period, margin, reference rate and reset date. Ask for the payment if rates rise and for the balance remaining after five years. A lower monthly payment can simply mean you will still owe more when you sell. Review the <a href=\"https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/mortgages/index_en.htm\">EU mortgage comparison guidance</a>.</p>\n<h3>What can the bank actually promise?</h3>\n<p>Ask whether the document is an estimate, a conditional loan offer or approval for this specific property. Send the sales brochure, housing company financial statements and planned work before relying on finance. Agree the exact financing condition for a purchase offer with a professional before signing. Keep cash available for taxes and fees outside the quoted loan.</p>",
+    "previous": "d675d51311214a8758b3b2b33217d6cfd5ed208461fa41dcc69986f5fe645304",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-housing-buying-property-in-finland",
+    "category": "Housing",
+    "title": "Buying an apartment in Finland: prices, transfer tax and monthly costs",
+    "description": "Read myyntihinta and velaton hinta, check housing company loans and use a calculator to estimate cash at purchase and monthly costs after any interest-only period.",
+    "minutes": 6,
+    "html": "<h2>How to read the renovation papers before a viewing</h2>\n<p>Search the sales documents for putkiremontti (pipe renovation), julkisivu (façade), katto (roof) and hissi (lift). Make a column for work already completed, work decided but unpaid, proposals under study and rumours from the viewing. Ask for the most recent meeting minutes, financial statements, property manager’s certificate and maintenance needs report. A planning estimate and an invoice are very different evidence.</p>\n<p>A proposed €600 per square metre project would suggest €33,000 for 55 square metres if the cost were allocated purely by floor area. Ask how this company actually divides costs, when the decision will be made and whether earlier work in the flat earns any credit. Find out if you can live there during the work.</p>\n<h3>What happens after a payment holiday?</h3>\n<p><a href=\"https://www.kkv.fi/en/consumer-affairs/housing/new-build-housing/housing-company-loans-for-new-housing/\">KKV explains the impact of housing company borrowing</a>. Ask for the estimated financing charge when principal repayments start. Add that to your own loan payment and the maintenance charge. Check the calculation again with a higher interest assumption before choosing the apparent bargain.</p>",
+    "previous": "a2317ecd78d1434495ccdae5927200ab259daa0b92dcc1ae62b28b912d364dcb",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-housing-estate-agents-in-finland",
+    "category": "Housing",
+    "title": "Estate agents in Finland: compare fees and selling agreements",
+    "description": "Compare agent fees against the selling price and debt-free price. Ask about minimum charges, exclusivity, extra costs and conditions for commission.",
+    "minutes": 4,
+    "html": "<h2>Comparing two commission offers</h2>\n<p>Suppose one agent offers 3% with a €4,500 minimum and another quotes a fixed €4,200 plus €450 for photography. On a €130,000 commission base, 3% is €3,900, so the first agent’s minimum applies. Assuming all prices already include VAT and no other fees, the totals are €4,500 and €4,650. On a €200,000 base the first costs €6,000. Ask which price the percentage applies to if the flat has a share of housing company debt.</p>\n<h3>What will I pay if the sale falls through?</h3>\n<p>Read <a href=\"https://www.kkv.fi/en/consumer-affairs/housing/real-estate-agents-services/commission/\">KKV’s commission guidance</a> beside the proposed agreement. Highlight the wording on expenses, offers that meet your instructions, ending the assignment and a later sale to someone the agent introduced. Ask for worked amounts if you refuse an offer or withdraw the flat from sale. Get any changes into the signed document.</p>\n<p>For a viewing in English, agree who will explain the original Finnish papers and answer questions after the viewing. Put particular questions about defects, renovations and the land lease in an email so they can be answered precisely.</p>",
+    "previous": "b0611eea3291ea7d71184a8071d4d793acf1c08beb66839c59ba39465e78c697",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-moving-to-finland-address-and-postal-services",
+    "category": "Immigration & permits",
+    "title": "How to change your address in Finland with Posti and DVV",
+    "description": "Moving into a Finnish flat? Check the one-week deadline, permanent and temporary addresses, the paper form and which deliveries you need to change yourself.",
+    "minutes": 4,
+    "html": "<h2>What if two flats have almost the same address?</h2>\n<p>A housing company may cover several buildings. Compare the street name, number, staircase letter (rappu), apartment number (asunto) and postcode on the lease, the door and the address register. A courtyard entrance can be on a different street from the official postal address. Give a courier directions in the delivery notes without changing the registered street name.</p>\n<p>If your surname is missing at the entrance, ask maintenance how to add it. Check whether your mailbox is at the door, in the lobby or in a bank of boxes outside. If several family names are used, make sure mail can be delivered to everyone.</p>\n<h3>An important letter is still going to the old address</h3>\n<p>Check the confirmation and effective date of the <a href=\"https://www.posti.fi/en/moving/change-address\">Posti change</a>. Ask the sender when its address file was last updated and whether it can issue a replacement securely. Verify any deadline with the sender. For parcels, look at the address saved in the shop account and the selected pickup point before each order. A previous order can quietly repopulate the old instructions.</p>",
+    "previous": "280b8d110d5ab3c988e05af7986aa5ac32b028449cbebc112a109e4cfc55c4da",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-shopping-in-finland-sales",
+    "category": "Everyday life",
+    "title": "Sales in Finland: discount labels, exchanges and returns in shops",
+    "description": "Check the 30-day price, read Finnish exchange and refund terms and know what to do if a discounted purchase turns out to be faulty.",
+    "minutes": 4,
+    "html": "<h2>A red label says half price</h2>\n<p>Imagine a jacket marked €120, with a sale sticker of €60 and a lowest price of €75 in the preceding 30 days. Against €120 the difference is €60. Against €75 you save €15, or 20%. The second calculation tells you more about what you could recently have paid. Read <a href=\"https://www.kkv.fi/en/consumer-affairs/marketing-sales-and-indicating-prices/discounts/\">KKV’s discount guidance</a> for the comparison rules and exceptions.</p>\n<p>Check whether the offer requires a loyalty card, a minimum basket value or two items. If the second item is half price and both normally cost €40, the two together cost €60. That is a quarter off the pair. Buying only the one you need at €40 still costs less.</p>\n<h3>Before cutting off the labels</h3>\n<p>Ask “Voiko tämän palauttaa?” to check whether a return is possible. Check the date, receipt requirement and whether the store offers cash back, exchanges or credit. For a gift, ask about a gift receipt. If you discover a fault, photograph it and contact the seller about the defect even if the return window for a change of mind has closed.</p>",
+    "previous": "91e796ea50745b755df1b075659686a91432eda6d06e8f7f328164c7f2010d7b",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-shopping-in-finland-retailers",
+    "category": "Everyday life",
+    "title": "Shopping in Finland: supermarkets, local stores and opening hours",
+    "description": "Find the nearest supermarket, check holiday hours and service desks, compare unit prices and recognise useful Finnish shop signs before setting out.",
+    "minutes": 4,
+    "html": "<h2>Finding the right branch when the websites are in Finnish</h2>\n<p>Start with myymälät or kaupat for stores. Enter the postcode where you will actually shop and look for aukioloajat (opening hours), poikkeusaukioloajat (exceptional hours) and palvelut (services). Check the date beside the hours. A shopping centre, the supermarket inside it and a staffed service counter can all close at different times.</p>\n<p>Choose the branch before searching for a product. In <a href=\"https://www.s-kaupat.fi/myymalat\">S Group’s store directory</a> and <a href=\"https://www.k-ruoka.fi/kauppa\">K Group’s store search</a> a branch name can matter more than the chain logo. If a product matters enough to justify a special trip, ask “Onko tätä tuotetta vielä hyllyssä?” to check that it is still on the shelf. Give the exact size and model.</p>\n<h3>Collection can have its own entrance</h3>\n<p>Look for nouto for collection and kotiinkuljetus for home delivery. Check which entrance, locker, parking bay or desk you need, the last pickup time and whose identification is required. If a friend is collecting, ask before forwarding the order confirmation.</p>",
+    "previous": "7bca6344f0374c7c49d0cc07b9cea0862e826bdcca0128ba46b914160418874d",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-shopping-in-finland-index",
+    "category": "Everyday life",
+    "title": "Shopping in Finland from supermarket labels to returns",
+    "description": "Compare pack sizes and loyalty prices, check the full cost of an online order and work out what to do if a purchase needs to go back.",
+    "minutes": 4,
+    "html": "<h2>The difference between a cheap pack and a cheap meal</h2>\n<p>A 500 g bag at €3.50 is €7 per kilo. An 800 g bag at €5.20 is €6.50 per kilo. The larger one wins on the shelf. If you only use 600 g before the rest spoils, the effective cost is about €8.67 per kilo eaten. The smaller pack may suit you better. If you can freeze two portions on the day of purchase, the calculation changes again.</p>\n<p>Read the unit beside the figure. Pieces, litres and kilograms need different comparisons. For tins check the drained weight if that is what you use. For concentrated cleaning products compare the number of recommended doses. <a href=\"https://www.kkv.fi/en/consumer-affairs/marketing-sales-and-indicating-prices/price-information/\">KKV’s price information guide</a> explains the labels.</p>\n<h3>If the checkout total looks wrong</h3>\n<p>Check the quantity, exact flavour, size, deposit and any membership condition. Take a picture of the relevant shelf ticket with the product code visible. Before leaving, show the cashier the line on the receipt and ask “Voisitteko tarkistaa hinnan?” It means “Could you check the price?”</p>",
+    "previous": "e4863b2b30cdbd21fc20a49ab9a38360389c16bf90f4a3098a1cca68d810f6ac",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-travel-finland-flights",
+    "category": "Getting around",
+    "title": "How early to leave for a flight from Helsinki Airport",
+    "description": "Work backwards from bag drop and boarding, check the first train or bus from your neighbourhood and choose a fallback for an early departure.",
+    "minutes": 4,
+    "html": "<h2>A 06.30 flight with a child and a pushchair</h2>\n<p>Work backwards from the airline’s bag-drop deadline. Allow for the journey from the station or car park, finding the right desk, getting the pushchair tagged and taking oversize items to a separate point. Ask whether you can wheel it to the aircraft and where it will be returned. Keep a carrier available if you need to change planes without it.</p>\n<p>Use <a href=\"https://www.finavia.fi/en/airport/check-in\">Finavia’s check-in guide</a> to identify the steps at the airport. Confirm with the airline which documents it checks in person even after online check-in. If the first bus or train arrives just before the desk closes, arrange an earlier transfer or investigate a nearby overnight stay.</p>\n<h3>Pack for the connection</h3>\n<p>Keep essential documents and the things you need for the first few hours in permitted cabin luggage. Photograph the checked bags and keep the tag receipts. At the desk ask which airport code is printed on the final destination tag. On separate tickets you may need time to reclaim and recheck everything en route.</p>",
+    "previous": "9a06ba56a06ae881049974e9c80d819ce979981e24d0c40f5daa7539fa08fd4e",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-travel-finland-finnish-travel-agencies",
+    "category": "Getting around",
+    "title": "Booking holidays in Finland through an agency or package organiser",
+    "description": "Find the organiser on your confirmation, tell a travel package from a linked booking and prepare a clear complaint if part of the trip changes.",
+    "minutes": 4,
+    "html": "<h2>The operator says to pay for a replacement yourself</h2>\n<p>Ask for written instructions, the spending limit, what standard of replacement is acceptable and which receipts are needed. If you have to act urgently, record each attempt to contact the organiser and why waiting was impractical. Preserve the original description and photographs of what was actually provided. Avoid assuming that a more expensive replacement will be reimbursed in full.</p>\n<p>A useful message is “We booked a step-free twin room for 14–16 August. The only room offered has stairs. We are at reception and need an accessible alternative tonight. Please confirm who is arranging it.” Describe the immediate remedy you need while it can still be provided.</p>\n<h3>After returning</h3>\n<p>Use <a href=\"https://www.kkv.fi/en/consumer-affairs/travel-and-accommodation/travel-packages-and-linked-travel-arrangements/filing-a-complaint/\">KKV’s complaint guidance</a> to prepare a short sequence of events. Separate expenses supported by receipts from any request for a reduction in price. Keep the booking terms, proof of payment, reports made on the trip and the organiser’s response. Tell your insurer if the organiser has already met part of the cost.</p>",
+    "previous": "7db181fa690f422bcf9702e6075b90f2b58d8a6de50dd90110a81c3239fdaec6",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-travel-finland-index",
+    "category": "Getting around",
+    "title": "Travel around Finland by train, coach, car or ferry",
+    "description": "Compare door-to-door journeys from Helsinki to Tampere, Turku harbour and Lapland, including connections, luggage and accessible travel.",
+    "minutes": 4,
+    "html": "<h2>One last bus can decide the whole itinerary</h2>\n<p>Suppose the train gets in at 20.48 and the connecting coach leaves at 21.00. Search <a href=\"https://www.matkahuolto.fi/passengers/journey-planner\">Matkahuolto’s journey planner</a> for the name of the actual stop. Linja-autoasema is a bus station and rautatieasema is a railway station. They may share a travel centre (matkakeskus) or be several streets apart. Check the map with the platform number, not just the town name.</p>\n<p>Test the journey again with the train arriving 15 minutes late. If the next service is tomorrow, price a flexible ticket, an earlier train or accommodation before choosing the cheap fare. Ask the operators what they cover when you have separate tickets and one service is late.</p>\n<h3>A case, a bike or skis</h3>\n<p>Check luggage rules on each leg. A reserved passenger seat tells you little about space for a bike or a long ski bag. Find the carriage or loading point ahead of time. Keep medication, documents and winter layers with you if the main bag will go in the coach hold.</p>",
+    "previous": "e3545b442d65241df994e941b5f449e310956a7fd44d48648a34f7490d7cab8f",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-telecommunications-and-media-television",
+    "category": "Everyday life",
+    "title": "Watching TV in Finland in English and checking HD reception",
+    "description": "Find English audio and subtitles on Yle Areena and streaming services, check the TV socket in your flat and work out why channels are missing.",
+    "minutes": 4,
+    "html": "<h2>Three different language settings on one television</h2>\n<p>Change the interface language first if you need menus in English. Then play a familiar programme and open its audio and subtitle options. A Finnish menu, Swedish audio and Finnish captions can all be active at once. Look for ääni (sound), kieli (language), tekstitys (subtitles) and pois (off). Changing one setting may leave the others untouched.</p>\n<p>Try the same episode in the broadcaster’s app on a second device. If a subtitle language appears there but is missing on the television, update the app or check its playback controls. If the track is missing everywhere, the programme may simply lack that translation. <a href=\"https://asiakastuki.ruutu.fi/article/164-tekstityksen-kieli\">Yle’s subtitle help</a> explains how to select the available options.</p>\n<h3>Practise with a short clip</h3>\n<p>Choose a two-minute scene where somebody orders food or asks for directions. Watch with Finnish captions and write down a complete phrase. Replay without captions, then try changing just the destination or meal. Captions are often shorter than natural speech. Treat differences as listening practice before assuming a word has been omitted by mistake.</p>",
+    "previous": "f5feac39bda4bb36ef612b7f0fabdd5fe115954878d2783dfff6cef724741b59",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-telecommunications-and-media-index",
+    "category": "Everyday life",
+    "title": "Getting connected in Finland before you have bank ID",
+    "description": "Set up a working phone, mobile data and home broadband in order. Know when to move a number and where to ask about electronic identification.",
+    "minutes": 4,
+    "html": "<h2>A new phone, a new number and a new bank login</h2>\n<p>Change one dependency at a time. While the old phone still works, list services that use it for logins, text codes, account recovery and work approvals. Ask your bank how to enrol another device and what documents you would need if the old one broke. Check any mobile certificate separately. A restored photo library tells you nothing about access to official services.</p>\n<p>When switching operators, confirm who initiates the <a href=\"https://www.traficom.fi/en/telephone-and-broadband/telephone-and-broadband-users/number-portability\">number transfer</a>, when the new SIM will work and whether payments remain on the old agreement. Avoid scheduling the move during a flight, a hospital appointment or a tax filing deadline. Carry both SIMs until the switch is complete.</p>\n<h3>Before handing the phone down</h3>\n<p>Use the new device on its own to sign in to a service you normally use through <a href=\"https://www.suomi.fi/instructions-and-support/identification/how-to-log-in-to-an-eservice-that-uses-suomifi-e-identification\">Suomi.fi identification</a>. Check messages and recovery details. Follow your bank’s instructions for removing the previous authorisation, sign out of personal accounts and follow the manufacturer’s reset procedure. Keep recovery codes private and separate from the phone.</p>",
+    "previous": "eca72fb17c8bd5d22e0502fd20aff7fc0baf53699e0df5473689900696d29ddc",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-finance-loans",
+    "category": "Work & money",
+    "title": "Loans in Finland: compare instalments, fees and total repayment",
+    "description": "Compare the total payments on two fixed instalment plans, read Finnish credit terms and find free help if repayments are becoming difficult.",
+    "minutes": 4,
+    "html": "<h2>The monthly payment fell. Did the loan get cheaper?</h2>\n<p>Imagine two offers for €3,000. The first requires 24 payments of €143 and a €40 fee. The second requires 36 payments of €105 and a €60 fee. If these are all the charges, the totals are €3,472 and €3,840. The lower instalment costs €368 more overall and stays in the budget for an extra year.</p>\n<p>Repeat the calculation using the full repayment schedule, including any larger final payment. A monthly account fee belongs in every month it is charged. Compare the effective annual rate as well as total repayments. <a href=\"https://www.kkv.fi/en/consumer-affairs/credit-and-payments/credit/price-of-credit/\">KKV’s credit price guidance</a> explains why the advertised borrowing rate alone is incomplete.</p>\n<h3>Replacing several debts with one</h3>\n<p>Get a dated settlement amount for each existing credit and confirm how each old account will be closed. Count any new setup charges and the longer repayment period. If the new payment is affordable only because it leaves no money for food or rent, use <a href=\"https://www.oikeuspalveluvirasto.fi/en/financial-and-debt-counselling/our-services/personal-counselling/\">personal debt counselling</a> before signing another agreement.</p>",
+    "previous": "96fd9b641d4cb223ae7dfeb0bb9807cf8820341884406cf3fef0ed06212950c1",
+    "previousVariant": "86070c5157c63e9e67105f877aafb6b1a6e799992866873eac59a432a89c809c",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-entrepreneurship-development-and-finance",
+    "category": "Work & money",
+    "title": "Financing a business in Finland: start-up grant, guarantees and funding",
+    "description": "Work out how much cash you need, when to ask about starttiraha and how a bank guarantee differs from Business Finland project funding.",
+    "minutes": 4,
+    "html": "<h2>Which month will run out of money?</h2>\n<p>Make a twelve-column forecast with the opening bank balance, payments received and bills due. Move a large customer payment one month later. If the balance goes negative before it arrives, you have identified a timing problem. If the balance falls even when customers pay on time, look again at margins and fixed costs.</p>\n<p>Keep your own living costs alongside the forecast. <a href=\"https://tyomarkkinatori.fi/en/news/starttiraha-tukee-yrittajyyden-alkua\">Start-up grant information</a> concerns the entrepreneur’s livelihood during the early stage. Ask the local employment authority about timing before beginning full-time business activity. For equipment, ask separately about loan terms, security and <a href=\"https://www.finnvera.fi/eng/financing/guarantees/start-guarantee\">Finnvera’s guarantee</a>. A guarantee can help a financing application but still leaves a debt to repay.</p>\n<h3>What makes a funding meeting useful?</h3>\n<p>Bring the quote for the equipment, evidence of customer demand and one clearly stated request. “I need €12,000 to buy a machine which lets me deliver these orders” gives the adviser a specific problem to test. Show the payment date, first expected receipt and what you would do if the order were cancelled.</p>",
+    "previous": "6287c13ac223fa18038f238f2ca5c10f7a074331de322c087f8c4e489107972e",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-entrepreneurship-business-space",
+    "category": "Work & money",
+    "title": "Renting business premises in Finland: costs, permissions and the lease",
+    "description": "Compare the cost of a shop, café or office and ask the landlord and municipality the right questions before signing a commercial lease.",
+    "minutes": 4,
+    "html": "<h2>It used to be a café. Can I open a bakery?</h2>\n<p>Describe the actual operation to the municipality. Selling bread delivered each morning, baking on site and adding a hot lunch counter can need different facilities. Take a floor plan showing handwashing, preparation, customer areas, storage, deliveries, waste and accessible routes. Ask the building and food control authorities which changes or notifications are required. The <a href=\"https://www.ruokavirasto.fi/en/foodstuffs/food-sector/setting-up-a-food-business/instructions-for-setting-up-a-food-business-by-industry/setting-up-a-restaurant/\">Finnish Food Authority’s restaurant guidance</a> gives a starting point.</p>\n<p>Before agreeing a lease, check electrical capacity for the proposed ovens, ventilation, extraction routes, grease handling and opening-hour restrictions. Ask who will own and maintain any installed equipment and whether you must remove it when you leave.</p>\n<h3>Put a price on the wait</h3>\n<p>If rent and service costs total €2,400 per month and opening takes three months, €7,200 goes out before the first sale. Add the fit-out, deposit and costs of delays. Ask whether the agreement can depend on necessary approvals and how the rent start date is fixed. Have a commercial lease specialist check the final wording.</p>",
+    "previous": "06effe09d47b21f99d584e774eb78677871bc5e6689f9e79c71fc912ea11daff",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-unions",
+    "category": "Work & money",
+    "title": "Trade union or unemployment fund in Finland?",
+    "description": "Compare ammattiliitto and työttömyyskassa, check what your membership includes and ask the right questions when changing jobs or moving to Finland.",
+    "minutes": 4,
+    "html": "<h2>What does the membership payment cover?</h2>\n<p>Ask for a breakdown in euros for your circumstances. A union may offer employment advice, help with applying a collective agreement or legal support under specific terms. An unemployment fund assesses claims for earnings-related allowance. Check the fund name on your membership record, the effective date and whether you need to pay it separately. <a href=\"https://www.tyj.fi/en/unemployment-security-system/unemployment-funds/join-a-fund/\">TYJ’s joining instructions</a> are useful when comparing funds.</p>\n<p>If you are changing industry, contact both organisations before resigning from either. Ask how to avoid a break, whether the new fund can arrange the transfer and what happens to any dispute that has already started. Do not rely on a new membership to cover a past incident without confirmation.</p>\n<h3>If a shift supplement is missing</h3>\n<p>Collect your employment contract, shift record, payslip and the employer’s explanation. Ask the workplace representative or union to identify the relevant agreement and calculation. If the hours are being cut or the job is ending, speak separately to the fund about the effect on a future claim. Keep the two case numbers apart.</p>",
+    "previous": "5080a002a2c7ad6217f66af4a5bc9ade22b762802a032bf7e0020cf141a43a5a",
+    "previousVariant": "6e81177f983cf263474e171d9405d9e7c25f5e2809b0dd8dd7a04966f34d353e",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-eures-employment-service",
+    "category": "Work & money",
+    "title": "EURES Finland: search for work and check mobility support",
+    "description": "Use EURES to plan a job search across borders. Ask about interview travel, language courses and qualification costs before booking anything.",
+    "minutes": 4,
+    "html": "<h2>An interview invitation arrives from another country</h2>\n<p>Before buying tickets, send an EURES adviser the vacancy, interview invitation, proposed travel dates and places of residence and work. Ask whether the <a href=\"https://eures.europa.eu/eures-services/eures-targeted-mobility-scheme-tms_en\">Targeted Mobility Scheme</a> is relevant and whether any application or approval must happen before making a booking. Keep a flexible option open until you have an answer. Eligibility for help with one expense does not establish support for the whole relocation.</p>\n<h3>Make a move budget in two currencies</h3>\n<p>Write down travel, temporary housing, deposit, translation and any qualification recognition costs. Add the date and currency in which each bill must be paid. A later reimbursement still leaves a short-term cash need. Ask the employer which costs it pays directly and whether any payment must be returned if you leave early.</p>\n<p>Use the <a href=\"https://eures.europa.eu/index_en\">EURES portal</a> to find official contacts. If someone promises guaranteed employment in exchange for an urgent advance payment, verify the company independently before sharing documents. Keep the recruitment conversation separate from questions about your own right to work.</p>",
+    "previous": "c16d7d3c27a02ecadffd5801ffd55b951af74a4200a9af6c141b68a9b6b9968c",
+    "previousVariant": "589d316f72c41252154d809f0534a272866e2d7c08d29a53196536ae3539aa02",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-employment-finnish-labour-market",
+    "category": "Work & money",
+    "title": "The Finnish job market: compare vacancies by region and working language",
+    "description": "Use Statistics Finland, a sample of current adverts and local transport to test your options before moving city or switching careers.",
+    "minutes": 4,
+    "html": "<h2>Is this a real shortage in my part of Finland?</h2>\n<p>Take a job title you know and find two local equivalents by reading the actual duties. Search each term in the same commuting area for a fortnight. Record the employer, location, date, work language, hours and qualifications. If three agencies appear to advertise the same shift, group those advertisements until you can establish whether they represent separate jobs.</p>\n<p>Compare that list with <a href=\"https://stat.fi/en/statistics/atp\">Statistics Finland’s vacancy data</a>. A regional estimate can include occupations you are unable to enter, roles requiring a licence or vacancies several hours away. A count of adverts on a single website misses employers recruiting through other routes.</p>\n<h3>Test the conclusion</h3>\n<p>If fifteen vacancies turn into three realistic opportunities, find the reason twelve fell out. Five might require professional recognition, four a particular language skill and three a car for night work. Put the next week into the change most likely to open real roles. Repeat with a neighbouring town before committing to a move for work.</p>",
+    "previous": "0de7970c86159260184b93265036a80b3f44e8c73703d7bd55b9ba538c008a05",
+    "previousVariant": "43bc590ee32a40b1e949711f08d1397574b73eaf5df416b2624e07923f7fd030",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-living-in-finland-fingerpori",
+    "category": "Everyday life",
+    "title": "Reading Fingerpori and spotting Finnish wordplay in translation",
+    "description": "How can one word mean both a tree and a number? Practise three ways to find a second meaning with original examples.",
+    "minutes": 3,
+    "html": "<h2>Try this at the ticket counter</h2>\n<p>Here is an original puzzle for two people. Write “Tarvitsen kaksi lippua” on a piece of paper. One person draws a traveller at a station. The other draws somebody decorating the entrance to an international sports competition. What should the person at the counter hand over in each picture?</p>\n<p>The key is lippu. In one scene you need two tickets and in the other two flags. The form lippua after kaksi fits both. A translation tool that chooses “I need two tickets” has already decided what the scene looks like. Check the different meanings in <a href=\"https://www.kielitoimistonsanakirja.fi/\">Kielitoimiston sanakirja</a>.</p>\n<h3>What would remove the joke?</h3>\n<p>Try junalippu for a train ticket and Suomen lippu for the Finnish flag. Add a single detail to each picture that makes the other interpretation impossible. Then take the detail away. This is a useful exercise when you understand every word of a comic but cannot see what changed between the first and last panel. Look for the smallest visual clue capable of changing the translation.</p>",
+    "previous": "b3016e1deb3396c54a0c55a742c4c4788ddae8010c37b1867a30fc69af2f5775",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-living-in-finland-finnish-jokes",
+    "category": "Everyday life",
+    "title": "Finnish humour at work and how to read a dry reply",
+    "description": "Three original Finnish exchanges with literal translations, possible meanings and natural replies for your next coffee break or meeting.",
+    "minutes": 3,
+    "html": "<h2>At the bus stop in a downpour</h2>\n<p>Your colleague steps under the shelter, looks at a puddle spreading over both shoes and says “Hyvä päivä pestä auto.” A good day to wash the car. A reply such as “Ilmainen pesu” (a free wash) plays along. If you have been discussing a real trip to the garage, though, it could also be a practical suggestion. Context beats any list of national characteristics.</p>\n<h3>How to join in without guessing</h3>\n<p>Pick up a detail everyone can see. At a picnic in a sudden shower, “Ainakin kukat saavat vettä” means “At least the flowers are getting water.” It gives the other person room to smile, agree or simply start packing. Humour about the situation is usually easier to share than a joke about somebody’s accent or ability.</p>\n<p>For another way into the subject, see <a href=\"https://finland.fi/arts-culture/from-finland-with-laughter-ismo-turns-cultural-quirks-into-comedy-gold/\">ThisisFINLAND’s profile of comedian Ismo</a>. Try explaining a joke from your own language to a Finnish-speaking friend. Which extra bit of background did they need before the punchline worked?</p>",
+    "previous": "357b6d492d6290a7a643ddc88b5e5d71f5cd9e55e1568c19c8a2f46b0b336ec1",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-living-in-finland-religion",
+    "category": "Everyday life",
+    "title": "Finding a faith community or service in your language in Finland",
+    "description": "Find a local congregation, mosque or community contact. Ask about the language of a specific gathering, visiting arrangements and step-free entry.",
+    "minutes": 4,
+    "html": "<h2>Visiting for the first time with a child</h2>\n<p>An event advertised in English may have an English welcome and a main service in another language. Ask which parts are interpreted, whether a written programme is available and whether there is a separate children’s group. If an event takes place in a community hall, confirm the entrance, lift access and whether there is room for a pushchair.</p>\n<p>A useful message is “We are new to the area and would like to visit on Sunday. Can a visitor attend with a five-year-old, and should we arrive early to meet someone?” Ask about shoes, head coverings, photography and which activities visitors can take part in. Expectations vary even between groups belonging to the same tradition.</p>\n<h3>If you are looking for company</h3>\n<p>A shared meal, language café or volunteer day may be easier for meeting people than a large service. Check whether there is a fee, advance registration or a membership requirement. For a wider picture, <a href=\"https://infofinland.fi/en/information-about-finland/religions-in-finland\">InfoFinland describes religious communities in Finland</a>. Ask the organiser to direct you to a local group rather than assuming a central office is the venue.</p>",
+    "previous": "ed359afdee8be6019ba2b2ee2f6734783fcea67ea286193b91435da2442c3147",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-living-in-finland-index",
+    "category": "Everyday life",
+    "title": "Living in Finland during your first week at a new address",
+    "description": "Find your local advice desk, route planner, health station and library. Work out which tasks need an appointment and which you can do on your first walk.",
+    "minutes": 4,
+    "html": "<h2>The first letters arrive at your new home</h2>\n<p>Sort the envelopes by sender before reaching for a translation app. A message from the municipality, a decision from Kela and an invoice from a utility can all mention your address while asking you to do completely different things. Look for päätös (decision), pyyntö (request), lasku (invoice), eräpäivä (due date) and määräaika (deadline).</p>\n<p>For each letter, write down the action, deadline, reference and one question you need answered. Use the authority’s own website to find a contact route. If a link in an unexpected message invites you to log in, open the service independently through <a href=\"https://www.suomi.fi/frontpage\">Suomi.fi</a> or the authority’s homepage.</p>\n<h3>Ask for a useful translation</h3>\n<p>Instead of sharing a full document in a local group, remove personal details and ask about the unfamiliar phrase. For a decision affecting benefits or residence, ask the sender to explain the required action, how to reply securely and how the deadline is calculated. Keep the original and the proof that you responded.</p>",
+    "previous": "3a96be50e6c73693007d00b59fb36cb7a955e9bf84cd1122b995da1107d36344",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-housing-tax-advantages-for-housing",
+    "category": "Housing",
+    "title": "Housing tax in Finland: buying, renting out and selling a home",
+    "description": "Check transfer tax on housing shares and real estate, mortgage interest, rental deductions and the two-year conditions for selling your own home.",
+    "minutes": 5,
+    "html": "<h2>One folder for each home you have owned</h2>\n<p>Save the signed agreement, transfer-tax declaration and payment confirmation together. Add the date possession changed, the day you moved in, any periods of renting the home out and the day you left. If two people bought different shares, record the dates and proportions separately. A sale years later is an awkward moment to reconstruct who lived where.</p>\n<p>For renovation costs keep an invoice describing the work, proof of payment, the address and any housing company decisions. Ask for labour and materials to be shown separately. Note any reimbursement or tax deduction already claimed. A receipt can document expenditure without proving that it is deductible in your case.</p>\n<h3>Which deadline belongs on the calendar?</h3>\n<p>Use <a href=\"https://www.vero.fi/en/individuals/property/transfer-tax/instructions-for-filing-and-paying-transfer-tax/table-of-filing-and-payment-deadlines/\">Vero’s filing and payment table</a> with the actual asset and transaction. A housing company share, direct purchase of real estate and purchase of a newly built home can have different timelines. Ask the agent which parts they will submit and which you must do personally. Check the transaction in MyTax while everyone involved is still easy to reach.</p>",
+    "previous": "325bdc1d08919aa6eaaeb67bbf75b30d68afe4b0608542ec2358ebaddc86db5e",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-housing-investment-property-in-finland",
+    "category": "Housing",
+    "title": "Buying a rental apartment in Finland: yield, cash flow and company debt",
+    "description": "Use a worked example to compare gross rental yield with cash left after vacant months, maintenance, company charges and loan payments.",
+    "minutes": 5,
+    "html": "<h2>How much cash is left after one empty month?</h2>\n<p>Take an illustrative flat renting for €900 a month. Eleven occupied months produce €9,900. A €290 monthly maintenance charge still costs €3,480 across the year. After €720 in insurance and small repairs, €5,700 remains before financing, taxes and major work. One vacant month has removed €900 even though most costs continued.</p>\n<p>Build a second version with a new financing charge and a third with a bathroom repair. Show personal loan principal and interest separately. A cash-flow forecast should include the payments you actually make, even where tax rules treat them differently.</p>\n<h3>Ask the property manager one precise question</h3>\n<p>How did the housing company account for this year’s capital charges? Ask for the split between tuloutettu (recognised as income) and rahastoitu (placed in a reserve). Keep the answer with your annual statement. The distinction matters for <a href=\"https://www.vero.fi/en/individuals/property/rental_income/deductions/\">rental expense deductions</a> and the acquisition cost used later. Check the treatment with Vero before claiming anything twice.</p>",
+    "previous": "85a3c992139d17cafa4e221b0d4fca041827829054771f2bebb727080f5b1f79",
+    "beforeHeading": "end"
+  },
+  {
+    "slug": "guide-housing-selling-property-in-finland",
+    "category": "Housing",
+    "title": "Selling a home in Finland: documents, disclosures and handover",
+    "description": "Prepare the paperwork for a Finnish apartment or house sale, record known defects, compare net proceeds and agree what happens on handover day.",
+    "minutes": 4,
+    "html": "<h2>What to say about an old leak</h2>\n<p>Write a factual chronology. For example, “Water was found under the dishwasher in May 2023. Maintenance attended that afternoon. The inspection report is dated 18 May and the work was signed off on 2 June.” Supply the actual reports, invoices and any later observations. If nobody established the cause, say so. A freshly painted wall cannot answer a buyer’s question about earlier moisture.</p>\n<p>Separate what you saw, what a contractor concluded and what remains uncertain. Ask the property manager for documents concerning any shared structures. Pass material information to the agent in writing and check that it reached the buyer before agreement. See KKV’s guidance for <a href=\"https://www.kkv.fi/en/consumer-affairs/housing/single-family-houses/selling-a-single-family-house/\">a house</a> and <a href=\"https://www.kkv.fi/en/consumer-affairs/housing/used-apartments/selling-a-used-apartment/\">an existing apartment</a>.</p>\n<h3>On the handover date</h3>\n<p>Record the keys, remotes, parking permits and appliances included in the sale. Agree what happens to items left in basement storage. Take meter readings where relevant and give the buyer the manuals and warranties. Retain the signed handover record and the set of documents provided during the sale.</p>",
+    "previous": "12f69317569b347b6545083f250c49c45e3399f300f30f4eaabcf6a7ce595481",
+    "beforeHeading": "end"
+  }
+]
