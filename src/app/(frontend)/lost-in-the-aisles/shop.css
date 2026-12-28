@@ -103,7 +103,20 @@
 .mc-sign .la-art .mc-map{width:100%;height:100%;inset:0;transform:none}
 .mc-sign:hover .mc-hot{translate:0 -6px}
 .mc-hot{transition:translate .28s}
-.la-stalls>a.rc-sign{background:#ace0cf;grid-column:1/-1}
+.la-stalls>a.rc-sign{background:#ace0cf}
+.la-stalls>a.ra-sign{background:#dcebad}
+.ra-patch{display:flex;align-items:center;justify-content:center;aspect-ratio:2;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 26%,#ffd35b 0 11%,transparent 11.3%),radial-gradient(ellipse at 16% 90%,#8db85b 0 41%,transparent 41.3%),radial-gradient(ellipse at 94% 95%,#518367 0 50%,transparent 50.3%),#b8e4df}
+.ra-patch svg{width:30%;rotate:-18deg;filter:drop-shadow(3px 6px #19381233)}
+.ra-patch svg:nth-child(2){rotate:9deg;translate:0 -8%}
+.ra-patch svg:last-child{rotate:22deg}
+.ra-patch:after{content:'';position:absolute;inset:81% -5% -5%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse,#ad6842 8%,transparent 10%) 0 0/33px 21px,#693a2d;border-top:6px solid #995333}
+@media(prefers-reduced-motion:no-preference){
+.ra-patch svg{animation:ra-sprout .8s cubic-bezier(.2,1.4,.4,1) backwards;transition:transform .4s}
+.ra-patch svg:nth-child(2){animation-delay:.15s}
+.ra-patch svg:last-child{animation-delay:.3s}
+.ra-patch svg:hover{transform:translateY(-9%) rotate(9deg)}
+@keyframes ra-sprout{from{transform:translateY(120%) rotate(-22deg)}}
+}
 .rc-shoal{position:relative;background:#104461;overflow:hidden;aspect-ratio:2}
 .rc-shoal svg{position:absolute;width:100%;left:0;top:0}
 .rc-shoal .rc-fin{width:48%;top:5%;left:25%;rotate:-9deg;animation:rc-drift 4s ease-in-out infinite alternate;filter:drop-shadow(0 8px 0 #092e4855)}
@@ -114,5 +127,5 @@
 @keyframes rc-drift{to{translate:-9% 9%}}
 @keyframes rc-bob{to{translate:0 -10px}}
 @keyframes rc-flick{to{transform:rotate(9deg) scaleX(.87)}}
-@media(min-width:761px){.la-stalls>a.rc-sign{display:grid;grid-template-columns:1fr 1fr;align-items:center}.rc-sign .rc-shoal{height:100%;width:100%;aspect-ratio:auto;min-height:17rem}}
+.rc-sign .rc-shoal{width:100%;aspect-ratio:2}
 @media(prefers-reduced-motion:reduce){.la .rc-shoal *,.la .rc-ice button:hover .rc-tail{animation:none}}

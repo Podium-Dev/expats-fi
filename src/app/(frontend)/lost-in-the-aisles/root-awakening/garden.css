@@ -1,0 +1,48 @@
+.la.ra{--ink:#163e36;--red:#a7343c;--paper:#fff9e9}
+.ra>header,.ra>section{width:min(94%,74rem);margin:auto;padding:2rem 0;scroll-margin-top:7rem}
+.ra>header,.ra-field{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:2rem}
+.ra h1{font-size:clamp(3rem,7vw,6.6rem)}
+.ra .ra-patch{border-radius:50% 50% 8% 8%;aspect-ratio:1.55;border:2px solid;box-shadow:0 6px}
+.ra .ra-patch svg{width:33%;margin-top:5%}
+.ra p{line-height:1.55;margin:1rem auto;max-width:65ch}
+.ra section{text-align:center}
+.ra-field{grid-template-columns:1.5fr 1fr;gap:1rem;margin-top:1.5rem;align-items:stretch}
+.ra-bed,#ra-card,.ra-grid>*{border:2px solid var(--ink);border-radius:1.4rem;box-shadow:0 5px var(--ink)}
+.ra-bed{display:grid;grid-template-columns:repeat(3,1fr);background:#c9e6bb;overflow:hidden}
+.ra-bed button{position:relative;display:grid;justify-items:center;align-content:end;padding:1.6rem 0 .8rem;min-width:0;background:linear-gradient(transparent 62%,#8c5134 62% 65%,#633525 65%)}
+.ra-bed button:after{content:'';position:absolute;inset:66% 0 0;background:radial-gradient(ellipse,#ad714b 8%,transparent 10%) 0 0/24px 17px,#633525;border-radius:45% 45% 0 0}
+.ra-bed svg{width:88%;max-width:9.5rem;transform:translateY(13%);transition:transform .45s cubic-bezier(.15,1.45,.45,1)}
+.ra-bed button:is(:hover,:focus-visible,[aria-pressed=true]) svg{transform:translateY(-13%) rotate(-7deg);position:relative;z-index:1}
+.ra-bed span{position:relative;z-index:2;background:#fff2cd;padding:.35rem .5rem;border-radius:.3rem;font-size:clamp(.76rem,1.5vw,1rem);font-weight:750;box-shadow:0 3px #371908;max-width:100%;overflow-wrap:anywhere}
+.ra-bed.pots{grid-template-columns:repeat(4,1fr);background:#ffe5bd}
+.pots button{background:linear-gradient(transparent 83%,#b26840 83% 88%,#7e4028 88%)}
+.pots button:after{display:none}
+.pots svg{transform:none}
+.ra .ra-bed button:focus-visible{outline-offset:-4px}
+.ra .la-tags button[aria-pressed=true],.ra .ra-grid button[aria-pressed=true]{background:var(--ink);color:white}
+.ra-bed button[aria-pressed=true] span{background:#ffcb45;rotate:-4deg}
+#ra-card{background:white;text-align:left;padding:clamp(1rem,3vw,2.4rem);align-self:center;overflow-wrap:anywhere}
+#ra-card h2{margin:.65rem 0;font-size:clamp(1.9rem,3.3vw,3rem)}
+#ra-card strong{color:var(--red);font-size:1.25rem}
+#ra-card>a{display:block;margin-top:1rem}
+.ra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;text-align:left}
+.ra .ra-grid>*{background:#e2edc2;text-align:left;border:1px solid;padding:1rem;line-height:1.5;box-shadow:0 3px var(--ink)}
+.ra .ra-grid b{display:block;font-size:1.15rem}
+.ra .ra-grid button:hover,#season .ra-grid>*:nth-child(odd){background:#ffe298}
+.ra details{text-align:left;max-width:45rem;margin:1.2rem auto;border-bottom:1px solid;padding-bottom:1rem}
+.ra summary{cursor:pointer;font-weight:750;font-size:1.14rem}
+@media(max-width:760px){
+.ra>header,.ra-field{grid-template-columns:1fr}
+.ra .ra-patch{aspect-ratio:2;width:min(100%,25rem);margin:auto}
+.ra-bed.pots{grid-template-columns:repeat(3,1fr)}
+.ra-bed button{padding-top:1rem}
+.ra-bed svg{max-width:7rem}
+.ra-bed span{padding:.35rem .2rem}
+}
+@media(prefers-reduced-motion:no-preference){
+.ra-bed button:is(:hover,:focus-visible) .ra-leaves{transform-origin:60px 85px;animation:ra-sway .55s ease-in-out 2}
+@keyframes ra-sway{25%{transform:rotate(8deg)}75%{transform:rotate(-8deg)}}
+#ra-card p{animation:ra-note .35s ease-out}
+@keyframes ra-note{from{translate:0 8px}}
+}
+@media(prefers-reduced-motion:reduce){.ra-bed svg{transition:none}}

@@ -1,3 +1,5 @@
+import {Patch} from './Sprouts'
+import {garden} from './garden'
 import {Shoal} from './Fins'
 import {counter} from './fish'
 import {Carving} from './Carving'
@@ -29,6 +31,7 @@ export default function Aisles(){
       <a href={flour} className="fp-sign"><div className="la-art"><Bowl/></div><div><small>Aisle 03 · Baking</small><h2>Flour Power</h2><p>No self-raising flour? Grab a whisk. Find Finnish baking equivalents and convert the recipe from home.</p><b>Get baking →</b></div></a>
       <a href={butcher} className="mc-sign"><div className="la-art"><Carving animal="Beef" active="ribeye"/></div><div><small>Aisle 04 · The butcher’s counter</small><h2>A Cut Above</h2><p>What’s kassler? Where’s the brisket? Explore four butcher’s diagrams and find the Finnish cut for dinner.</p><b>Meet the butcher →</b></div></a>
       <a href={counter} className="rc-sign"><Shoal/><div><small>Aisle 05 · The fish counter</small><h2>A Reel Catch</h2><p>After snapper? Stumped by siika? Meet twelve fish and find a Finnish swap for tonight’s dinner.</p><b>Explore the catch →</b></div></a>
+      <a href={garden} className="ra-sign"><Patch/><div><small>Aisle 06 · The produce stand</small><h2>Root Awakening</h2><p>Is that a turnip or a swede? Pull up a root, pick a herb or find the Finnish name for your five a day.</p><b>Get digging →</b></div></a>
     </section>
     <section className="la-story"><small>One more thing before the checkout</small>
       <h2>Where’s the rest of the shop?</h2>

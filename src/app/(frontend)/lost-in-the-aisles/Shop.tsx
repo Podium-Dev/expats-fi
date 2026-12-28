@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react'
 import {fridge, dairy, matches, spuds, stock} from './stock'
 import {flour,pantry} from './baking'
+import {garden} from './garden'
 import {counter} from './fish'
 import {butcher} from './cuts'
 import {Basket,ShoppingList,useBasket} from './Basket'
@@ -15,11 +16,12 @@ export function Finder(){
   return <section className="la-find">
     <label htmlFor="la-lookup">What are you looking for?</label>
     <input id="la-lookup" type="search" autoComplete="off" placeholder="Try sour cream, mash or piimä…" value={query} onChange={e=>setQuery(e.target.value)}/>
-    <div className="la-tags">{['Sour cream','Buttermilk','Kassler','Snapper','Roast','Self-raising flour'].map(q=><button type="button" key={q} onClick={()=>setQuery(q)}>{q}</button>)}</div>
+    <div className="la-tags">{['Sour cream','Buttermilk','Kassler','Snapper','Turnip','Roast','Self-raising flour'].map(q=><button type="button" key={q} onClick={()=>setQuery(q)}>{q}</button>)}</div>
     {query.trim() && <div className="la-results">
       <small role="status">{results.length ? results.length+' shelf matches' : 'No match yet. Try milk, potatoes or baking powder.'}</small>
       {results.map(item=>{
         const i=stock.indexOf(item)
+        if('plant' in item)return <a key={item.name} href={garden+'#plant-'+item.plant}><b>{item.name}</b> · {item.en} →</a>
         const shelf=pantry.findIndex(p=>p.name===item.name)
         const added=basket.list.includes(item.name)
         return <div key={item.name} className="la-result-row"><a href={'slug' in item ? counter+'#fish-'+item.slug : 'id' in item ? butcher+'#cut-'+item.id : shelf>=0 ? flour+'#bake-'+shelf : i<fridge.length ? dairy+'#product-'+i : spuds+'#bag-guide'}><b>{item.name}</b> · {item.en} →</a>
