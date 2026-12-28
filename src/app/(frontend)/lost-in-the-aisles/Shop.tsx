@@ -21,10 +21,9 @@ export function Finder(){
       <small role="status">{results.length ? results.length+' shelf matches' : 'No match yet. Try milk, potatoes or baking powder.'}</small>
       {results.map(item=>{
         const i=stock.indexOf(item)
-        if('plant' in item)return <a key={item.name} href={garden+'#plant-'+item.plant}><b>{item.name}</b> · {item.en} →</a>
         const shelf=pantry.findIndex(p=>p.name===item.name)
         const added=basket.list.includes(item.name)
-        return <div key={item.name} className="la-result-row"><a href={'slug' in item ? counter+'#fish-'+item.slug : 'id' in item ? butcher+'#cut-'+item.id : shelf>=0 ? flour+'#bake-'+shelf : i<fridge.length ? dairy+'#product-'+i : spuds+'#bag-guide'}><b>{item.name}</b> · {item.en} →</a>
+        return <div key={item.name} className="la-result-row"><a href={'plant' in item ? garden+'#plant-'+item.plant : 'slug' in item ? counter+'#fish-'+item.slug : 'id' in item ? butcher+'#cut-'+item.id : shelf>=0 ? flour+'#bake-'+shelf : i<fridge.length ? dairy+'#product-'+i : spuds+'#bag-guide'}><b>{item.name}</b> · {item.en} →</a>
           <button type="button" aria-label={'Shopping list · '+item.name} aria-pressed={added} onClick={()=>basket.toggle(item.name)}>{added?'✓ Added':'+ Add'}</button>
         </div>
       })}

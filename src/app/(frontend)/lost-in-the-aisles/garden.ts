@@ -25,6 +25,11 @@ export const herbs=bed('Herbs',[
  ['Timjami','Thyme','garden thyme','Tiny paired leaves. Pull against the stem and scatter over mushrooms. Sitruunatimjami is lemon thyme.']
 ])
 export const harvest=[...roots,...herbs,...bed('Veg',[
+ ['Keltasipuli','Yellow onion · brown onion','onions ruokasipuli bulb onion','The everyday papery brown onion. If your recipe starts with “soften an onion” and leaves you guessing, grab this one.'],
+ ['Punasipuli','Red onion','purple onions','For a gentler bite in salads, slice thinly and toss with lemon juice while you get the rest of dinner ready.'],
+ ['Valkosipuli','Garlic','garlic cloves kynsi valkosipulinkynsi','One kynsi is one clove. One kokonainen valkosipuli is the whole bulb. Quite a difference in the garlic butter.'],
+ ['Kurkku','Cucumber','english cucumber telegraph cucumber kasvihuonekurkku','For English or telegraph cucumber, look for the long smooth one. Avomaankurkku is often shorter and bumpier, lovely for pickling.'],
+ ['Parsa','Asparagus','green asparagus valkoinen parsa vihreä parsa','Vihreä is green, valkoinen is white. Peel the tough skin on white spears before simmering. Don’t grab parsakaali by mistake.'],
  ['Bataatti','Sweet potato · kūmara','kumara sweet potatoes yams','US “yams” in a sweet potato casserole often mean orange sweet potatoes. NZ yams are oca, and true yams are different again. Check the flesh colour for your mash.'],
  ['Kesäkurpitsa','Courgette · zucchini','summer squash courgettes','UK, Ireland and NZ: courgette. US and Australia: zucchini. Look for the smooth green one for fritters. Salt and squeeze after grating.'],
  ['Munakoiso','Aubergine · eggplant','brinjal baingan','Aubergine in Britain and Ireland, eggplant in North America and Australia, brinjal in South Asia and South Africa. Small round varieties cook differently.'],
@@ -38,6 +43,11 @@ export const harvest=[...roots,...herbs,...bed('Veg',[
  ['Kukkakaali','Cauliflower','cauliflower florets','Break into little florets for kesäkeitto. A head is a good buy if you’ll slice the stem into the pot too.'],
  ['Herne','Pea','peas silpoherne sokeriherne snow pea mangetout','For shelling look for silpoherne or silpoydinherne. For flat edible pods (snow peas or mangetout), look for sokeriherne.']
 ]),...bed('Greens',[
+ ['Roomansalaatti','Romaine · cos lettuce','romaine lettuce cos salad','For Caesar salad, look for long, crisp leaves with a firm rib. Cos and romaine are the same lettuce.'],
+ ['Jäävuorisalaatti','Iceberg lettuce','crisphead lettuce iceberg salad','A tight round head. Shred it for tacos or burgers. Jääsalaatti is a different, looser lettuce despite the similar name.'],
+ ['Paksoi','Bok choy · pak choi','pak choy bok choi pinaattikiinankaali','Spoon-shaped leaves on juicy stems. Slice off the stems and stir-fry those first, then toss in the leaves for the last minute.'],
+ ['Parsakaali','Broccoli','broccoli florets','Parsa is asparagus, but add kaali and you’ve got broccoli. Peel the thick stem and slice the centre into your stir-fry.'],
+ ['Ruusukaali','Brussels sprouts','brussel sprouts','Look for tiny cabbage heads. Halve them, oil lightly and roast cut-side down until the edges go crisp.'],
  ['Rucola','Rocket · arugula','rukola sinappikaali','Peppery salad leaves. US arugula is the rocket you’ll find on a British, Irish, Australian or NZ pizza. Add after baking.'],
  ['Lehtikaali','Kale','curly kale','Strip the tough middle rib. For a recipe using collard greens this can stand in, but check tenderness earlier.'],
  ['Kiinankaali','Chinese cabbage · napa','napa cabbage wombok','Australian wombok. Crinkled pale leaves in an elongated head, not the separate spoon-shaped stems of pak choi.'],

@@ -13,7 +13,7 @@ import {Finder} from './Shop'
 import {home,spuds,dairy} from './stock'
 import './shop.css'
 
-export const metadata=socialMetadata({title:'Lost in the Aisles: Finnish supermarket guide in English',description:'Find Finnish names for familiar ingredients. Explore dairy substitutes, potato bag colours, baking equivalents and Finnish meat cuts and fish names.',path:home,image:'/images/heroes/food-supermarket-cart.webp'})
+export const metadata=socialMetadata({title:'Lost in the Aisles: Finnish supermarket guide in English',description:'Find Finnish names for familiar ingredients. Explore dairy substitutes, potato bag colours, baking equivalents and Finnish meat cuts, fish, fruit, vegetables and herbs.',path:home,image:'/images/heroes/food-supermarket-cart.webp'})
 
 export default function Aisles(){
   return <main className="la" id="main">

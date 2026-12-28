@@ -72,6 +72,15 @@ test('the fish counter links regional searches to real species and covers every 
 })
 
 import {listItems,shoppingText} from '../src/app/(frontend)/lost-in-the-aisles/shopping-list'
+import {harvest} from '../src/app/(frontend)/lost-in-the-aisles/garden'
+
+test('produce has unique links, regional aliases and bilingual shopping entries',()=>{
+  assert.equal(new Set(harvest.map(p=>p.plant)).size,harvest.length)
+  for(const [term,name] of [['kumara','Bataatti'],['cilantro','Korianteri'],['cos lettuce','Roomansalaatti'],['bok choy','Paksoi']]){
+    assert.ok(matches(term).some(item=>item.name===name),term)
+  }
+  assert.equal(listItems(harvest.map(p=>p.name)).length,harvest.length)
+})
 
 test('shopping exports use trusted bilingual names and keep existing browser lists',()=>{
  const old=['Kevytmaito','Jauhoinen','Kevytmaito','made up',false]

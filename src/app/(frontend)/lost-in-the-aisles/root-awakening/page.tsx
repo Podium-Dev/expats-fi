@@ -6,7 +6,7 @@ import {Garden} from './Garden'
 import '../shop.css'
 import './garden.css'
 
-export const metadata=socialMetadata({title:'Root Awakening: Finnish vegetables, fruit and herbs in English',description:'Look up 40 Finnish supermarket labels, compare swede and turnip, pick fresh herbs and find equivalents for British, Irish, US, Australian and New Zealand recipes.',path:garden,image:'/images/heroes/food-supermarket-cart.webp'})
+export const metadata=socialMetadata({title:'Root Awakening: Finnish vegetables, fruit and herbs in English',description:'Look up 50 Finnish supermarket labels, compare swede and turnip, pick fresh herbs and find equivalents for British, Irish, US, Australian and New Zealand recipes.',path:garden,image:'/images/heroes/food-supermarket-cart.webp'})
 
 export default function RootAwakening(){
  return <main className="la ra" id="main">
